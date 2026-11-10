@@ -3,7 +3,7 @@
 # Brand: Alderton Family Mediation (aldertonfamilymediation.co.uk)
 # ----------------------------------------------------------------------
 
-Options -Indexes
+Options -MultiViews -Indexes
 DirectoryIndex index.html
 
 # Fallback 404 Error Document
@@ -12,6 +12,11 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # 0. Redirect raw RSC flight text files to canonical HTML directory
+  RewriteCond %{REQUEST_URI} !^/(robots|llms|llms-full|.*\.well-known.*)\.txt$ [NC]
+  RewriteCond %{REQUEST_URI} ^(.*)/index\.txt$ [NC]
+  RewriteRule ^(.*)/index\.txt$ $1/ [R=301,L]
 
   # 1. Cloudflare Email Protection 404 Fallback
   RewriteRule ^cdn-cgi/l/email-protection.*$ /contact/ [R=301,L]

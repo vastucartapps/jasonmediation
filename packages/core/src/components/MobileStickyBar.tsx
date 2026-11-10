@@ -49,7 +49,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ brand, brandVa
 
         {/* Book Consultation Button */}
         <Link
-          href="/contact"
+          href="/contact/"
           onClick={() => {
             trackMatomoEvent('Engagement', 'Book Consultation Click', 'mobile_sticky_bar');
             if (typeof window !== 'undefined') {

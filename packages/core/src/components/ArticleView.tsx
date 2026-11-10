@@ -184,7 +184,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
             </div>
             <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
               <Link
-                href="/contact"
+                href="/contact/"
                 className="px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-xs transition text-center w-full sm:w-auto"
               >
                 Book Assessment
@@ -302,7 +302,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
             </div>
             <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
               <Link
-                href="/contact"
+                href="/contact/"
                 className="px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition text-center w-full sm:w-auto"
               >
                 Book Assessment
@@ -509,7 +509,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto shrink-0">
             <Link
-              href="/contact"
+              href="/contact/"
               className="w-full sm:w-auto text-center px-6 py-3.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md transition"
             >
               Book Consultation

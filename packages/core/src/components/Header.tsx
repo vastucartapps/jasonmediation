@@ -252,7 +252,7 @@ export const Header: React.FC<HeaderProps> = ({ brand, brandVariant = 'alderton'
               <span className="whitespace-nowrap tracking-wide">{brand.formattedPhone}</span>
             </a>
             <Link
-              href="/contact"
+              href="/contact/"
               onClick={() => setMobileMenuOpen(false)}
               className="py-3 rounded-xl text-center font-bold text-sm tracking-wide bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition"
             >

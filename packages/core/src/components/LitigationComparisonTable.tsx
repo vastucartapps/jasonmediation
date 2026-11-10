@@ -114,7 +114,7 @@ export const LitigationComparisonTable: React.FC<LitigationComparisonTableProps>
             </p>
           </div>
           <Link
-            href="/contact"
+            href="/contact/"
             className="px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition whitespace-nowrap shadow-sm shrink-0"
           >
             Check Assessment Availability

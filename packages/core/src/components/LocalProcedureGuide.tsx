@@ -186,7 +186,7 @@ export const LocalProcedureGuide: React.FC<LocalProcedureGuideProps> = ({
               </ul>
 
               <Link
-                href="/contact"
+                href="/contact/"
                 className="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider text-center block transition shadow-md hover:shadow-lg"
               >
                 Schedule Confidential Assessment in {townName}
