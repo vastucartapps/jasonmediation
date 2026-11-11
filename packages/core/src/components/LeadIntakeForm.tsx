@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useId } from 'react';
+import React, { useState, useId, useRef, useEffect } from 'react';
 import { ShieldCheckIcon, PhoneCallIcon, CalendarClockIcon, CheckCircleIcon } from './Icons';
 import { GLOBAL_CONTACT } from '../config/global-contact';
 import { trackMatomoEvent } from './MatomoTracker';
@@ -37,7 +37,17 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
   const serviceId = `lead-service-${uid}`;
   const preferredTimeId = `lead-time-${uid}`;
   const notesId = `lead-notes-${uid}`;
-  const honeypotId = `lead-security-${uid}`;
+  const mountTime = useRef<number>(Date.now());
+  const [mathChallenge, setMathChallenge] = useState<{ num1: number; num2: number }>({ num1: 4, num2: 3 });
+  const [mathAnswer, setMathAnswer] = useState('');
+  const [mathError, setMathError] = useState(false);
+
+  useEffect(() => {
+    // Generate randomized single-digit challenge on client mount
+    const n1 = Math.floor(Math.random() * 8) + 2;
+    const n2 = Math.floor(Math.random() * 7) + 2;
+    setMathChallenge({ num1: n1, num2: n2 });
+  }, []);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -47,7 +57,6 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
     service: defaultService,
     preferredTime: 'Anytime',
     notes: '',
-    securityHoneypot: '', // bot trap
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -55,8 +64,45 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.securityHoneypot) {
-      // Honeypot caught a bot
+
+    // 1. Behavioral Timing Gate (Automated bots fill form in < 3s)
+    const elapsedMs = Date.now() - mountTime.current;
+    if (elapsedMs < 3000) {
+      setSubmitted(true);
+      return;
+    }
+
+    // 2. Human Verification Math Challenge
+    const expectedSum = mathChallenge.num1 + mathChallenge.num2;
+    if (parseInt(mathAnswer.trim(), 10) !== expectedSum) {
+      setMathError(true);
+      return;
+    }
+    setMathError(false);
+
+    // 3. Strict Zero-URL & Domain Filter (Jason's Mandate: block URLs, customers never send them)
+    const urlPattern = /(https?:\/\/|www\.|\.[a-z]{2,}\/|[a-zA-Z0-9-]+\.(com|org|net|xyz|ru|cn|top|site|info|biz|co|me|io|online|club|work|link|edu|gov))/i;
+    if (urlPattern.test(formData.notes) || urlPattern.test(formData.fullName) || urlPattern.test(formData.phone)) {
+      // Drop silently with fake success screen so bots do not retry
+      setSubmitted(true);
+      return;
+    }
+
+    // 4. Keyword Blacklist (Jason's Mandate: include words which spammers include)
+    const blacklist = [
+      '旺商聊', 'guest post', 'backlink', 'buy backlink', 'seo service', 'seo rank',
+      'crypto', 'bitcoin', 'casino', 'marketing proposal', 'b2b leads', 'outreach',
+      'priscilla', 'soukup', 'telegram', 'whatsapp group', 'viagra', 'cialis', 'adult'
+    ];
+    const textToCheck = `${formData.fullName} ${formData.notes} ${formData.email}`.toLowerCase();
+    if (blacklist.some(word => textToCheck.includes(word.toLowerCase()))) {
+      setSubmitted(true);
+      return;
+    }
+
+    // 5. Telephone Sanity Check (at least 8 digits, no alphabetic characters)
+    const digitsOnly = formData.phone.replace(/\D/g, '');
+    if (digitsOnly.length < 8 || /[a-zA-Z]/.test(formData.phone)) {
       setSubmitted(true);
       return;
     }
@@ -91,6 +137,7 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
       _template: 'table',
       _captcha: 'false',
       _replyto: formData.email,
+      _blacklist: 'http,https,www,.xyz,.ru,casino,crypto,bitcoin,旺商聊,guest post,backlink,seo,marketing proposal,leads,traffic,Soukup,Priscilla',
     };
 
     try {
@@ -185,23 +232,23 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
 
       <form
         onSubmit={handleSubmit}
-        action={leadSubmitUrl || GLOBAL_CONTACT.leadSubmitEndpoint || 'https://formsubmit.co/ajax/comms@1str.co.uk'}
-        method="POST"
         className="space-y-4"
       >
         <input type="hidden" name="_template" value="box" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="Originating Brand" value={brandName} />
+        <input
+          type="hidden"
+          name="_blacklist"
+          value="http,https,www,.xyz,.ru,casino,crypto,bitcoin,旺商聊,guest post,backlink,seo,marketing proposal,leads,traffic,Soukup,Priscilla"
+        />
 
-        {/* Hidden Honeypot for Spam Protection */}
+        {/* Server-Side Native Honeypot for Direct POST Bots (FormSubmit drops silently if filled) */}
         <input
           type="text"
-          id={honeypotId}
-          name="website_url_check"
+          name="_honey"
           aria-hidden="true"
-          value={formData.securityHoneypot}
-          onChange={(e) => setFormData({ ...formData, securityHoneypot: e.target.value })}
-          className="hidden"
+          style={{ display: 'none' }}
           tabIndex={-1}
           autoComplete="off"
         />
@@ -327,6 +374,40 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
             className="w-full px-3.5 py-2.5 rounded-lg border-2 border-slate-300 text-base sm:text-sm text-slate-950 font-medium placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition"
           />
         </div>
+
+        {/* Dynamic Human Verification Challenge */}
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div className="flex items-center gap-2 text-slate-800 text-xs font-semibold">
+            <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[11px] font-bold shrink-0">
+              🔒
+            </span>
+            <span>
+              Security Check: What is <span className="font-bold text-slate-950">{mathChallenge.num1} + {mathChallenge.num2}</span>? <span className="text-rose-700">*</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              required
+              placeholder="Answer"
+              value={mathAnswer}
+              onChange={(e) => {
+                setMathAnswer(e.target.value);
+                if (mathError) setMathError(false);
+              }}
+              className={`w-24 px-3 py-1.5 min-h-[38px] rounded-lg border-2 text-center text-sm font-bold text-slate-950 focus:outline-none transition ${
+                mathError ? 'border-rose-500 bg-rose-50' : 'border-slate-300 bg-white focus:ring-2 focus:ring-slate-900'
+              }`}
+            />
+          </div>
+        </div>
+        {mathError && (
+          <p className="text-xs font-semibold text-rose-700 -mt-2">
+            Please enter the correct answer to complete verification.
+          </p>
+        )}
 
         <button
           type="submit"
