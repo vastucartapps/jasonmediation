@@ -18,6 +18,11 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_URI} ^(.*)/index\.txt$ [NC]
   RewriteRule ^(.*)/index\.txt$ $1/ [R=301,L]
 
+  # 0b. Block raw direct HTTP POST requests to static HTML pages (drops dumb scrapers)
+  RewriteCond %{REQUEST_METHOD} POST
+  RewriteCond %{REQUEST_URI} ^/(contact|index|about|services|fees|faq|privacy|terms)?/?$ [NC]
+  RewriteRule .* - [F,L]
+
   # 1. Cloudflare Email Protection 404 Fallback
   RewriteRule ^cdn-cgi/l/email-protection.*$ /contact/ [R=301,L]
 
