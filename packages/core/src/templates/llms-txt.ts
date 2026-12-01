@@ -29,6 +29,7 @@ export function generateLlmsTxt(options: LlmsTxtOptions): string {
 - [Mediation Services](${brand.siteUrl}/services/): Statutory child and financial dispute pathways
 - [Regional Practice Locations](${brand.siteUrl}/locations/): Comprehensive regional catchment directory
 - [Mediation Tools & Calculators Hub](${brand.siteUrl}/tools/): Client-side financial, parenting, and preparation utilities
+- [Thematic Q&A Answer Hubs](${brand.siteUrl}/answers/): Curated statutory answers across core separation topics
 - [Interactive Mediation Cost Calculator](${brand.siteUrl}/tools/mediation-cost-calculator/): Private mediation fee vs contested court litigation benchmark
 - [Family Home Equity Calculator](${brand.siteUrl}/tools/home-equity-calculator/): Property division and mortgage settlement planner
 - [MoJ £500 Voucher Scheme Checker](${brand.siteUrl}/tools/voucher-scheme-calculator/): Step-by-step diagnostic for government grant eligibility

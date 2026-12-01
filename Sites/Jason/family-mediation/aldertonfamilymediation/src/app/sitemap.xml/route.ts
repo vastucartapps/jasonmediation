@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { ALDERTON_BRAND } from '../../config/brand';
-import { SITE1_COUNTIES, CORE_SERVICES, SITE1_BLOG_POSTS } from '@mediation/core';
+import { SITE1_COUNTIES, CORE_SERVICES, SITE1_BLOG_POSTS, SITE1_ANSWER_HUBS } from '@mediation/core';
 
 export const dynamic = 'force-static';
 
@@ -29,7 +29,8 @@ export async function GET() {
     { loc: `${baseUrl}/tools/financial-settlement-calculator/`, lastmod, changefreq: 'monthly', priority: '0.8' },
     { loc: `${baseUrl}/tools/child-maintenance-estimator/`, lastmod, changefreq: 'monthly', priority: '0.8' },
     { loc: `${baseUrl}/tools/preparation-checklist/`, lastmod, changefreq: 'monthly', priority: '0.8' },
-    { loc: `${baseUrl}/tools/communication-assistant/`, lastmod, changefreq: 'monthly', priority: '0.8' }
+    { loc: `${baseUrl}/tools/communication-assistant/`, lastmod, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${baseUrl}/answers/`, lastmod, changefreq: 'weekly', priority: '0.85' }
   );
 
   // Services
@@ -80,6 +81,16 @@ export async function GET() {
       lastmod,
       changefreq: 'monthly',
       priority: '0.8',
+    });
+  });
+
+  // Thematic Answer Hubs
+  SITE1_ANSWER_HUBS.forEach((hub) => {
+    urls.push({
+      loc: `${baseUrl}/answers/${hub.slug}/`,
+      lastmod,
+      changefreq: 'monthly',
+      priority: '0.85',
     });
   });
 

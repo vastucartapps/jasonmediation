@@ -226,6 +226,11 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
                 </Link>
               </li>
               <li>
+                <Link href="/answers/" className="text-slate-300 hover:text-white transition block">
+                  Thematic Q&amp;A Answer Hubs
+                </Link>
+              </li>
+              <li>
                 <Link href="/tools/" className="text-amber-400 font-bold hover:underline block">
                   All Calculators &amp; Planners
                 </Link>

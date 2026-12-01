@@ -6,6 +6,7 @@ import {
   SITE1_COUNTIES,
   CORE_SERVICES,
   SITE1_BLOG_POSTS,
+  SITE1_ANSWER_HUBS,
   Breadcrumbs,
 } from '@mediation/core';
 
@@ -180,6 +181,27 @@ export default function SitemapPage() {
                   Client-side Brief, Informative, Friendly, and Firm message helper for de-escalating co-parenting friction.
                 </p>
               </div>
+            </div>
+          </div>
+
+          {/* Thematic Q&A Knowledge Hubs */}
+          <div>
+            <h2 className="text-xl font-serif font-bold text-slate-900 mb-4 border-b border-slate-200 pb-2">
+              <Link href="/answers/" className="hover:text-amber-700 transition">
+                Thematic Q&amp;A Knowledge Hubs (1,000 Answer Library Index)
+              </Link>
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {SITE1_ANSWER_HUBS.map((hub) => (
+                <div key={hub.slug} className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <Link href={`/answers/${hub.slug}/`} className="font-bold text-slate-900 hover:text-amber-700 block mb-1">
+                    {hub.title}
+                  </Link>
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                    {hub.categoryName} &bull; {hub.faqs.length} verified questions
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 

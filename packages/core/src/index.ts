@@ -19,6 +19,8 @@ export * from './components/AccreditationTrustBar';
 export * from './components/LitigationComparisonTable';
 export * from './components/LocalProcedureGuide';
 export * from './components/ArticleView';
+export * from './components/AnswerHubView';
+export * from './data/answer-hubs';
 export * from './components/MatomoTracker';
 export * from './components/MediationCalculator';
 export * from './components/tools/HomeEquityCalculator';
