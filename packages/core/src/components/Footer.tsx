@@ -226,6 +226,11 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
                 </Link>
               </li>
               <li>
+                <Link href="/tools/" className="text-amber-400 font-bold hover:underline block">
+                  All Calculators &amp; Planners
+                </Link>
+              </li>
+              <li>
                 <Link href="/tools/mediation-cost-calculator/" className="text-slate-300 hover:text-white transition block">
                   Mediation Cost Calculator
                 </Link>
@@ -241,13 +246,38 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
                 </Link>
               </li>
               <li>
+                <Link href="/tools/child-arrangements-planner/" className="text-slate-300 hover:text-white transition block">
+                  Child Arrangements Planner
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/financial-settlement-calculator/" className="text-slate-300 hover:text-white transition block">
+                  Financial Settlement Tool
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/child-maintenance-estimator/" className="text-slate-300 hover:text-white transition block">
+                  Child Maintenance Estimator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/preparation-checklist/" className="text-slate-300 hover:text-white transition block">
+                  Mediation Preparation Checklist
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/communication-assistant/" className="text-slate-300 hover:text-white transition block">
+                  BIFF Communication Assistant
+                </Link>
+              </li>
+              <li>
                 <Link href="/services/miam-assessment/" className="text-slate-300 hover:text-white transition block">
                   Statutory MIAM Guidelines
                 </Link>
               </li>
               <li>
                 <Link href="/about/" className="text-slate-300 hover:text-white transition block">
-                  Our FMC Mediators
+                  FMCA Mediator Standards
                 </Link>
               </li>
               <li>

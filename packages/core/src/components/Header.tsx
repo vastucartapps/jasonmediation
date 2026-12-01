@@ -18,11 +18,12 @@ export const Header: React.FC<HeaderProps> = ({ brand, brandVariant = 'alderton'
   const isAlderton = brandVariant === 'alderton';
 
   const navLinks = [
-    { href: '/services/', label: 'Mediation Services' },
-    { href: '/services/miam-assessment/', label: 'MIAM Assessments' },
+    { href: '/services/', label: 'Services' },
+    { href: '/services/miam-assessment/', label: 'MIAMs' },
+    { href: '/tools/', label: 'Calculators' },
     { href: '/locations/', label: 'Locations' },
-    { href: '/blog/', label: 'Guides & Advice' },
-    { href: '/about/', label: 'About Practice' },
+    { href: '/blog/', label: 'Guides' },
+    { href: '/about/', label: 'About' },
     { href: '/contact/', label: 'Contact' },
   ];
 
@@ -201,6 +202,13 @@ export const Header: React.FC<HeaderProps> = ({ brand, brandVariant = 'alderton'
               className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-50 transition"
             >
               MIAM Assessment &amp; Court Forms
+            </Link>
+            <Link
+              href="/tools/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-50 transition"
+            >
+              Interactive Calculators &amp; Planners
             </Link>
             <Link
               href="/locations/"

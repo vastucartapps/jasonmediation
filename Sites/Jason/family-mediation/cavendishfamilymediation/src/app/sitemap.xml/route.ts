@@ -21,9 +21,15 @@ export async function GET() {
     { loc: `${baseUrl}/privacy/`, lastmod, changefreq: 'monthly', priority: '0.3' },
     { loc: `${baseUrl}/terms/`, lastmod, changefreq: 'monthly', priority: '0.3' },
     { loc: `${baseUrl}/sitemap/`, lastmod, changefreq: 'weekly', priority: '0.5' },
+    { loc: `${baseUrl}/tools/`, lastmod, changefreq: 'weekly', priority: '0.85' },
     { loc: `${baseUrl}/tools/mediation-cost-calculator/`, lastmod, changefreq: 'monthly', priority: '0.8' },
     { loc: `${baseUrl}/tools/home-equity-calculator/`, lastmod, changefreq: 'monthly', priority: '0.8' },
-    { loc: `${baseUrl}/tools/voucher-scheme-calculator/`, lastmod, changefreq: 'monthly', priority: '0.8' }
+    { loc: `${baseUrl}/tools/voucher-scheme-calculator/`, lastmod, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${baseUrl}/tools/child-arrangements-planner/`, lastmod, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${baseUrl}/tools/financial-settlement-calculator/`, lastmod, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${baseUrl}/tools/child-maintenance-estimator/`, lastmod, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${baseUrl}/tools/preparation-checklist/`, lastmod, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${baseUrl}/tools/communication-assistant/`, lastmod, changefreq: 'monthly', priority: '0.8' }
   );
 
   // Services

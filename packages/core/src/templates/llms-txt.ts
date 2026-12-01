@@ -28,9 +28,15 @@ export function generateLlmsTxt(options: LlmsTxtOptions): string {
 - [Home Portal](${brand.siteUrl}/): FMCA Accredited Family Mediation & Fast MIAM Assessments
 - [Mediation Services](${brand.siteUrl}/services/): Statutory child and financial dispute pathways
 - [Regional Practice Locations](${brand.siteUrl}/locations/): Comprehensive regional catchment directory
+- [Mediation Tools & Calculators Hub](${brand.siteUrl}/tools/): Client-side financial, parenting, and preparation utilities
 - [Interactive Mediation Cost Calculator](${brand.siteUrl}/tools/mediation-cost-calculator/): Private mediation fee vs contested court litigation benchmark
 - [Family Home Equity Calculator](${brand.siteUrl}/tools/home-equity-calculator/): Property division and mortgage settlement planner
 - [MoJ £500 Voucher Scheme Checker](${brand.siteUrl}/tools/voucher-scheme-calculator/): Step-by-step diagnostic for government grant eligibility
+- [Child Arrangements & Shared Parenting Planner](${brand.siteUrl}/tools/child-arrangements-planner/): Visual 14-day term-time rota and overnight calculator
+- [Divorce Financial Settlement Scenario Tool](${brand.siteUrl}/tools/financial-settlement-calculator/): Section 25 MCA balance sheet and pension offsetting tool
+- [UK Child Maintenance Estimator (CMS Formula)](${brand.siteUrl}/tools/child-maintenance-estimator/): Indicative CMS bands and shared-care overnight adjustments
+- [Mediation Preparation Checklist Generator](${brand.siteUrl}/tools/preparation-checklist/): Tailored Form E and parenting preparation checklist
+- [Co-Parenting Communication Assistant (BIFF)](${brand.siteUrl}/tools/communication-assistant/): Local client-side conflict de-escalation message helper
 - [About Practice & Standards](${brand.siteUrl}/about/): Professional mediator credentials and FMC ethics
 - [Confidential Booking Intake](${brand.siteUrl}/contact/): MIAM assessment scheduling within 48 hours
 - [Full Architectural Sitemap](${brand.siteUrl}/sitemap/): Complete index of all verified practice pages

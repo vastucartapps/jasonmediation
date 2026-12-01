@@ -140,6 +140,46 @@ export default function SitemapPage() {
                   60-second diagnostic assessing statutory eligibility for the non-means-tested £500 Ministry of Justice child mediation grant.
                 </p>
               </div>
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <Link href="/tools/child-arrangements-planner/" className="font-bold text-stone-900 hover:text-emerald-800 block mb-1">
+                  Child Arrangements &amp; Shared Parenting Planner
+                </Link>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  Visualise 14-day term-time schedules (2-2-3, 2-2-5-5, 7/7, 10/4) and annual overnight care counts.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <Link href="/tools/financial-settlement-calculator/" className="font-bold text-stone-900 hover:text-emerald-800 block mb-1">
+                  Divorce Financial Settlement Scenario Tool
+                </Link>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  Explore illustrative Section 25 MCA property, savings, debt, and pension division scenarios.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <Link href="/tools/child-maintenance-estimator/" className="font-bold text-stone-900 hover:text-emerald-800 block mb-1">
+                  UK Child Maintenance Estimator (CMS)
+                </Link>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  Calculate indicative weekly and monthly CMS maintenance benchmarks including shared-care overnight deductions.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <Link href="/tools/preparation-checklist/" className="font-bold text-stone-900 hover:text-emerald-800 block mb-1">
+                  Mediation Preparation Checklist Generator
+                </Link>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  Generate a tailored document checklist covering ID, school timetables, Form E disclosure, and pension CEVs.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <Link href="/tools/communication-assistant/" className="font-bold text-stone-900 hover:text-emerald-800 block mb-1">
+                  Co-Parenting Communication Assistant (BIFF)
+                </Link>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  Client-side Brief, Informative, Friendly, and Firm message helper for de-escalating co-parenting friction.
+                </p>
+              </div>
             </div>
           </div>
 
