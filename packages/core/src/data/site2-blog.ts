@@ -5,7 +5,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "slug": "house-deposit-provided-by-parents-divorce-mediation",
     "title": "What Happens to a House Deposit Provided by Parents in Divorce? UK Family Law Guide",
     "metaTitle": "Parental House Deposit in Divorce | UK Law & Rights",
-    "metaDescription": "How family courts and mediation treat Bank of Mum and Dad deposits in divorce. Gifts vs loans, Deeds of Trust, and ring-fencing family wealth under Section 25.",
+    "metaDescription": "How family courts and mediation treat family deposits in divorce. Gifts vs loans, Deeds of Trust, and ring-fencing family wealth under Section 25.",
     "clusterNumber": "07",
     "clusterName": "Deposits, Inheritance & Family Money",
     "summary": "How English family courts and mediation treat \"Bank of Mum and Dad\" deposit contributions, gifts vs loans, Deeds of Trust, and ring-fencing non-matrimonial wealth.",
@@ -17,7 +17,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "relatedTownSlugs": [
       "ipswich",
       "chelmsford",
-      "tunbridge-wells",
+      "gillingham",
       "colchester"
     ],
     "relatedPostSlugs": [
@@ -117,7 +117,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "slug": "inherited-money-used-for-mortgage-separation-mediation",
     "title": "I Used My Inheritance to Pay Off Our Mortgage: What Happens When We Separate?",
     "metaTitle": "Inheritance Used for Mortgage: Separation Rules UK",
-    "metaDescription": "Protecting inherited money used to repay a matrimonial mortgage. How to establish non-matrimonial property and negotiate fair clean break orders in mediation.",
+    "metaDescription": "Protecting inherited money used to repay a matrimonial mortgage. Establish non-matrimonial property and negotiate fair clean break orders in mediation.",
     "clusterNumber": "07",
     "clusterName": "Deposits, Inheritance & Family Money",
     "summary": "Non-matrimonial property, mingling of inherited capital into the matrimonial home, and how mediation constructs fair financial clean breaks.",
@@ -130,7 +130,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
       "ipswich",
       "colchester",
       "maidstone",
-      "brighton"
+      "brighton-and-hove"
     ],
     "relatedPostSlugs": [
       "house-deposit-provided-by-parents-divorce-mediation",
@@ -229,10 +229,10 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "slug": "can-parent-relocate-with-child-uk-internal-relocation",
     "title": "Can a Parent Relocate with a Child Within the UK? Internal Relocation Law",
     "metaTitle": "Can a Parent Relocate with Child in UK? Law Guide",
-    "metaDescription": "UK internal relocation laws, Prohibited Steps Orders, and distance co-parenting. How to reach sustainable relocation agreements through accredited mediation.",
+    "metaDescription": "UK internal relocation laws, Prohibited Steps Orders, and co-parenting. How to reach sustainable relocation agreements through accredited mediation.",
     "clusterNumber": "04",
     "clusterName": "Relocation & Long-Distance Parenting",
-    "summary": "Legal rules governing internal relocation within England, Scotland, and Wales, Section 8 Specific Issue Orders, Prohibited Steps Orders, and mediated travel solutions.",
+    "summary": "Legal rules governing internal relocation within England and Wales (and separate jurisdictions like Scotland/Northern Ireland), Section 8 Specific Issue Orders, Prohibited Steps Orders, and mediated travel solutions.",
     "readingTime": "9 min read",
     "publishedDate": "16 September 2026",
     "targetKeyword": "can a parent relocate with a child within the uk law",
@@ -241,8 +241,8 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "relatedTownSlugs": [
       "ipswich",
       "chelmsford",
-      "brighton",
-      "tunbridge-wells"
+      "brighton-and-hove",
+      "gillingham"
     ],
     "relatedPostSlugs": [
       "who-pays-child-travel-costs-after-parental-relocation",
@@ -361,7 +361,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
       "dividing-six-week-summer-holiday-separated-parents"
     ],
     "coreQuestion": "When one parent moves to a new town or county, who is legally responsible for funding and conducting the travel for weekend handovers?",
-    "directAnswer": "English family law does not impose an automatic statutory formula for travel expenses. However, the prevailing judicial principle and mediation standard is that the parent who initiated the relocation should bear primary responsibility for the resulting travel burden—either by undertaking the driving, purchasing train tickets, or meeting halfway at an agreed neutral location. Furthermore, paying parents who incur significant travel costs to maintain contact can apply to the Child Maintenance Service (CMS) for a \"special expenses variation\" to reduce their maintenance liability.",
+    "directAnswer": "English family law does not impose an automatic statutory formula for travel expenses. However, the prevailing judicial principle and mediation standard is that the parent who initiated the relocation should bear primary responsibility for the resulting travel burden - either by undertaking the driving, purchasing train tickets, or meeting halfway at an agreed neutral location. Furthermore, paying parents who incur significant travel costs to maintain contact can apply to the Child Maintenance Service (CMS) for a \"special expenses variation\" to reduce their maintenance liability.",
     "legalFramework": "Children Act 1989 Section 8 (Child Arrangements Orders) and Child Support (Variations) Regulations 2000 Regulation 10 (contact travel costs).",
     "practicalSteps": [
       {
@@ -452,7 +452,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "slug": "final-salary-pension-sharing-divorce-mediation",
     "title": "Final Salary Pension Sharing in Divorce: CEV vs True Capital Value in Mediation",
     "metaTitle": "Final Salary Pension Sharing in Divorce | CEV Guide",
-    "metaDescription": "Why Cash Equivalent Values (CEV) mislead in defined benefit pensions. Protect your true retirement capital with specialist PODE pension reports in mediation.",
+    "metaDescription": "Why Cash Equivalent Values mislead in defined benefit pensions. Protect retirement capital with specialist PODE pension reports in accredited mediation.",
     "clusterNumber": "06",
     "clusterName": "Pensions, CEVs & Actuarial Splitting",
     "summary": "A critical UK guide on defined benefit (final salary) pensions in divorce, why Cash Equivalent Values (CEVs) are misleading, and how mediation structures Pension Sharing Orders.",
@@ -464,8 +464,8 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "relatedTownSlugs": [
       "ipswich",
       "chelmsford",
-      "tunbridge-wells",
-      "brighton"
+      "gillingham",
+      "brighton-and-hove"
     ],
     "relatedPostSlugs": [
       "offsetting-pension-against-house-equity-mediation",
@@ -564,7 +564,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "slug": "offsetting-pension-against-house-equity-mediation",
     "title": "Offsetting a Pension Against House Equity: Risks & Valuation Rules in Mediation",
     "metaTitle": "Pension Offsetting vs House Equity | UK Divorce Law",
-    "metaDescription": "The risks and calculation rules of trading pension rights for home equity. Achieve a balanced, court-approved financial clean break without costly litigation.",
+    "metaDescription": "Risks and rules of trading pension rights for home equity. Achieve a balanced, court-approved financial clean break without costly court litigation.",
     "clusterNumber": "06",
     "clusterName": "Pensions, CEVs & Actuarial Splitting",
     "summary": "How to calculate pension offsetting against property equity, avoiding unfair valuations, and structuring clean breaks through family mediation.",
@@ -676,7 +676,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "slug": "statutory-miam-exemptions-court-scrutiny-rules",
     "title": "Statutory MIAM Exemptions & Court Scrutiny Rules: The April 2024 Legal Crackdown",
     "metaTitle": "2024 MIAM Exemption Rules & Family Court Scrutiny",
-    "metaDescription": "April 2024 FPR legal reforms targeting fraudulent MIAM exemptions. Avoid court strike-outs and adverse cost sanctions with accredited mediator certification.",
+    "metaDescription": "April 2024 FPR reforms targeting unlawful MIAM exemptions. Avoid court strike-outs and adverse cost sanctions with accredited mediator certification.",
     "clusterNumber": "08",
     "clusterName": "MIAM, Court Forms & Procedures",
     "summary": "The strict rules for claiming a MIAM exemption in England and Wales, how courts audit Form C100 and Form A, and avoiding adverse cost orders.",
@@ -688,7 +688,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "relatedTownSlugs": [
       "ipswich",
       "chelmsford",
-      "tunbridge-wells",
+      "gillingham",
       "maidstone"
     ],
     "relatedPostSlugs": [
@@ -697,8 +697,8 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
       "house-deposit-provided-by-parents-divorce-mediation"
     ],
     "coreQuestion": "What are the legitimate statutory grounds for skipping a MIAM, and how are family courts penalizing unjustified exemption claims in 2026?",
-    "directAnswer": "Following the Ministry of Justice’s major amendments to the Family Procedure Rules (FPR 2024) in April 2024, claiming a MIAM exemption without robust, verifiable evidence is no longer tolerated by English family courts. Self-certification exemptions have been severely curtailed. If an exemption is claimed on Form C100 or Form A without satisfying the strict statutory criteria (such as formal domestic abuse evidence, urgent protective injunctions, or foreign residence), family judges will halt proceedings, order parties to mediation, and can impose severe adverse legal cost penalties under FPR Part 28.3.",
-    "legalFramework": "Children and Families Act 2014 Section 10, Family Procedure Rules 2010 Part 3 (amended April 2024), and FPR Part 28.3(7) (judicial cost sanctions).",
+    "directAnswer": "Following the Ministry of Justice amendments to Family Procedure Rules 2010, Part 3 (as amended 29 April 2024), claiming a MIAM exemption without robust, verifiable evidence is closely scrutinized by English family courts. Non-evidenced self-certification exemptions have been curtailed. If an exemption is claimed on Form C100 or Form A without satisfying strict statutory criteria (such as formal domestic abuse evidence, urgent protective injunctions, or foreign residence), family judges may pause proceedings and consider costs under FPR Part 28.3, primarily in financial remedy cases (cost orders in children proceedings remain rare).",
+    "legalFramework": "Children and Families Act 2014 Section 10, Family Procedure Rules 2010 Part 3 (as amended 29 April 2024), and FPR Part 28.3(7) (judicial cost discretion).",
     "practicalSteps": [
       {
         "step": "Audit Your Circumstances Against Statutory Exemption Categories",
@@ -714,7 +714,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
       },
       {
         "step": "Avoid Strategic Refusal to Delay Court Proceedings",
-        "detail": "Be aware that judges will order parties who unreasonably refuse mediation to pay the other party’s wasted legal costs under amended FPR Part 28.3."
+        "detail": "Under amended FPR Part 28.3, courts may take into account an unreasonable failure to attend a MIAM or mediate when deciding costs, primarily in financial remedy proceedings; costs orders in children proceedings remain rare."
       },
       {
         "step": "Present a Mediator-Signed Certificate for Immediate Court Portal Acceptance",
@@ -742,7 +742,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "faqs": [
       {
         "question": "Can I simply tick the exemption box on Form C100 if I do not want to see my ex?",
-        "answer": "No. Since April 2024, judges scrutinize all exemptions at the first hearing. If you claimed an exemption without valid evidence, the judge will stay your case and can order you to pay the other side’s legal costs."
+        "answer": "No. Since 29 April 2024, judges scrutinize all exemptions at the first hearing. If you claimed an exemption without valid evidence, the judge may stay your case for mediation and take unreasonable refusal into account on costs (primarily in financial cases; cost orders in children cases remain rare)."
       },
       {
         "question": "What evidence is accepted to prove domestic abuse for a MIAM exemption?",
@@ -757,8 +757,8 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
         "answer": "Urgency is strictly defined: imminent risk to life, immediate risk of unlawful child removal from the UK, or imminent risk of significant dissipation of assets."
       },
       {
-        "question": "Can my ex be forced to pay my legal fees if they refuse to mediate?",
-        "answer": "Yes. Under FPR Part 28.3(7), family judges now have explicit powers to order a party who unreasonably refuses to engage in mediation to pay their former partner’s legal costs."
+        "question": "Can my ex be ordered to pay my legal fees if they refuse to mediate?",
+        "answer": "Under amended FPR Part 28.3(7), family judges may take into account an unreasonable refusal to attend a MIAM or engage in non-court dispute resolution when deciding costs, primarily in financial remedy proceedings; cost orders in children proceedings remain rare."
       },
       {
         "question": "How long does an individual MIAM meeting take?",
@@ -770,7 +770,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
       },
       {
         "question": "What happens if the mediator determines that my case is unsuitable for mediation?",
-        "answer": "If the mediator concludes that mediation is unsuitable due to safeguarding or power imbalances, they sign Page 9 of Form C100 or Page 2 of Form A immediately."
+        "answer": "If the mediator concludes that mediation is unsuitable due to safeguarding or power imbalances, they sign Page 9 of Form C100 or Page 4 of Form A immediately (valid for 4 months)."
       },
       {
         "question": "Does attending a MIAM mean I have to reach an agreement?",
@@ -800,7 +800,7 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "relatedTownSlugs": [
       "ipswich",
       "chelmsford",
-      "tunbridge-wells",
+      "gillingham",
       "colchester"
     ],
     "relatedPostSlugs": [

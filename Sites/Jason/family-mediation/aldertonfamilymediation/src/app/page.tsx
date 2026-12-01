@@ -1,7 +1,17 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ALDERTON_BRAND } from '../config/brand';
+
+export const metadata: Metadata = {
+  title: `${ALDERTON_BRAND.brandName} | FMC-Accredited Mediation`,
+  description:
+    'FMC-accredited family mediation practice serving the East Midlands. Rapid MIAM assessments, child rotas & financial clean breaks. Book online in 48 hours.',
+  alternates: {
+    canonical: `${ALDERTON_BRAND.siteUrl}/`,
+  },
+};
 import {
   CORE_SERVICES,
   SITE1_COUNTIES,
@@ -63,7 +73,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-bold backdrop-blur-sm">
                 <AwardSealIcon className="w-4 h-4 text-amber-400" />
-                <span>Family Mediation Council (FMC) Accredited Practice</span>
+                <span>FMCA-Accredited Mediators (Family Mediation Council)</span>
               </div>
 
               <h1 className="text-fluid-hero font-serif font-bold text-white tracking-tight leading-tight">
@@ -71,7 +81,7 @@ export default function HomePage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-100 leading-relaxed max-w-2xl font-normal">
-                Guiding separated parents and couples across the East Midlands through constructive child arrangements and fair financial settlements—avoiding the emotional and financial strain of courtroom litigation.
+                Guiding separated parents and couples across the East Midlands through constructive child arrangements and fair financial settlements - avoiding the emotional and financial strain of courtroom litigation.
               </p>
 
               {/* Trust Indicators in clean pills */}
@@ -164,20 +174,20 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-400">92%</div>
-              <div className="text-xs sm:text-sm text-slate-100 font-medium mt-1">Resolution Rate Without Court Litigation</div>
+              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-400">Child-Focused</div>
+              <div className="text-xs sm:text-sm text-slate-100 font-medium mt-1">Structured Parenting &amp; Family Solutions</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-400">24–48 hrs</div>
-              <div className="text-xs sm:text-sm text-slate-100 font-medium mt-1">Average MIAM Appointment Waiting Time</div>
+              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-400">24-48 hrs</div>
+              <div className="text-xs sm:text-sm text-slate-100 font-medium mt-1">Typical MIAM Appointment Availability</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-400">£15,000+</div>
-              <div className="text-xs sm:text-sm text-slate-100 font-medium mt-1">Average Savings Compared to Court Litigation</div>
+              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-400">Up to £500</div>
+              <div className="text-xs sm:text-sm text-slate-100 font-medium mt-1">MoJ Voucher Toward Eligible Joint Sessions</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-400">100%</div>
-              <div className="text-xs sm:text-sm text-slate-100 font-medium mt-1">FMC Accredited Family Mediators</div>
+              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-400">FMCA</div>
+              <div className="text-xs sm:text-sm text-slate-100 font-medium mt-1">Independent FMC-Accredited Mediators</div>
             </div>
           </div>
         </div>

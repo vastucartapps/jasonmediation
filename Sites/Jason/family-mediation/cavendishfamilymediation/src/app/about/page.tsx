@@ -15,14 +15,14 @@ import {
 export const metadata: Metadata = {
   title: `About Our FMC Practice | ${CAVENDISH_BRAND.brandName}`,
   description:
-    'Learn about our FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the South East.',
+    'FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the South East.',
   alternates: {
     canonical: `${CAVENDISH_BRAND.siteUrl}/about/`,
   },
   openGraph: {
     title: `About Our FMC Practice | ${CAVENDISH_BRAND.brandName}`,
     description:
-      'Learn about our FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the South East.',
+      'FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the South East.',
     url: `${CAVENDISH_BRAND.siteUrl}/about/`,
     type: 'website',
     images: [
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `About Our FMC Practice | ${CAVENDISH_BRAND.brandName}`,
     description:
-      'Learn about our FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the South East.',
+      'FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the South East.',
     images: [`${CAVENDISH_BRAND.siteUrl}/images/hero-mediation.webp`],
   },
 };
@@ -61,7 +61,7 @@ export default function AboutPage() {
               About {CAVENDISH_BRAND.brandName}
             </h1>
             <p className="text-emerald-100 text-sm sm:text-base leading-relaxed">
-              We are an elite, FMC-accredited dispute resolution practice providing discrete, calm, and legally verified mediation across Suffolk, Essex, Kent, and Sussex.
+              We operate as a dedicated dispute resolution introductory platform connecting separating couples with independent mediators accredited by the Family Mediation Council (FMCA) across Suffolk, Essex, Kent, and Sussex.
             </p>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
                 Our Foundational Mission
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mb-4">
-                Discrete Resolution, Protecting Family Legacies
+                Discreet Resolution, Protecting Family Legacies
               </h2>
               <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
                 Separation in the South East often involves intricate financial realities: commuting commitments, high-value property portfolios, complex pensions, and business interests. When disputes escalate into court, costs quickly spiral into tens of thousands of pounds.
@@ -95,10 +95,10 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="font-serif font-bold text-stone-900 text-base">
-                    FMC Accredited Practice
+                    FMCA-Accredited Mediator Panel
                   </h3>
                   <p className="text-xs text-stone-700 font-medium">
-                    Regulated under the Family Mediation Council Standards Board
+                    Independent mediators regulated by the Family Mediation Council Standards Board
                   </p>
                 </div>
               </div>

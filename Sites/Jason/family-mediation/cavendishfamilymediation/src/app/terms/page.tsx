@@ -4,16 +4,16 @@ import { CAVENDISH_BRAND } from '../../config/brand';
 import { Breadcrumbs } from '@mediation/core';
 
 export const metadata: Metadata = {
-  title: `Terms of Engagement | ${CAVENDISH_BRAND.shortName}`,
+  title: `Terms of Engagement & Introducer Notice | Cavendish`,
   description:
-    'Terms of engagement, FMC mediation code of conduct, assessment cancellation policies, and fee arrangements.',
+    'Terms of engagement, mediator introduction framework, Family Mediation Council standards, cancellation policies, and transparent fee arrangements.',
   alternates: {
     canonical: `${CAVENDISH_BRAND.siteUrl}/terms/`,
   },
   openGraph: {
-    title: `Terms of Engagement | ${CAVENDISH_BRAND.shortName}`,
+    title: `Terms of Engagement & Introducer Notice | Cavendish`,
     description:
-      'Terms of engagement, FMC mediation code of conduct, assessment cancellation policies, and fee arrangements.',
+      'Terms of engagement, mediator introduction framework, Family Mediation Council standards, cancellation policies, and transparent fee arrangements.',
     url: `${CAVENDISH_BRAND.siteUrl}/terms/`,
     type: 'website',
     images: [
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Terms of Engagement | ${CAVENDISH_BRAND.shortName}`,
+    title: `Terms of Engagement & Introducer Notice | Cavendish`,
     description:
-      'Terms of engagement, FMC mediation code of conduct, assessment cancellation policies, and fee arrangements.',
+      'Terms of engagement, mediator introduction framework, Family Mediation Council standards, cancellation policies, and transparent fee arrangements.',
     images: [`${CAVENDISH_BRAND.siteUrl}/images/hero-mediation.webp`],
   },
 };
@@ -56,10 +56,10 @@ export default function TermsPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-xs sm:text-sm text-stone-700 leading-relaxed">
           <div>
             <h2 className="text-lg font-serif font-bold text-stone-900 mb-2">
-              1. Nature of Mediation Services
+              1. Introducer Role &amp; Nature of Mediation Services
             </h2>
             <p>
-              Family mediation is a voluntary, non-adversarial dispute resolution process. The mediator acts as an impartial facilitator and does not represent either party or provide partisan legal advice. Parties are strongly encouraged to obtain independent legal advice alongside mediation.
+              {CAVENDISH_BRAND.brandName} operates as an introductory and referral platform connecting separating couples with independent mediators accredited by the Family Mediation Council (FMCA). We do not provide legal advice or act as a firm of solicitors. The mediator acts as an impartial facilitator and does not represent either party. Independent legal advice from a family solicitor is recommended before converting mediation proposals into an enforceable Consent Order.
             </p>
           </div>
 

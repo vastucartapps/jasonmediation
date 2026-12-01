@@ -57,7 +57,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
       {
         question: 'What is a Mesher Order?',
-        answer: 'A Mesher Order is a court order that defers the sale of the family home until a triggering event occurs—typically when the youngest child turns 18 or finishes secondary education, or if the resident parent remarries or cohabits.',
+        answer: 'A Mesher Order is a court order that defers the sale of the family home until a triggering event occurs - typically when the youngest child turns 18 or finishes secondary education, or if the resident parent remarries or cohabits.',
       },
       {
         question: 'How does mediation help resolve property disputes?',

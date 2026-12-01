@@ -34,6 +34,8 @@ FORBIDDEN_AI_SUBSTRINGS = [
     "tapestry of",
     "beacon of",
     "plethora of",
+    "nestled in the heart of",
+    "look no further",
 ]
 
 SHINGLE_WIDTH = 5
@@ -96,17 +98,26 @@ def audit_site(site_dir):
     print(f"🔍 Discovered {len(html_files)} rendered HTML pages to audit.")
 
     gates = {
-        "Gate 1: CWV & Technical Hygiene (Preload/Lazy/Dash/Headings)": {"pass": True, "issues": []},
+        "Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)": {"pass": True, "issues": []},
         "Gate 2: Google Search Console & Discovery (Sitemap/Robots/Canonical)": {"pass": True, "issues": []},
-        "Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)": {"pass": True, "issues": []},
+        "Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)": {"pass": True, "issues": []},
         "Gate 4: Anti-Doorway 3-of-4 Material Gate & Similarity": {"pass": True, "issues": []},
         "Gate 5: Routing & Entity Isolation (Anti-Cannibalization)": {"pass": True, "issues": []},
         "Gate 6: 40% Value Delta & Information Gain Scoring": {"pass": True, "issues": []},
         "Gate 7: Dynamic DOM & Visual Layout Spintax (Modulo Rotation)": {"pass": True, "issues": []},
         "Gate 8: Spiderweb Internal Graph & External Authority Citations": {"pass": True, "issues": []},
-        "Gate 9: GEO/AEO/BLUF & No-GBP Unified Schema (@graph)": {"pass": True, "issues": []},
+        "Gate 9: GEO/AEO/BLUF & Schema Validation (Rich Results / Org / Article)": {"pass": True, "issues": []},
         "Gate 10: CRO & Lead Monetization (Sticky Call / Funnel / Numbers)": {"pass": True, "issues": []},
     }
+
+    # Check CSS Bundle Size (> 40 KB protection against Tailwind purge errors)
+    css_files = glob.glob(os.path.join(site_dir, "**/*.css"), recursive=True)
+    total_css_bytes = sum(os.path.getsize(f) for f in css_files)
+    if len(html_files) > 3 and total_css_bytes < 40 * 1024:
+        gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["pass"] = False
+        gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["issues"].append(
+            f"Tailwind CSS bundle size is critically low ({total_css_bytes / 1024:.1f} KB < 40 KB). Check tailwind.config content paths for purging bugs."
+        )
 
     # 1. Check robots.txt, sitemap.xml, llms.txt in root
     robots_path = os.path.join(site_dir, "robots.txt")
@@ -149,6 +160,7 @@ def audit_site(site_dir):
     for path in html_files:
         rel_path = os.path.relpath(path, site_dir)
         is_404_page = rel_path.startswith("_not-found") or rel_path.startswith("404")
+        is_homepage = rel_path in ["index.html", "index.htm"]
 
         with open(path, "r", encoding="utf-8", errors="ignore") as f:
             content = f.read()
@@ -175,20 +187,20 @@ def audit_site(site_dir):
 
         # Gate 1: CWV & Technical Hygiene
         if "—" in body_text:
-            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/Dash/Headings)"]["pass"] = False
-            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/Dash/Headings)"]["issues"].append(
+            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["pass"] = False
+            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["issues"].append(
                 f"{rel_path}: Em-dash (—) found in visible copy. Use regular hyphens (-)."
             )
 
         h1_tags = soup.find_all("h1")
         if len(h1_tags) == 0:
-            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/Dash/Headings)"]["pass"] = False
-            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/Dash/Headings)"]["issues"].append(
+            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["pass"] = False
+            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["issues"].append(
                 f"{rel_path}: Missing <h1> tag."
             )
         elif len(h1_tags) > 1:
-            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/Dash/Headings)"]["pass"] = False
-            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/Dash/Headings)"]["issues"].append(
+            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["pass"] = False
+            gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["issues"].append(
                 f"{rel_path}: Multiple <h1> tags found ({len(h1_tags)}). Exactly one H1 allowed."
             )
 
@@ -198,7 +210,7 @@ def audit_site(site_dir):
         for h in headings:
             curr_level = int(h.name[1])
             if prev_level > 0 and curr_level > prev_level + 1:
-                gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/Dash/Headings)"]["issues"].append(
+                gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["issues"].append(
                     f"{rel_path}: Heading hierarchy skipped from <h{prev_level}> to <h{curr_level}> ('{h.get_text()[:30]}...')"
                 )
             prev_level = curr_level
@@ -207,8 +219,8 @@ def audit_site(site_dir):
         for img in soup.find_all("img"):
             src = img.get("src", "unknown")
             if not img.get("alt"):
-                gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["pass"] = False
-                gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["issues"].append(
+                gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["pass"] = False
+                gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["issues"].append(
                     f"{rel_path}: Image '{src}' missing descriptive alt attribute."
                 )
 
@@ -220,25 +232,43 @@ def audit_site(site_dir):
                 f"{rel_path}: Missing self-referential canonical tag."
             )
 
-        # Gate 3: Title & Meta Description Lengths
+        # Gate 3: Title Boundaries (Strictly 45 to 60 characters)
         title_tag = soup.find("title")
         title_text = title_tag.string.strip() if title_tag and title_tag.string else ""
         if not title_text:
-            gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["pass"] = False
-            gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["issues"].append(
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["pass"] = False
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["issues"].append(
                 f"{rel_path}: Missing <title> tag."
             )
-        elif len(title_text) > 75:
-            gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["issues"].append(
-                f"{rel_path}: Title tag is long ({len(title_text)} chars): '{title_text[:40]}...'"
+        elif len(title_text) > 60:
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["issues"].append(
+                f"{rel_path}: Title tag too long ({len(title_text)} chars > 60 chars optimal): '{title_text[:45]}...'"
+            )
+        elif len(title_text) < 40 and not is_homepage:
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["issues"].append(
+                f"{rel_path}: Title tag too short ({len(title_text)} chars < 45 chars): '{title_text}'"
             )
 
+        # Gate 3: Meta Description Boundaries (Strictly 120 to 155 characters)
         meta_desc = soup.find("meta", attrs={"name": "description"})
         desc_text = meta_desc.get("content", "").strip() if meta_desc else ""
         if not desc_text:
-            gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["pass"] = False
-            gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["issues"].append(
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["pass"] = False
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["issues"].append(
                 f"{rel_path}: Missing meta description."
+            )
+        elif len(desc_text) > 155:
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["issues"].append(
+                f"{rel_path}: Meta description too long ({len(desc_text)} chars > 155 chars): '{desc_text[:50]}...'"
+            )
+
+        # Gate 3: OpenGraph Completeness
+        og_title = soup.find("meta", property="og:title")
+        og_desc = soup.find("meta", property="og:description")
+        og_image = soup.find("meta", property="og:image")
+        if not og_title or not og_desc or not og_image:
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["issues"].append(
+                f"{rel_path}: Incomplete Open Graph tags (requires og:title, og:description, og:image)."
             )
 
         # Link Extraction & Validation
@@ -264,8 +294,8 @@ def audit_site(site_dir):
                 internal_links_graph[rel_path].add(normalized_target)
                 target_full = os.path.join(site_dir, normalized_target)
                 if not os.path.isfile(target_full):
-                    gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["pass"] = False
-                    gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["issues"].append(
+                    gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["pass"] = False
+                    gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["issues"].append(
                         f"{rel_path}: Broken internal link to '{href}' (Target '{normalized_target}' does not exist)."
                     )
 
@@ -283,8 +313,8 @@ def audit_site(site_dir):
         # AI Footprint Sanitization
         for forbidden in FORBIDDEN_AI_SUBSTRINGS:
             if forbidden in content_lower:
-                gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/Dash/Headings)"]["pass"] = False
-                gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/Dash/Headings)"]["issues"].append(
+                gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["pass"] = False
+                gates["Gate 1: CWV & Technical Hygiene (Preload/Lazy/CSS Bundle/Headings)"]["issues"].append(
                     f"{rel_path}: Found forbidden AI phrase '{forbidden}'"
                 )
 
@@ -310,29 +340,42 @@ def audit_site(site_dir):
         # Gate 9: Schema Check
         schemas = soup.find_all("script", type="application/ld+json")
         if not schemas:
-            gates["Gate 9: GEO/AEO/BLUF & No-GBP Unified Schema (@graph)"]["pass"] = False
-            gates["Gate 9: GEO/AEO/BLUF & No-GBP Unified Schema (@graph)"]["issues"].append(
+            gates["Gate 9: GEO/AEO/BLUF & Schema Validation (Rich Results / Org / Article)"]["pass"] = False
+            gates["Gate 9: GEO/AEO/BLUF & Schema Validation (Rich Results / Org / Article)"]["issues"].append(
                 f"{rel_path}: Missing JSON-LD Schema."
             )
         else:
             has_graph = False
+            has_org = False
+            has_bare_web_app = False
             for s in schemas:
                 try:
                     data = json.loads(s.string)
+                    nodes = data.get("@graph", [data]) if isinstance(data, dict) else (data if isinstance(data, list) else [])
                     if isinstance(data, dict) and "@graph" in data:
                         has_graph = True
-                        break
+                    for node in nodes:
+                        ntype = node.get("@type", "")
+                        if "Organization" in ntype or ntype == "Organization":
+                            has_org = True
+                        if ntype == "WebApplication" and "aggregateRating" not in node and "review" not in node:
+                            has_bare_web_app = True
                 except Exception:
                     pass
-            if not has_graph:
-                gates["Gate 9: GEO/AEO/BLUF & No-GBP Unified Schema (@graph)"]["issues"].append(
-                    f"{rel_path}: Schema not unified inside single @graph array."
+
+            if is_homepage and not has_org:
+                gates["Gate 9: GEO/AEO/BLUF & Schema Validation (Rich Results / Org / Article)"]["issues"].append(
+                    f"{rel_path}: Homepage missing explicit Organization schema."
+                )
+            if has_bare_web_app:
+                gates["Gate 9: GEO/AEO/BLUF & Schema Validation (Rich Results / Org / Article)"]["issues"].append(
+                    f"{rel_path}: Standalone WebApplication schema lacks aggregateRating/review (Ahrefs Google Rich Results error). Nest inside SoftwareApplication or link to Service."
                 )
 
         # Table presence for GEO
         tables = soup.find_all("table")
         if not tables and not rel_path.startswith(("privacy", "terms", "sitemap", "contact", "about")):
-            gates["Gate 9: GEO/AEO/BLUF & No-GBP Unified Schema (@graph)"]["issues"].append(
+            gates["Gate 9: GEO/AEO/BLUF & Schema Validation (Rich Results / Org / Article)"]["issues"].append(
                 f"{rel_path}: Missing structured HTML <table> for pricing, permits, or technical specifications."
             )
 
@@ -348,7 +391,7 @@ def audit_site(site_dir):
         for s in sh:
             doc_freq[s] += 1
 
-    # Check Orphan Pages
+    # Check Orphan Pages and Inlink Deficits (>= 2 inlinks standard)
     inbound_counts = Counter()
     for src, targets in internal_links_graph.items():
         for t in targets:
@@ -358,10 +401,15 @@ def audit_site(site_dir):
         if p.startswith(("_not-found", "404", "index.html")):
             continue
         alt_p = os.path.join(p, "index.html") if not p.endswith(".html") else p
-        if inbound_counts[p] == 0 and inbound_counts[alt_p] == 0:
-            gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["pass"] = False
-            gates["Gate 3: Ahrefs 100/100 Health (Title/Meta/Alt/Broken Links/Orphans)"]["issues"].append(
+        total_inlinks = inbound_counts[p] + inbound_counts[alt_p]
+        if total_inlinks == 0:
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["pass"] = False
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["issues"].append(
                 f"Orphan page detected: '{p}' has 0 internal inlinks."
+            )
+        elif total_inlinks == 1:
+            gates["Gate 3: Ahrefs 100/100 Health (Title 45-60/Meta 120-155/Alt/Broken Links/Orphans)"]["issues"].append(
+                f"Inlink deficit: '{p}' has only 1 dofollow internal inlink. Add at least 2-3 links (header/footer/sitemap)."
             )
 
     # Check DOM variance

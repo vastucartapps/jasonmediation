@@ -62,7 +62,7 @@ export default function AboutPage() {
               About {ALDERTON_BRAND.brandName}
             </h1>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              We are an accredited dispute resolution practice dedicated to providing calm, confidential, and legally verified mediation across Leicestershire, Rutland, Lincolnshire, and Nottinghamshire.
+              We operate as an introductory dispute resolution platform connecting separating parents and couples with independent mediators accredited by the Family Mediation Council (FMCA) across Leicestershire, Rutland, Lincolnshire, and Nottinghamshire.
             </p>
           </div>
         </div>

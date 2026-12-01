@@ -5,7 +5,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
     "slug": "suffolk",
     "name": "Suffolk",
     "region": "East of England",
-    "description": "Accredited, discrete family dispute resolution and court-approved MIAM services across Ipswich, Lowestoft, and Bury St Edmunds.",
+    "description": "Accredited, discreet family dispute resolution and court-approved MIAM services across Ipswich, Lowestoft, and Bury St Edmunds.",
     "towns": [
       {
         "slug": "ipswich",
@@ -26,8 +26,8 @@ export const SITE2_COUNTIES: CountyRegion[] = [
         },
         "designatedCourt": {
           "name": "Ipswich County Court and Family Court",
-          "address": "8 Arcade Street / Russell Road, Ipswich",
-          "postcode": "IP1 2DA",
+          "address": "Russell Road, Ipswich",
+          "postcode": "IP1 1EJ",
           "jurisdiction": "Designated Family Centre for Suffolk",
           "c100SubmissionNote": "The Ipswich Family Court requires all parents making private law family applications to present a mediator-signed Form C100 or Form A."
         },
@@ -48,7 +48,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Will Ipswich County Court and Family Court require proof that we attempted mediation before hearing our case?",
-            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Ipswich County Court and Family Court (8 Arcade Street / Russell Road, Ipswich, IP1 2DA) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
+            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Ipswich County Court and Family Court (Russell Road, Ipswich, IP1 1EJ) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
           },
           {
             "question": "How quickly can I receive my signed Form C100 or Form A court certificate in Ipswich?",
@@ -60,7 +60,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Ipswich access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Ipswich seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Ipswich County Court and Family Court?",
@@ -72,7 +72,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Ipswich has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Ipswich and Suffolk schools?",
@@ -134,7 +134,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Lowestoft access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Lowestoft seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Norwich Combined Court Centre / Great Yarmouth Magistrates’ Court?",
@@ -146,7 +146,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Lowestoft has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Lowestoft and Suffolk schools?",
@@ -212,7 +212,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Bury St Edmunds access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Bury St Edmunds seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Bury St Edmunds Combined Court / Ipswich Family Court?",
@@ -224,7 +224,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Bury St Edmunds has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Bury St Edmunds and Suffolk schools?",
@@ -242,7 +242,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
     "slug": "essex",
     "name": "Essex",
     "region": "East of England",
-    "description": "Premier, certified family mediation and rapid MIAM certificates across Southend-on-Sea, Colchester, and Chelmsford.",
+    "description": "Certified family mediation and rapid MIAM certificates across Southend-on-Sea, Colchester, and Chelmsford.",
     "towns": [
       {
         "slug": "southend-on-sea",
@@ -263,8 +263,8 @@ export const SITE2_COUNTIES: CountyRegion[] = [
         },
         "designatedCourt": {
           "name": "Southend County Court and Family Court",
-          "address": "Tylers House, Tylers Avenue, Southend-on-Sea",
-          "postcode": "SS1 2AW",
+          "address": "The Court House, 80 Victoria Avenue, Southend-on-Sea",
+          "postcode": "SS2 6EU",
           "jurisdiction": "South Essex Family Court Centre",
           "c100SubmissionNote": "The Southend Family Court strictly requires mediator endorsement on Form C100 applications prior to scheduling any first hearing (FHDRA)."
         },
@@ -284,7 +284,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Will Southend County Court and Family Court require proof that we attempted mediation before hearing our case?",
-            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Southend County Court and Family Court (Tylers House, Tylers Avenue, Southend-on-Sea, SS1 2AW) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
+            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Southend County Court and Family Court (The Court House, 80 Victoria Avenue, Southend-on-Sea, SS2 6EU) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
           },
           {
             "question": "How quickly can I receive my signed Form C100 or Form A court certificate in Southend-on-Sea?",
@@ -296,7 +296,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Southend-on-Sea access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Southend-on-Sea seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Southend County Court and Family Court?",
@@ -308,7 +308,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Southend-on-Sea has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Southend-on-Sea and Essex schools?",
@@ -340,8 +340,8 @@ export const SITE2_COUNTIES: CountyRegion[] = [
         },
         "designatedCourt": {
           "name": "Colchester Magistrates’ Court and Family Court",
-          "address": "Town Hall / Falkland House, 25 Southway, Colchester",
-          "postcode": "CO2 7BA",
+          "address": "St Botolph's Circus, Magdalen Street, Colchester",
+          "postcode": "CO2 7EF",
           "jurisdiction": "North Essex Family Justice Centre",
           "c100SubmissionNote": "Family court judges in Colchester expect separating parents to have genuinely explored accredited mediation before initiating contested litigation."
         },
@@ -362,7 +362,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Will Colchester Magistrates’ Court and Family Court require proof that we attempted mediation before hearing our case?",
-            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Colchester Magistrates’ Court and Family Court (Town Hall / Falkland House, 25 Southway, Colchester, CO2 7BA) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
+            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Colchester Magistrates’ Court and Family Court (St Botolph's Circus, Magdalen Street, Colchester, CO2 7EF) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
           },
           {
             "question": "How quickly can I receive my signed Form C100 or Form A court certificate in Colchester?",
@@ -374,7 +374,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Colchester access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Colchester seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Colchester Magistrates’ Court and Family Court?",
@@ -386,7 +386,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Colchester has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Colchester and Essex schools?",
@@ -416,8 +416,8 @@ export const SITE2_COUNTIES: CountyRegion[] = [
         },
         "designatedCourt": {
           "name": "Chelmsford Justice Centre",
-          "address": "Priory Place, New Street, Chelmsford",
-          "postcode": "CM1 1SU",
+          "address": "Priory Place, New London Road, Chelmsford",
+          "postcode": "CM2 0PP",
           "jurisdiction": "Designated Family Centre for Mid Essex",
           "c100SubmissionNote": "Applications submitted to Chelmsford Justice Centre must be accompanied by page 9 of Form C100 signed by an FMC-accredited mediator."
         },
@@ -438,7 +438,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Will Chelmsford Justice Centre require proof that we attempted mediation before hearing our case?",
-            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Chelmsford Justice Centre (Priory Place, New Street, Chelmsford, CM1 1SU) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
+            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Chelmsford Justice Centre (Priory Place, New London Road, Chelmsford, CM2 0PP) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
           },
           {
             "question": "How quickly can I receive my signed Form C100 or Form A court certificate in Chelmsford?",
@@ -450,7 +450,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Chelmsford access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Chelmsford seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Chelmsford Justice Centre?",
@@ -462,7 +462,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Chelmsford has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Chelmsford and Essex schools?",
@@ -534,7 +534,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Maidstone access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Maidstone seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Maidstone Combined Court Centre?",
@@ -546,7 +546,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Maidstone has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Maidstone and Kent schools?",
@@ -575,8 +575,8 @@ export const SITE2_COUNTIES: CountyRegion[] = [
         },
         "designatedCourt": {
           "name": "Medway County Court and Family Court",
-          "address": "Anchor Boulevard, Crossways Business Park / 47-51 High St, Chatham",
-          "postcode": "ME4 4UQ",
+          "address": "Gun Wharf, Dock Road, Chatham",
+          "postcode": "ME4 4AR",
           "jurisdiction": "Medway and North Kent Family Court Circuit",
           "c100SubmissionNote": "Medway Family Court will return uncertified private family applications. Our accredited practitioners supply the verified court paperwork."
         },
@@ -597,7 +597,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Will Medway County Court and Family Court require proof that we attempted mediation before hearing our case?",
-            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Medway County Court and Family Court (Anchor Boulevard, Crossways Business Park / 47-51 High St, Chatham, ME4 4UQ) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
+            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Medway County Court and Family Court (Gun Wharf, Dock Road, Chatham, ME4 4AR) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
           },
           {
             "question": "How quickly can I receive my signed Form C100 or Form A court certificate in Gillingham?",
@@ -609,7 +609,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Gillingham access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Gillingham seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Medway County Court and Family Court?",
@@ -621,7 +621,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Gillingham has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Gillingham and Kent schools?",
@@ -649,11 +649,11 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           "longitude": 0.2188
         },
         "designatedCourt": {
-          "name": "Dartford County Court and Family Court / Medway Family Court",
-          "address": "Stoneham Road, Dartford",
-          "postcode": "DA1 1EE",
+          "name": "Medway County Court and Family Court",
+          "address": "Gun Wharf, Dock Road, Chatham",
+          "postcode": "ME4 4AR",
           "jurisdiction": "North West Kent Family Circuit",
-          "c100SubmissionNote": "Private law family applications in North West Kent require verified mediator confirmation under Section 10 of the Children and Families Act 2014."
+          "c100SubmissionNote": "Following regional administration changes, family court proceedings for North West Kent (Dartford) are primarily heard at Medway County Court and Family Court. Our accredited mediators supply all required statutory certifications."
         },
         "transportAndAccess": "Adjacent to the M25 London Orbital and the Dartford Crossing (A282), with easy access to the A2. Dartford Railway Station offers frequent commuter links into London Charing Cross and Cannon Street.",
         "neighbouringAreas": [
@@ -671,8 +671,8 @@ export const SITE2_COUNTIES: CountyRegion[] = [
             "answer": "We provide secure, confidential online video MIAM assessments for families across Dartford and surrounding Kent communities, allowing you to attend comfortably from home or your office. In-person appointments near Dartford are also available by prior arrangement for clients who prefer meeting face-to-face."
           },
           {
-            "question": "Will Dartford County Court and Family Court / Medway Family Court require proof that we attempted mediation before hearing our case?",
-            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Dartford County Court and Family Court / Medway Family Court (Stoneham Road, Dartford, DA1 1EE) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
+            "question": "Will Medway County Court and Family Court require proof that we attempted mediation before hearing our case?",
+            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Medway County Court and Family Court (Gun Wharf, Dock Road, Chatham, ME4 4AR) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
           },
           {
             "question": "How quickly can I receive my signed Form C100 or Form A court certificate in Dartford?",
@@ -680,15 +680,15 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Are agreements reached during family mediation legally binding in Dartford?",
-            "answer": "Mediation agreements are documented in a formal Memorandum of Understanding and Open Financial Summary. While the mediation summary itself is not directly enforceable, either party's family solicitor can readily convert it into a draft Consent Order for judicial approval by Dartford County Court and Family Court / Medway Family Court without any contested court hearings."
+            "answer": "Mediation agreements are documented in a formal Memorandum of Understanding and Open Financial Summary. While the mediation summary itself is not directly enforceable, either party's family solicitor can readily convert it into a draft Consent Order for judicial approval by Medway County Court and Family Court without any contested court hearings."
           },
           {
             "question": "Can separating parents in Dartford access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Dartford seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
-            "question": "How much does family mediation cost compared to court proceedings at Dartford County Court and Family Court / Medway Family Court?",
-            "answer": "Contested family court litigation through solicitors and barristers at Dartford County Court and Family Court / Medway Family Court typically costs each party between £15,000 and £30,000+ and takes 9 to 18 months. In contrast, family mediation is completed in 2 to 4 sessions over a few weeks at a fraction of the cost, preserving family finances for children and future housing."
+            "question": "How much does family mediation cost compared to court proceedings at Medway County Court and Family Court?",
+            "answer": "Contested family court litigation through solicitors and barristers at Medway County Court and Family Court typically costs each party between £15,000 and £30,000+ and takes 9 to 18 months. In contrast, family mediation is completed in 2 to 4 sessions over a few weeks at a fraction of the cost, preserving family finances for children and future housing."
           },
           {
             "question": "What happens if my former partner in Dartford refuses to attend mediation?",
@@ -696,7 +696,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Dartford has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Dartford and Kent schools?",
@@ -770,7 +770,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Brighton and Hove access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Brighton and Hove seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Brighton Hearing Centre (Family Court)?",
@@ -782,7 +782,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Brighton and Hove has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Brighton and Hove and Sussex schools?",
@@ -812,11 +812,11 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           "longitude": 0.2905
         },
         "designatedCourt": {
-          "name": "Eastbourne County Court and Family Court / Hastings Family Court",
-          "address": "The Law Courts, Old Orchard Road, Eastbourne",
-          "postcode": "BN21 4UN",
+          "name": "Brighton Combined Court Centre / Hastings Family Court",
+          "address": "William Street, Brighton",
+          "postcode": "BN2 0RF",
           "jurisdiction": "East Sussex Family Court Circuit",
-          "c100SubmissionNote": "Eastbourne family filings require verified proof of MIAM attendance signed by an accredited family mediator."
+          "c100SubmissionNote": "Following the closure of Eastbourne County Court, family applications in East Sussex are handled via Brighton Combined Court Centre (BN2 0RF) or Hastings Family Court. We supply all required statutory certifications."
         },
         "transportAndAccess": "Served by the A22 and A259 coastal route. Eastbourne Railway Station connects directly to London Victoria, Gatwick Airport, and Ashford International.",
         "neighbouringAreas": [
@@ -834,8 +834,8 @@ export const SITE2_COUNTIES: CountyRegion[] = [
             "answer": "We provide secure, confidential online video MIAM assessments for families across Eastbourne and surrounding Sussex communities, allowing you to attend comfortably from home or your office. In-person appointments near Eastbourne are also available by prior arrangement for clients who prefer meeting face-to-face."
           },
           {
-            "question": "Will Eastbourne County Court and Family Court / Hastings Family Court require proof that we attempted mediation before hearing our case?",
-            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Eastbourne County Court and Family Court / Hastings Family Court (The Law Courts, Old Orchard Road, Eastbourne, BN21 4UN) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
+            "question": "Will Brighton Combined Court Centre / Hastings Family Court require proof that we attempted mediation before hearing our case?",
+            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Brighton Combined Court Centre / Hastings Family Court (William Street, Brighton, BN2 0RF) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
           },
           {
             "question": "How quickly can I receive my signed Form C100 or Form A court certificate in Eastbourne?",
@@ -843,15 +843,15 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Are agreements reached during family mediation legally binding in Eastbourne?",
-            "answer": "Mediation agreements are documented in a formal Memorandum of Understanding and Open Financial Summary. While the mediation summary itself is not directly enforceable, either party's family solicitor can readily convert it into a draft Consent Order for judicial approval by Eastbourne County Court and Family Court / Hastings Family Court without any contested court hearings."
+            "answer": "Mediation agreements are documented in a formal Memorandum of Understanding and Open Financial Summary. While the mediation summary itself is not directly enforceable, either party's family solicitor can readily convert it into a draft Consent Order for judicial approval by Brighton Combined Court Centre / Hastings Family Court without any contested court hearings."
           },
           {
             "question": "Can separating parents in Eastbourne access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Eastbourne seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
-            "question": "How much does family mediation cost compared to court proceedings at Eastbourne County Court and Family Court / Hastings Family Court?",
-            "answer": "Contested family court litigation through solicitors and barristers at Eastbourne County Court and Family Court / Hastings Family Court typically costs each party between £15,000 and £30,000+ and takes 9 to 18 months. In contrast, family mediation is completed in 2 to 4 sessions over a few weeks at a fraction of the cost, preserving family finances for children and future housing."
+            "question": "How much does family mediation cost compared to court proceedings at Brighton Combined Court Centre / Hastings Family Court?",
+            "answer": "Contested family court litigation through solicitors and barristers at Brighton Combined Court Centre / Hastings Family Court typically costs each party between £15,000 and £30,000+ and takes 9 to 18 months. In contrast, family mediation is completed in 2 to 4 sessions over a few weeks at a fraction of the cost, preserving family finances for children and future housing."
           },
           {
             "question": "What happens if my former partner in Eastbourne refuses to attend mediation?",
@@ -859,7 +859,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Eastbourne has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Eastbourne and Sussex schools?",
@@ -891,7 +891,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
         "designatedCourt": {
           "name": "Worthing County Court and Family Court",
           "address": "The Law Courts, Christchurch Road, Worthing",
-          "postcode": "BN11 1JE",
+          "postcode": "BN11 1JD",
           "jurisdiction": "West Sussex Family Hearing Centre",
           "c100SubmissionNote": "Worthing Family Court will not process private law child applications unless endorsed by an accredited mediator on Form C100."
         },
@@ -913,7 +913,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Will Worthing County Court and Family Court require proof that we attempted mediation before hearing our case?",
-            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Worthing County Court and Family Court (The Law Courts, Christchurch Road, Worthing, BN11 1JE) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
+            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Worthing County Court and Family Court (The Law Courts, Christchurch Road, Worthing, BN11 1JD) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
           },
           {
             "question": "How quickly can I receive my signed Form C100 or Form A court certificate in Worthing?",
@@ -925,7 +925,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Worthing access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Worthing seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Worthing County Court and Family Court?",
@@ -937,7 +937,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Worthing has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Worthing and Sussex schools?",

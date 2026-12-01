@@ -1,6 +1,7 @@
 # Ahrefs 100/100 Health Score: Zero-Error Technical SEO Specification
 
 > **GOAL**: Eliminate 100% of errors, warnings, and notices reported by Ahrefs Site Audit, SEMrush, and Screaming Frog. Achieve an undeniable **100/100 Site Health Score** upon first crawl.
+> **LAST UPDATED**: November 30, 2026 - Enterprise Production Standard
 
 ---
 
@@ -9,101 +10,185 @@
 ```mermaid
 graph TD
     A["Ahrefs 100/100 Health Score"] --> B["0 Internal 3xx Redirect Hops (Trailing Slash)"]
-    A --> C["0 Internal 4xx Client Errors (Broken Links)"]
-    A --> D["0 Broken Images & Missing Alt Tags"]
-    A --> E["0 Orphan Pages (Inbound Links >= 1)"]
-    A --> F["Metadata Boundaries (Title: 45-65, Desc: 120-160)"]
-    A --> G["Clean 404 Page (Noindex, No Canonical)"]
+    A --> C["0 Internal 4xx/5xx Client/Server Errors"]
+    A --> D["Metadata Strict Bounds (Title: 45-60 chars, Desc: 120-155 chars)"]
+    A --> E["Schema Validation (0 Google Rich Results Errors, Full Organization & Article)"]
+    A --> F["OpenGraph Completeness (og:title, og:desc, og:image, og:url)"]
+    A --> G["0 Inlink Deficits (>= 2-3 dofollow inlinks per indexable page)"]
+    A --> H["Clean 404 Page (Noindex, No Canonical)"]
 ```
 
 ---
 
-## 2. Eliminating All 3xx Redirect Hops
+## 2. Strict Title & Meta Description Boundaries (Preventing Length Warnings)
 
-### ❌ The Common Mistake:
-Developers write internal links without a trailing slash (e.g., `<a href="/about">About</a>`). On static servers (Nginx/Apache), this causes an immediate `301 Moved Permanently` to `/about/`. Ahrefs flags every occurrence as **"Internal link to redirect"**.
+Ahrefs strictly measures pixel width and character counts. Deviating from these thresholds triggers warnings:
 
-### ✅ The Fix:
-1. Enable `trailingSlash: true` in `next.config.ts`.
-2. Every internal link in the entire application **MUST** end with a trailing slash:
-   ```tsx
-   // ❌ WRONG:
-   <Link href="/services/commercial-repair">Commercial Repair</Link>
-   <Link href="/blog">Blog</Link>
-
-   // ✅ CORRECT:
-   <Link href="/services/commercial-repair/">Commercial Repair</Link>
-   <Link href="/blog/">Blog</Link>
-   ```
-
----
-
-## 3. Eliminating 4xx Client Errors & Broken Links
-
-1. **Self-Contained Crawler Verification**:
-   Before deploying, run the internal link verification script:
-   ```bash
-   python3 handoff/scripts/crawl-verifier.py --dir out
-   ```
-2. **Anchor Validation**:
-   - Ensure every `href` resolves to an existing file in `out/`.
-   - Never use dead placeholder links like `<a href="#">` or `<a href="/coming-soon">`. Use `<button>` elements for JavaScript triggers and real canonical routes for links.
-
----
-
-## 4. Image Standards & Missing Alt Tags
-
-Ahrefs immediately flags images without descriptive `alt` tags or with broken source paths.
-
-### Rules:
-1. **Descriptive Alt Attributes**:
-   - Every `<img>` must have an `alt` attribute describing the content and context.
-   - Target length: **30 to 120 characters**.
-   - Include the service and geographic location naturally (e.g. `alt="Commercial dual-port level 2 EV charging station installed in Mesa Arizona"`).
-   - Never use generic placeholder text like `alt="image"`, `alt="icon"`, or `alt="photo"`.
-2. **Valid Image Paths**:
-   - All static images must reside in `/public/images/` and be referenced via absolute paths (`/images/filename.webp`).
-   - Use WebP format for optimal compression and compatibility.
-
----
-
-## 5. Zero Orphan Pages (Inbound Internal Link Hierarchy)
-
-An **orphan page** is a page that exists in your `sitemap.xml` or on the server but has **zero internal links** pointing to it from other indexable pages. Ahrefs penalizes orphan pages heavily because search crawlers cannot discover them naturally.
-
-### The Spiderweb Linking Hierarchy (Guaranteed 0 Orphans):
-Every published page must receive internal links from **at least 3 distinct sources**:
-
-```mermaid
-graph TD
-    Home["Homepage (/)"] --> Hub["County / State Hub (/locations/arizona/)"]
-    Hub --> Spoke1["City Spoke: Mesa (/locations/arizona/mesa/)"]
-    Hub --> Spoke2["City Spoke: Phoenix (/locations/arizona/phoenix/)"]
-    Hub --> Spoke3["City Spoke: Chandler (/locations/arizona/chandler/)"]
-    
-    Spoke1 <-->|Lateral Sibling Link| Spoke2
-    Spoke2 <-->|Lateral Sibling Link| Spoke3
-    Spoke3 <-->|Lateral Sibling Link| Spoke1
-    
-    Sitemap["Visual HTML Sitemap (/sitemap/)"] -.->|Links to 100% of pages| Spoke1
-    Sitemap -.-> Spoke2
-    Sitemap -.-> Spoke3
-```
-
-1. **Upward Inlink**: City Spokes must link up to their parent State/County Hub.
-2. **Lateral Sibling Inlinks**: Every city page must feature an *"Additional Nearby Service Areas"* section linking to 3–4 neighboring municipal pages.
-3. **The Visual HTML Sitemap**: Maintain a dedicated `/sitemap/` page that categorically lists and links to **every single indexable URL** on the site.
-
----
-
-## 6. Strict Metadata Boundaries
-
-Ahrefs issues warnings if titles or meta descriptions are too short, too long, or duplicated across pages:
-
-| Metadata Field | Minimum Length | Maximum Length | Optimal Strategy |
+| Metadata Field | Minimum Length | Maximum Length | Optimal Structure & Rules |
 | :--- | :--- | :--- | :--- |
-| `<title>` | **45 characters** | **65 characters** | `[Primary Service] in [City, State] | [Brand Name]`<br/>*Example: "Commercial EV Charger Installation in Mesa, AZ | EVChargerOne"* |
-| `<meta name="description">` | **120 characters** | **160 characters** | High-CTR conversion hook with pricing, turnaround, and direct call to action.<br/>*Example: "Licensed commercial EV charger installation in Mesa, AZ. Level 2 & DC fast charging for businesses. 3-day turnaround. Call for free dispatch estimate."* |
+| **`<title>`** | **45 characters** | **60 characters MAX** | `[Primary Service] [Location] \| [Brand Name]`<br/>*Hard Cap: Exactly 60 characters. Anything >=61 characters triggers Ahrefs Warning "Title too long".*<br/>*Example (56 chars): `£500 Voucher Scheme Checker \| Cavendish Family Mediation`* |
+| **`<meta name="description">`** | **120 characters** | **155 characters MAX** | Compelling conversion hook with numbers, timeline, and CTA.<br/>*Hard Cap: 155 characters. Anything >=161 characters triggers Ahrefs Warning "Meta description too long".*<br/>*Example (149 chars): `Check eligibility for the £500 Ministry of Justice mediation voucher scheme in England. Fast online assessments by accredited FMCA mediators.`* |
+
+### Defending Metadata in Next.js:
+```typescript
+export const metadata: Metadata = {
+  title: '£500 Voucher Scheme Checker | Alderton Family Mediation', // 55 chars - SAFE
+  description:
+    'Instant eligibility diagnostic for the £500 family mediation voucher scheme. FMC-accredited online assessments for parents in England.', // 135 chars - SAFE
+};
+```
+
+---
+
+## 3. Schema.org & Google Rich Results Validation Rules
+
+Ahrefs tests structured data against Google's Rich Results criteria. Improper schema generates:
+- `Notice-Structured_data_has_Google_rich_results_validation_error`
+- `Notice-indexable-Organization_schema_missing_or_incomplete`
+- `Notice-indexable-Article_page_missing_Article_schema`
+
+### Rule A: Tool & Calculator Schema (Avoiding `WebApplication` Rich Results Failure)
+Google's Rich Results Test validates software applications strictly for search enhancement cards. Standalone `@type: "WebApplication"` without `aggregateRating` or `review` triggers a validation warning/error:
+- **Solution**: Nest the calculator inside the main unified `@graph` array as a `SoftwareApplication` or link it directly as a service feature:
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://example.com/tools/voucher-scheme-calculator/#app",
+      "name": "£500 Voucher Scheme Checker",
+      "url": "https://example.com/tools/voucher-scheme-calculator/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All modern web browsers",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      },
+      "provider": {
+        "@id": "https://example.com/#organization"
+      }
+    }
+  ]
+}
+```
+
+### Rule B: Complete Organization Schema
+The homepage **MUST** contain a fully populated `Organization` entity. Missing `logo` or `contactPoint` triggers Ahrefs notices:
+```json
+{
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "name": "Brand Name",
+  "url": "https://example.com",
+  "logo": {
+    "@type": "ImageObject",
+    "@id": "https://example.com/#logo",
+    "url": "https://example.com/images/logo.webp",
+    "caption": "Brand Name Crest",
+    "width": 512,
+    "height": 512
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+44-116-555-0199",
+      "contactType": "customer service",
+      "areaServed": "GB",
+      "availableLanguage": "English"
+    }
+  ],
+  "sameAs": [
+    "https://www.familymediationcouncil.org.uk/find-local-mediator/"
+  ]
+}
+```
+
+### Rule C: Mandatory Article Schema on Verification & Guide Pages
+Any informational page, technical guide, analytical protocol, or verification overview must include an `Article` or `TechArticle` schema:
+```json
+{
+  "@type": "Article",
+  "@id": "https://example.com/verification/#article",
+  "headline": "Analytical Verification Standards & Testing Protocols",
+  "description": "Comprehensive quality assurance protocols, HPLC purity assays, and mass spectrometry standards.",
+  "inLanguage": "en-GB",
+  "datePublished": "2026-01-15T08:00:00Z",
+  "dateModified": "2026-11-20T10:30:00Z",
+  "author": {
+    "@id": "https://example.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://example.com/#organization"
+  },
+  "mainEntityOfPage": "https://example.com/verification/"
+}
+```
+
+---
+
+## 4. OpenGraph Tags Completeness (Zero Social Card Warnings)
+
+Ahrefs flags any indexable page missing OpenGraph tags as `Warning-Open_Graph_tags_incomplete`. Every page (including `/contact/` and `/about/`) must declare:
+- `og:title`
+- `og:description`
+- `og:url`
+- `og:type` (`website` or `article`)
+- `og:image` (absolute URL with `width: 1200, height: 630`)
+- `twitter:card` (`summary_large_image`)
+
+```typescript
+export const metadata: Metadata = {
+  title: 'Contact Editorial Desk | Peptides UK',
+  description: 'Inquire with our scientific editorial board regarding chemical monographs and analytical protocols.',
+  openGraph: {
+    title: 'Contact Editorial Desk | Peptides UK',
+    description: 'Inquire with our scientific editorial board regarding chemical monographs and analytical protocols.',
+    url: 'https://peptides-uk.org/contact/',
+    type: 'website',
+    images: [{
+      url: 'https://peptides-uk.org/images/hero.webp',
+      width: 1200,
+      height: 630,
+      alt: 'Peptides UK Scientific Desk',
+    }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact Editorial Desk | Peptides UK',
+    description: 'Inquire with our scientific editorial board regarding chemical monographs.',
+    images: ['https://peptides-uk.org/images/hero.webp'],
+  },
+};
+```
+
+---
+
+## 5. Inbound Internal Link Hierarchy (Minimum 2–3 Dofollow Inlinks)
+
+Ahrefs penalizes pages that have only 1 incoming dofollow internal link (`Notice-indexable-Page_has_only_one_dofollow_incoming_internal_link`).
+- **Never allow utility pages like `/contact/`, `/sitemap/`, or `/verification/` to have only 1 inbound link.**
+- **The Spiderweb Standard**:
+  1. Main Navigation Header (Dofollow)
+  2. Footer Navigation Links (Dofollow)
+  3. Visual HTML Sitemap (`/sitemap/`) (Dofollow)
+  4. Contextual in-body links from relevant articles or callout boxes.
+
+---
+
+## 6. Eliminating 3xx Redirect Hops & 4xx/5xx Errors
+
+1. **Trailing Slash Discipline**:
+   - Every internal link in `<Link href="...">` or `<a href="...">` **MUST** include a trailing slash (`/services/`, `/contact/`).
+   - `trailingSlash: true` must remain enabled in `next.config.ts`.
+2. **Preventing 5xx Server Errors**:
+   - Follow `02-CORE-WEB-VITALS-AND-PERFORMANCE.md` for static asset immutable headers and keep-alive settings to prevent Cloudflare 520 and 525 origin drops during heavy crawls.
+3. **Automated Verification**:
+   - Run before every build presentation:
+     ```bash
+     python3 handoff/scripts/crawl-verifier.py --dir out
+     ```
 
 ---
 

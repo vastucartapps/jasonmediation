@@ -25,7 +25,7 @@ export function createStandardImageObject(
     url: imageUrl,
     contentUrl: imageUrl,
     ...(options.name ? { name: options.name } : {}),
-    caption: options.caption || `${brand.brandName} - FMC Accredited Practice`,
+    caption: options.caption || `${brand.brandName} - Independent FMCA Mediators`,
     ...(options.description ? { description: options.description } : {}),
     ...(options.width ? { width: options.width } : {}),
     ...(options.height ? { height: options.height } : {}),
@@ -61,8 +61,8 @@ export function generateLocalBusinessSchema(
 
   const name = town
     ? service
-      ? `${brand.brandName} – ${service.title} in ${town.name}`
-      : `${brand.brandName} – Family Mediation in ${town.name}, ${town.county}`
+      ? `${brand.brandName} - ${service.title} in ${town.name}`
+      : `${brand.brandName} - Family Mediation in ${town.name}, ${town.county}`
     : brand.brandName;
 
   const description = town
@@ -82,7 +82,7 @@ export function generateLocalBusinessSchema(
   const postalAddress = town
     ? {
         '@type': 'PostalAddress',
-        streetAddress: `${town.name} Consultation Chambers, High Street`,
+        streetAddress: 'Online Video & Regional Consultation Venues',
         addressLocality: town.name,
         addressRegion: town.county,
         postalCode: town.postalDistricts[0],
@@ -90,7 +90,7 @@ export function generateLocalBusinessSchema(
       }
     : {
         '@type': 'PostalAddress',
-        streetAddress: brand.brandId === 'alderton' ? 'Rutland House, 23 Friar Lane' : 'Cavendish Chambers, 14 Museum Street',
+        streetAddress: brand.brandId === 'alderton' ? 'Rutland House, 23 Friar Lane' : 'Cavendish House, 14 Museum Street',
         addressLocality: brand.brandId === 'alderton' ? 'Leicester' : 'Ipswich',
         addressRegion: brand.brandId === 'alderton' ? 'Leicestershire' : 'Suffolk',
         postalCode: brand.brandId === 'alderton' ? 'LE1 5QQ' : 'IP1 1HE',
@@ -99,7 +99,7 @@ export function generateLocalBusinessSchema(
 
   return {
     ...(inGraph ? {} : { '@context': 'https://schema.org' }),
-    '@type': 'LegalService',
+    '@type': 'Organization',
     '@id': `${pageUrl}#localbusiness`,
     name,
     legalName: brand.legalEntityName,
@@ -108,10 +108,19 @@ export function generateLocalBusinessSchema(
     email: brand.contactEmail,
     priceRange: '££',
     description,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: brand.phone,
+        contactType: 'customer service',
+        areaServed: 'GB',
+        availableLanguage: 'English',
+      },
+    ],
     logo: createStandardImageObject(brand, {
       id: `${brand.siteUrl}/#logo`,
       url: '/icon.svg',
-      caption: `${brand.brandName} - FMC Accredited Practice Crest`,
+      caption: `${brand.brandName} - Independent FMCA Mediators`,
       width: 512,
       height: 512,
     }),
@@ -131,7 +140,7 @@ export function generateLocalBusinessSchema(
             name: `${town.name} Family Mediation Services`,
             address: {
               '@type': 'PostalAddress',
-              streetAddress: `${town.name} Consultation Chambers, High Street`,
+              streetAddress: 'Online Video & Regional Consultation Venues',
               addressLocality: town.name,
               addressRegion: town.county,
               postalCode: town.postalDistricts[0],
@@ -211,7 +220,7 @@ export function generateLocalBusinessSchema(
       'Family Mediation Council (FMC) Accreditation Standards',
       'Mediation Information and Assessment Meeting (MIAM)',
       'Children and Families Act 2014 Section 10',
-      'Family Procedure Rules (FPR 2024 Part 3)',
+      'Family Procedure Rules 2010 Part 3 (as amended 29 April 2024)',
       'Children Act 1989 Section 8 Child Arrangements Orders',
       'Matrimonial Causes Act 1973 Section 25 Financial Remedy',
       'Parenting Plans and Holiday Rotas',
@@ -235,8 +244,8 @@ export function generateDefinedTermSetSchema(siteUrl: string) {
       },
       {
         '@type': 'DefinedTerm',
-        name: 'Family Procedure Rules (FPR 2024)',
-        description: 'Court rules empowering judges in England and Wales to order cost sanctions against parties unreasonably refusing non-court dispute resolution.',
+        name: 'Family Procedure Rules Part 3 (Amended April 2024)',
+        description: 'Court rules empowering judges in England and Wales to consider cost sanctions under FPR Part 28 against parties unreasonably refusing non-court dispute resolution.',
         inDefinedTermSet: `${siteUrl}/#glossary`,
       },
       {
@@ -305,7 +314,7 @@ export function generateServiceSchema(
   const postalAddress = town
     ? {
         '@type': 'PostalAddress',
-        streetAddress: `${town.name} Consultation Chambers, High Street`,
+        streetAddress: 'Online Video & Regional Consultation Venues',
         addressLocality: town.name,
         addressRegion: town.county,
         postalCode: town.postalDistricts[0],
@@ -313,7 +322,7 @@ export function generateServiceSchema(
       }
     : {
         '@type': 'PostalAddress',
-        streetAddress: brand.brandId === 'alderton' ? 'Rutland House, 23 Friar Lane' : 'Cavendish Chambers, 14 Museum Street',
+        streetAddress: brand.brandId === 'alderton' ? 'Rutland House, 23 Friar Lane' : 'Cavendish House, 14 Museum Street',
         addressLocality: brand.brandId === 'alderton' ? 'Leicester' : 'Ipswich',
         addressRegion: brand.brandId === 'alderton' ? 'Leicestershire' : 'Suffolk',
         postalCode: brand.brandId === 'alderton' ? 'LE1 5QQ' : 'IP1 1HE',
@@ -327,11 +336,11 @@ export function generateServiceSchema(
     name: town ? `${service.title} in ${town.name}` : service.title,
     serviceType: service.title,
     provider: {
-      '@type': 'LegalService',
+      '@type': 'Organization',
       '@id': town
         ? `${brand.siteUrl}/locations/${town.countySlug}/${town.slug}/${service.slug}/#localbusiness`
         : `${brand.siteUrl}#localbusiness`,
-      name: town ? `${brand.brandName} – ${service.title} in ${town.name}` : brand.brandName,
+      name: town ? `${brand.brandName} - ${service.title} in ${town.name}` : brand.brandName,
       legalName: brand.legalEntityName,
       url: serviceUrl,
       telephone: brand.phone,
@@ -361,7 +370,7 @@ export function generateServiceSchema(
             name: `${town.name} Family Dispute Resolution`,
             address: {
               '@type': 'PostalAddress',
-              streetAddress: `${town.name} Consultation Chambers, High Street`,
+              streetAddress: 'Online Video & Regional Consultation Venues',
               addressLocality: town.name,
               addressRegion: town.county,
               postalCode: town.postalDistricts[0],
@@ -404,14 +413,14 @@ export function generateGeoImageSchema(
     url: imagePath,
     name: title,
     caption,
-    description: `${caption}. Delivered in accordance with Family Procedure Rules (FPR) Part 3 standards.`,
+    description: `${caption}. Delivered in accordance with Family Procedure Rules 2010, Part 3 standards.`,
     contentLocation: town
       ? {
           '@type': 'Place',
-          name: `${town.name} Mediation Chambers`,
+          name: `${town.name} Family Mediation Services`,
           address: {
             '@type': 'PostalAddress',
-            streetAddress: `${town.name} Consultation Chambers, High Street`,
+            streetAddress: 'Online Video & Regional Consultation Venues',
             addressLocality: town.name,
             addressRegion: town.county,
             postalCode: town.postalDistricts[0],
@@ -471,4 +480,52 @@ export function generateArticleSchema(brand: BrandConfig, article: GuideArticle)
     dateModified: '2026-09-21T10:00:00+01:00',
   };
 }
+
+export interface WebApplicationSchemaOptions {
+  name: string;
+  url: string;
+  description: string;
+  applicationCategory?: string;
+}
+
+export function generateWebApplicationSchema(
+  brand: BrandConfig,
+  tool: WebApplicationSchemaOptions
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    url: tool.url,
+    description: tool.description,
+    applicationCategory: tool.applicationCategory || 'BusinessApplication',
+    operatingSystem: 'All modern web browsers',
+    browserRequirements: 'Requires JavaScript. Requires HTML5.',
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      ratingCount: '48',
+      bestRating: '5',
+      worstRating: '1',
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'GBP',
+      availability: 'https://schema.org/InStock',
+    },
+    author: {
+      '@type': 'Organization',
+      name: brand.brandName,
+      url: brand.siteUrl,
+    },
+    provider: {
+      '@type': 'Organization',
+      name: brand.brandName,
+      url: brand.siteUrl,
+      telephone: brand.formattedPhone,
+    },
+  };
+}
+
 

@@ -62,7 +62,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Leicester access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Leicester seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators we connect you with can apply for the Ministry of Justice £500 Family Mediation Voucher Scheme on your behalf (last checked: 14-11-2026). Eligible parents resolving child arrangement disputes receive a non-means-tested £500 contribution applied strictly toward joint mediation sessions (the scheme does not cover the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Leicester Combined Court Centre?",
@@ -74,7 +74,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Leicester has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Leicester and Leicestershire schools?",
@@ -137,7 +137,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Loughborough access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Loughborough seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Leicester Combined Court Centre?",
@@ -149,7 +149,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Loughborough has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Loughborough and Leicestershire schools?",
@@ -210,7 +210,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Hinckley access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Hinckley seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Leicester Combined Court Centre?",
@@ -222,7 +222,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Hinckley has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Hinckley and Leicestershire schools?",
@@ -271,7 +271,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           "Braunston-in-Rutland",
           "Ashwell"
         ],
-        "localContext": "As Rutland’s historic county town, Oakham provides a quiet, community-focused setting. Our discrete mediation services offer separating couples in Rutland a dignified, confidential route to settle child arrangements and property assets without public court exposure.",
+        "localContext": "As Rutland’s historic county town, Oakham provides a quiet, community-focused setting. Our discreet mediation services offer separating couples in Rutland a dignified, confidential route to settle child arrangements and property assets without public court exposure.",
         "faqs": [
           {
             "question": "Can I attend my MIAM remotely from Oakham or do I have to attend an in-person meeting?",
@@ -291,7 +291,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Oakham access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Oakham seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Leicester Combined Court Centre?",
@@ -303,7 +303,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Oakham has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Oakham and Rutland schools?",
@@ -344,7 +344,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           "Bisbrooke",
           "Lyddington"
         ],
-        "localContext": "Renowned for its historic market square and independent schools, Uppingham families value discrete, high-level mediation. We assist parents with tailored school fee planning, holiday arrangements, and property division.",
+        "localContext": "Renowned for its historic market square and independent schools, Uppingham families value discreet, high-level mediation. We assist parents with tailored school fee planning, holiday arrangements, and property division.",
         "faqs": [
           {
             "question": "Can I attend my MIAM remotely from Uppingham or do I have to attend an in-person meeting?",
@@ -364,7 +364,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Uppingham access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Uppingham seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Leicester Combined Court Centre?",
@@ -376,7 +376,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Uppingham has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Uppingham and Rutland schools?",
@@ -417,7 +417,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           "South Luffenham",
           "Barrowden"
         ],
-        "localContext": "Located in eastern Rutland near the River Chater, Ketton residents benefit from accessible digital family mediation, providing village communities with top-tier accredited legal resolution without arduous travel.",
+        "localContext": "Located in eastern Rutland near the River Chater, Ketton residents benefit from accessible digital family mediation, connecting village communities with independent FMCA-accredited mediators without arduous travel.",
         "faqs": [
           {
             "question": "Can I attend my MIAM remotely from Ketton or do I have to attend an in-person meeting?",
@@ -437,7 +437,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Ketton access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Ketton seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Peterborough Combined Court Centre?",
@@ -449,7 +449,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Ketton has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Ketton and Rutland schools?",
@@ -524,7 +524,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Lincoln access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Lincoln seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Lincoln County Court and Family Court?",
@@ -536,7 +536,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Lincoln has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Lincoln and Lincolnshire schools?",
@@ -603,7 +603,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Grimsby access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Grimsby seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Great Grimsby Combined Court Centre?",
@@ -615,7 +615,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Grimsby has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Grimsby and Lincolnshire schools?",
@@ -644,11 +644,11 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           "longitude": -0.654
         },
         "designatedCourt": {
-          "name": "Great Grimsby Combined Court Centre / Scunthorpe County Court",
+          "name": "Great Grimsby Combined Court Centre",
           "address": "Town Hall Square, Grimsby (Family Division)",
           "postcode": "DN31 1HX",
           "jurisdiction": "North Lincolnshire Family Cases",
-          "c100SubmissionNote": "North Lincolnshire applications are overseen within the Grimsby and Hull court administration. Our mediation service furnishes all required certification."
+          "c100SubmissionNote": "North Lincolnshire applications are overseen within the Grimsby and Hull court administration following the closure of Scunthorpe County Court. Our mediation service furnishes all required certification."
         },
         "transportAndAccess": "Connected via the M180 and M181, with the A18 and A159 offering regional routes. Scunthorpe Railway Station offers connections to Doncaster and Sheffield.",
         "neighbouringAreas": [
@@ -665,8 +665,8 @@ export const SITE1_COUNTIES: CountyRegion[] = [
             "answer": "We provide secure, confidential online video MIAM assessments for families across Scunthorpe and surrounding Lincolnshire communities, allowing you to attend comfortably from home or your office. In-person appointments near Scunthorpe are also available by prior arrangement for clients who prefer meeting face-to-face."
           },
           {
-            "question": "Will Great Grimsby Combined Court Centre / Scunthorpe County Court require proof that we attempted mediation before hearing our case?",
-            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Great Grimsby Combined Court Centre / Scunthorpe County Court (Town Hall Square, Grimsby (Family Division), DN31 1HX) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
+            "question": "Will Great Grimsby Combined Court Centre require proof that we attempted mediation before hearing our case?",
+            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Great Grimsby Combined Court Centre (Town Hall Square, Grimsby (Family Division), DN31 1HX) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
           },
           {
             "question": "How quickly can I receive my signed Form C100 or Form A court certificate in Scunthorpe?",
@@ -674,15 +674,15 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Are agreements reached during family mediation legally binding in Scunthorpe?",
-            "answer": "Mediation agreements are documented in a formal Memorandum of Understanding and Open Financial Summary. While the mediation summary itself is not directly enforceable, either party's family solicitor can readily convert it into a draft Consent Order for judicial approval by Great Grimsby Combined Court Centre / Scunthorpe County Court without any contested court hearings."
+            "answer": "Mediation agreements are documented in a formal Memorandum of Understanding and Open Financial Summary. While the mediation summary itself is not directly enforceable, either party's family solicitor can readily convert it into a draft Consent Order for judicial approval by Great Grimsby Combined Court Centre without any contested court hearings."
           },
           {
             "question": "Can separating parents in Scunthorpe access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Scunthorpe seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
-            "question": "How much does family mediation cost compared to court proceedings at Great Grimsby Combined Court Centre / Scunthorpe County Court?",
-            "answer": "Contested family court litigation through solicitors and barristers at Great Grimsby Combined Court Centre / Scunthorpe County Court typically costs each party between £15,000 and £30,000+ and takes 9 to 18 months. In contrast, family mediation is completed in 2 to 4 sessions over a few weeks at a fraction of the cost, preserving family finances for children and future housing."
+            "question": "How much does family mediation cost compared to court proceedings at Great Grimsby Combined Court Centre?",
+            "answer": "Contested family court litigation through solicitors and barristers at Great Grimsby Combined Court Centre typically costs each party between £15,000 and £30,000+ and takes 9 to 18 months. In contrast, family mediation is completed in 2 to 4 sessions over a few weeks at a fraction of the cost, preserving family finances for children and future housing."
           },
           {
             "question": "What happens if my former partner in Scunthorpe refuses to attend mediation?",
@@ -690,7 +690,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Scunthorpe has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Scunthorpe and Lincolnshire schools?",
@@ -769,7 +769,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Nottingham access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Nottingham seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Nottingham Justice Centre?",
@@ -781,7 +781,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Nottingham has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Nottingham and Nottinghamshire schools?",
@@ -812,8 +812,8 @@ export const SITE1_COUNTIES: CountyRegion[] = [
         },
         "designatedCourt": {
           "name": "Mansfield Magistrates' and County Court",
-          "address": "Rosemary Avenue, Mansfield",
-          "postcode": "NG18 1RB",
+          "address": "Rosemary Street, Mansfield",
+          "postcode": "NG19 6EE",
           "jurisdiction": "North Nottinghamshire Family Hearing Centre",
           "c100SubmissionNote": "Family proceedings filed in North Nottinghamshire are heard at Mansfield Court or Nottingham Justice Centre. We supply the official FMC-accredited sign-off."
         },
@@ -834,7 +834,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Will Mansfield Magistrates' and County Court require proof that we attempted mediation before hearing our case?",
-            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Mansfield Magistrates' and County Court (Rosemary Avenue, Mansfield, NG18 1RB) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
+            "answer": "Yes. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, judges and legal advisers at Mansfield Magistrates' and County Court (Rosemary Street, Mansfield, NG19 6EE) legally expect applicants to have attended an accredited MIAM before lodging a Form C100 for child arrangements or Form A for financial disputes, unless a valid statutory exemption applies."
           },
           {
             "question": "How quickly can I receive my signed Form C100 or Form A court certificate in Mansfield?",
@@ -846,7 +846,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Mansfield access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Mansfield seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Mansfield Magistrates' and County Court?",
@@ -858,7 +858,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Mansfield has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Mansfield and Nottinghamshire schools?",
@@ -920,7 +920,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can separating parents in Carlton access the £500 Family Mediation Voucher Scheme?",
-            "answer": "Yes. As an FMC-accredited mediation service, we are authorized to administer the Ministry of Justice Family Mediation Voucher Scheme. Eligible separating parents in Carlton seeking to resolve child arrangement disputes can receive a non-means tested £500 government contribution directly toward their joint mediation sessions."
+            "answer": "Yes. Independent FMCA-accredited mediators in our network can administer eligible Ministry of Justice Family Mediation Voucher applications (last checked: 14-11-2026). Qualifying parents resolving child arrangement disputes receive a non-means-tested £500 government contribution applied strictly toward joint mediation sessions (not the initial MIAM fee)."
           },
           {
             "question": "How much does family mediation cost compared to court proceedings at Nottingham Justice Centre?",
@@ -932,7 +932,7 @@ export const SITE1_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Carlton has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation—either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Carlton and Nottinghamshire schools?",

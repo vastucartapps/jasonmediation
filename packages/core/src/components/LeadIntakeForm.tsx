@@ -11,6 +11,7 @@ interface LeadIntakeFormProps {
   formattedPhone: string;
   defaultTown?: string;
   defaultService?: string;
+  townPlaceholder?: string;
   accentColorClass?: string;
   buttonBgClass?: string;
   leadSubmitUrl?: string;
@@ -24,6 +25,7 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
   formattedPhone,
   defaultTown = '',
   defaultService = 'miam-assessment',
+  townPlaceholder = 'e.g. your town or postcode',
   buttonBgClass = 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold border border-amber-600 shadow-md',
   leadSubmitUrl,
   leadRecipientEmail,
@@ -227,7 +229,7 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
         Request a Confidential Consultation
       </HeadingTag>
       <p className="text-slate-800 text-xs sm:text-sm mb-6 leading-relaxed font-medium">
-        Speak privately with an accredited family mediator. We explain your rights and never contact your former partner without your permission.
+        Speak privately with an accredited FMCA family mediator. We explain your mediation options and never contact your former partner without your permission.
       </p>
 
       <form
@@ -312,7 +314,7 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
               id={townId}
               name="town"
               type="text"
-              placeholder="e.g. Leicester / LE1"
+              placeholder={townPlaceholder}
               value={formData.town}
               onChange={(e) => setFormData({ ...formData, town: e.target.value })}
               className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border-2 border-slate-300 text-base sm:text-sm text-slate-950 font-medium placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition"

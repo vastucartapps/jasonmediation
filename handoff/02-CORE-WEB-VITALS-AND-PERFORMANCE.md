@@ -1,6 +1,7 @@
 # Core Web Vitals & Performance Engineering (100/100 Benchmark)
 
 > **CORE MANDATE**: Every website must achieve a **100/100 score on Google Lighthouse** for Performance, Accessibility, Best Practices, and SEO on both Desktop and Mobile viewports.
+> **LAST UPDATED**: November 30, 2026 - Enterprise Production Standard
 
 ---
 
@@ -8,7 +9,7 @@
 
 | Metric | Target | Root Cause of Failure | Mandatory Architectural Fix |
 | :--- | :--- | :--- | :--- |
-| **LCP** (Largest Contentful Paint) | **< 1.2s** | Hoisting 10 below-the-fold blog images into `<head>` preloads; uncompressed hero images. | Preload **ONLY** the single above-the-fold hero image (`priority={true}`). Enforce WebP format. |
+| **LCP** (Largest Contentful Paint) | **< 1.2s** | Hoisting 10 below-the-fold blog images into `<head>` preloads; uncompressed hero images; slow TTFB. | Preload **ONLY** the single above-the-fold hero image (`priority={true}`). Enforce WebP format. |
 | **CLS** (Cumulative Layout Shift) | **0.00** | Images and embeds rendered without explicit `width` and `height`. | Explicit dimensions on every `<img>` + Tailwind `aspect-video` containers. |
 | **INP** (Interaction to Next Paint) | **< 50ms** | Third-party analytics scripts (Matomo, GA4) blocking the browser main thread during initial parse. | Defer all tracking scripts via `requestIdleCallback` after `window.addEventListener('load')`. |
 
@@ -22,7 +23,7 @@ Every static Next.js project must use this exact baseline configuration:
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // Enforces clean static export for Apache, Nginx, or Cloudflare Pages
+  // Enforces clean static export for Apache, Nginx, or Cloudflare
   output: 'export',
 
   // Enforces trailing slashes on all routes (/about/ instead of /about)
@@ -55,7 +56,65 @@ export default nextConfig;
 
 ---
 
-## 3. The LCP & Preload Hoisting Directive (Zero AI Mistakes)
+## 3. Preventing Cloudflare 520 / 525 Errors & Static Chunk Drops
+
+During high-concurrency Ahrefs or Googlebot crawls, poorly configured origins fail with **HTTP 520 (Web server returns unknown error)** or **HTTP 525 (SSL handshake failed)** on static JavaScript chunks (e.g., `_next/static/chunks/app/layout-*.js`). This immediately causes Ahrefs to report:
+- `Error-5XX_page`
+- `Error-JavaScript_broken`
+- `Error-Page_has_broken_JavaScript` (flagging dozens of pages)
+
+### The 4 Preventative Defenses:
+
+1. **Immutable Edge Caching for Static Chunks**:
+   In Nginx or `.htaccess`, static assets with hashed filenames must be aggressively cached so Cloudflare serves them directly from edge cache without hitting origin:
+   ```nginx
+   # Nginx Configuration
+   location ~* \.(webp|png|jpg|jpeg|svg|ico|css|js|woff2)$ {
+       expires 1y;
+       add_header Cache-Control "public, max-age=31536000, immutable";
+       access_log off;
+   }
+   ```
+   ```apache
+   # Apache / cPanel .htaccess Configuration
+   <IfModule mod_expires.c>
+       ExpiresActive On
+       ExpiresByType application/javascript "access plus 1 year"
+       ExpiresByType text/css "access plus 1 year"
+       ExpiresByType image/webp "access plus 1 year"
+   </IfModule>
+   <IfModule mod_headers.c>
+       <FilesMatch "\.(js|css|webp|png|jpg|svg|woff2)$">
+           Header set Cache-Control "public, max-age=31536000, immutable"
+       </FilesMatch>
+   </IfModule>
+   ```
+
+2. **Cloudflare SSL Handshake Stability (Fixing HTTP 525)**:
+   - On the origin VPS, ensure Let's Encrypt certificates are valid, unexpired, and configured with TLSv1.2 and TLSv1.3.
+   - In Cloudflare SSL/TLS settings, set mode to **Full (Strict)** or **Full**, never Flexible.
+   - Ensure origin cipher suites include modern ECDHE ciphers.
+
+3. **HTTP Keepalive & Connection Pools (Fixing HTTP 520)**:
+   When hundreds of parallel requests hit the origin during a crawl, Apache or Nginx worker connections can exhaust:
+   - In Nginx:
+     ```nginx
+     keepalive_timeout 65;
+     keepalive_requests 1000;
+     proxy_connect_timeout 60s;
+     proxy_read_timeout 60s;
+     proxy_send_timeout 60s;
+     ```
+
+4. **Pre-Warming Crawled Routes**:
+   Before initiating an Ahrefs crawl or requesting Google re-indexing, execute a local crawler script to pre-warm all static routes and Cloudflare edge caches:
+   ```bash
+   python3 handoff/scripts/crawl-verifier.py --url https://example.com/
+   ```
+
+---
+
+## 4. The LCP & Preload Hoisting Directive (Zero AI Mistakes)
 
 ### ❌ The Common AI Failure Mode:
 Many AI coding tools inject `priority={true}` or `<link rel="preload" as="image">` on **every single image component** across the page (blog card thumbnails, partner logos, author avatars). As a result:
@@ -63,7 +122,7 @@ Many AI coding tools inject `priority={true}` or `<link rel="preload" as="image"
 - LCP degrades from 0.8s to 4.2s (failing Core Web Vitals).
 
 ### ✅ The Strict Preload Standard:
-1. **Above-the-Fold Hero Image ONLY**: Exactly **one** image per page may have `priority={true}` or `fetchpriority="high"`.
+1. **Above-the-Fold Hero Image ONLY**: Exactly **one** image per page may have `priority={true}` or `fetchPriority="high"`.
 2. **All Other Images**: Every other image on the page **MUST** use:
    ```html
    <img 
@@ -87,7 +146,7 @@ Many AI coding tools inject `priority={true}` or `<link rel="preload" as="image"
 
 ---
 
-## 4. Zero Main-Thread Blocking Analytics (Matomo / GA4)
+## 5. Zero Main-Thread Blocking Analytics (Matomo / GA4)
 
 Analytics and telemetry scripts must **NEVER** run during initial DOM evaluation. They must be deferred until the browser is idle:
 
@@ -98,77 +157,45 @@ import React, { useEffect } from 'react';
 
 interface MatomoProps {
   siteId: string;
-  baseUrl?: string;
+  baseUrl: string;
 }
 
-export const MatomoTracker: React.FC<MatomoProps> = ({
-  siteId,
-  baseUrl = '//analytics.1str.co.uk/',
-}) => {
+export const MatomoTracker: React.FC<MatomoProps> = ({ siteId, baseUrl }) => {
   useEffect(() => {
-    if (typeof window === 'undefined' || (window as any)._paq_loaded) return;
+    if (!siteId || !baseUrl) return;
 
-    const loadMatomo = () => {
-      if ((window as any)._paq_loaded) return;
-      (window as any)._paq_loaded = true;
-
-      const cleanUrl = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-      const _paq = ((window as any)._paq = (window as any)._paq || []);
-      _paq.push(['setTrackerUrl', `${cleanUrl}matomo.php`]);
-      _paq.push(['setSiteId', siteId]);
+    const initMatomo = () => {
+      // @ts-ignore
+      window._paq = window._paq || [];
+      // @ts-ignore
+      const _paq = window._paq;
       _paq.push(['trackPageView']);
       _paq.push(['enableLinkTracking']);
 
-      const script = document.createElement('script');
-      script.async = true;
-      script.defer = true;
-      script.src = `${cleanUrl}matomo.js`;
-      document.head.appendChild(script);
+      const u = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+      _paq.push(['setTrackerUrl', `${u}matomo.php`]);
+      _paq.push(['setSiteId', siteId]);
+
+      const d = document;
+      const g = d.createElement('script');
+      const s = d.getElementsByTagName('script')[0];
+      g.async = true;
+      g.defer = true;
+      g.src = `${u}matomo.js`;
+      if (s && s.parentNode) {
+        s.parentNode.insertBefore(g, s);
+      }
     };
 
-    // Defer until browser is completely idle (0ms main thread blocking)
-    if (document.readyState === 'complete') {
-      if ('requestIdleCallback' in window) {
-        (window as any).requestIdleCallback(loadMatomo, { timeout: 2500 });
-      } else {
-        setTimeout(loadMatomo, 1500);
-      }
+    // Defer execution until after the load event and during browser idle time
+    if ('requestIdleCallback' in window) {
+      // @ts-ignore
+      window.requestIdleCallback(() => initMatomo(), { timeout: 3000 });
     } else {
-      window.addEventListener('load', () => {
-        if ('requestIdleCallback' in window) {
-          (window as any).requestIdleCallback(loadMatomo, { timeout: 2500 });
-        } else {
-          setTimeout(loadMatomo, 1500);
-        }
-      });
+      window.addEventListener('load', () => setTimeout(initMatomo, 1500));
     }
   }, [siteId, baseUrl]);
 
   return null;
 };
 ```
-
----
-
-## 5. Mandatory Production Security Headers
-
-When serving via Nginx, Apache, or Cloudflare Pages, the web server **must return all 5 security headers**:
-
-```nginx
-# Nginx Security Header Block
-add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
-add_header X-Content-Type-Options "nosniff" always;
-add_header X-Frame-Options "SAMEORIGIN" always;
-add_header Cross-Origin-Opener-Policy "same-origin" always;
-add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-```
-
----
-
-## 6. Zero Cumulative Layout Shift (CLS = 0) Checklist
-
-- [ ] All images have explicit HTML `width` and `height` attributes matching their intrinsic aspect ratio.
-- [ ] CSS containers for dynamic elements (e.g. hero carousels, accordions) specify minimum height (`min-h-[...]`).
-- [ ] Fonts use `next/font` (Google Fonts with built-in font fallback sizing) or declare `font-display: swap`.
-- [ ] Dynamic banners (e.g. cookie disclaimers) use `position: fixed` or `position: absolute` so they float above the layout without pushing body content downward.

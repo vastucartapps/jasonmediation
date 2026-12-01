@@ -17,13 +17,13 @@ export const LitigationComparisonTable: React.FC<LitigationComparisonTableProps>
     {
       factor: 'Time to Resolution',
       court: '9 to 18 months of court backlogs and multiple adjourned hearings',
-      mediation: '2 to 6 weeks on average across 2–4 structured sessions',
+      mediation: '2 to 6 weeks on average across 2 to 4 structured sessions',
       mediationAdvantage: true,
     },
     {
       factor: 'Total Legal Cost',
       court: '£15,000 to £40,000+ per person in solicitor and barrister fees',
-      mediation: 'Typically £600 to £2,200 total per party (up to 80% cheaper)',
+      mediation: 'Typically £600 to £2,200 total per party (fraction of court costs)',
       mediationAdvantage: true,
     },
     {
@@ -46,8 +46,8 @@ export const LitigationComparisonTable: React.FC<LitigationComparisonTableProps>
     },
     {
       factor: 'Legal Standing',
-      court: 'Contested court order with heavy penalties for breaches',
-      mediation: 'Drafted into an uncontested legally binding Consent Order',
+      court: 'Contested court order with formal enforcement powers',
+      mediation: 'Proposals (MOU/OFS) sealed as an enforceable Consent Order after legal advice',
       mediationAdvantage: true,
     },
   ];
@@ -78,7 +78,7 @@ export const LitigationComparisonTable: React.FC<LitigationComparisonTableProps>
                   Contested Family Court Route
                 </th>
                 <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider w-3/8 bg-amber-500/20 text-amber-300 border-l border-amber-500/30">
-                  FMC Accredited Mediation in {townName}
+                  FMCA Accredited Mediation in {townName}
                 </th>
               </tr>
             </thead>
@@ -110,7 +110,7 @@ export const LitigationComparisonTable: React.FC<LitigationComparisonTableProps>
           <div className="flex items-center gap-3">
             <ShieldCheckIcon className="w-5 h-5 text-emerald-600 shrink-0" />
             <p className="text-xs sm:text-sm text-slate-700 font-medium">
-              Over 90% of family mediation cases reach an agreed settlement, avoiding court hearings entirely.
+              According to Ministry of Justice evaluations, the majority of couples completing mediation successfully reach an agreed settlement, avoiding contested court hearings.
             </p>
           </div>
           <Link

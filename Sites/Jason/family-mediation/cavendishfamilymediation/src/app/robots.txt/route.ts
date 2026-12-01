@@ -7,6 +7,18 @@ export async function GET() {
   const robots = `User-agent: *
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: ${CAVENDISH_BRAND.siteUrl}/sitemap.xml
 `;
 

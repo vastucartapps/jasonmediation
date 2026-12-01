@@ -117,7 +117,7 @@ export const SITE1_BLOG_POSTS: BlogPost[] = [
     "slug": "dividing-six-week-summer-holiday-separated-parents",
     "title": "Dividing the Six-Week Summer Holiday: Practical Solutions for Separated Parents",
     "metaTitle": "Dividing Six-Week Summer Holidays | Separated Parents",
-    "metaDescription": "Practical co-parenting rotas and schedules for the six-week school summer break. Create a fair parenting plan without court battles via accredited mediation.",
+    "metaDescription": "Practical co-parenting rotas and schedules for the six-week summer break. Create a fair parenting plan without court battles via accredited mediation.",
     "clusterNumber": "01",
     "clusterName": "Children – Holidays, Passports & Travel",
     "summary": "How separated parents in England negotiate fair, stress-free summer holiday schedules, annual leave rotas, and handover protocols through mediation.",
@@ -266,7 +266,7 @@ export const SITE1_BLOG_POSTS: BlogPost[] = [
       },
       {
         "step": "Draft Formal Statutory Travel Undertakings",
-        "detail": "Sign a binding Memorandum of Understanding detailing the exact date of return to the UK to reassure the other parent against flight risks."
+        "detail": "Document a formal Memorandum of Understanding detailing the exact date of return to the UK to reassure the other parent against flight risks (note: the MOU is not automatically legally binding unless incorporated into a court Consent Order)."
       },
       {
         "step": "Apply for a Specific Issue Order via Form C100 if Deadlock Persists",
@@ -340,7 +340,7 @@ export const SITE1_BLOG_POSTS: BlogPost[] = [
     "slug": "neither-partner-can-afford-to-buy-out-house-mediation",
     "title": "Neither Partner Can Afford to Buy Out the House: Solutions in Family Mediation",
     "metaTitle": "Neither Partner Can Afford House Buyout | UK Options",
-    "metaDescription": "What happens when neither spouse can afford to buy out the matrimonial home. Explore Mesher orders, deferred sales, and equity division in family mediation.",
+    "metaDescription": "When neither spouse can afford to buy out the family home, explore Mesher orders, deferred sales, and equity division in accredited family mediation.",
     "clusterNumber": "02",
     "clusterName": "Property, Mortgages & Negative Equity",
     "summary": "Practical legal pathways when separating spouses cannot afford a mortgage buyout: deferred sale orders, Mesher orders, property downsizing, and clean breaks.",
@@ -452,7 +452,7 @@ export const SITE1_BLOG_POSTS: BlogPost[] = [
     "slug": "who-pays-mortgage-while-separated-before-divorce",
     "title": "Who Pays the Mortgage While Separated Before Divorce? Legal Rights & Mediation Rules",
     "metaTitle": "Who Pays Mortgage While Separated? UK Law & Rights",
-    "metaDescription": "UK legal rights on joint mortgage payments during separation. Protect credit scores, agree interim occupation arrangements, and settle marital finances fairly.",
+    "metaDescription": "UK legal rights on joint mortgage payments during separation. Protect credit scores, agree interim occupation, and settle marital finances fairly.",
     "clusterNumber": "02",
     "clusterName": "Property, Mortgages & Negative Equity",
     "summary": "Clarifying joint and several mortgage liability, occupation rent claims, maintaining credit ratings, and structuring interim financial agreements during separation.",
@@ -563,7 +563,7 @@ export const SITE1_BLOG_POSTS: BlogPost[] = [
     "slug": "delay-selling-family-home-mesher-agreement-mediation",
     "title": "Delaying the Sale of the Family Home: Mesher Agreements & Mediation in the UK",
     "metaTitle": "Delaying Family Home Sale: Mesher Agreements UK",
-    "metaDescription": "How Mesher orders and Martin orders defer family home sales until children finish education. Safeguard housing security through structured family mediation.",
+    "metaDescription": "How Mesher orders and Martin orders defer home sales until children finish education. Safeguard housing security through structured family mediation.",
     "clusterNumber": "02",
     "clusterName": "Property, Mortgages & Negative Equity",
     "summary": "Everything you need to know about Mesher Orders, Martin Orders, deferred sale trusts, trigger events, and preserving children’s stability through mediation.",
@@ -807,7 +807,7 @@ export const SITE1_BLOG_POSTS: BlogPost[] = [
       "statutory-miam-exemptions-court-scrutiny-rules"
     ],
     "coreQuestion": "When is attending a Mediation Information & Assessment Meeting (MIAM) mandatory under UK law, and what happens if you apply to court without one?",
-    "directAnswer": "Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules Part 3, attending an individual MIAM with an FMC-accredited mediator is a mandatory legal prerequisite before submitting any private family law application (Form C100 for children arrangements or Form A / Form FM1 for financial remedy). Following the Ministry of Justice amendments in April 2024, judges rigorously scrutinize claimed exemptions. Applications filed without a certified mediator’s signature on Page 9 of Form C100 or Page 2 of Form A are routinely rejected, stayed, or penalized with adverse legal cost orders.",
+    "directAnswer": "Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules 2010, Part 3 (as amended 29 April 2024), attending an individual MIAM with an FMCA-accredited mediator is usually required before submitting a private family law application (Form C100 for child arrangements or Form A for financial remedy), unless a valid evidenced statutory exemption applies. Applications filed without a certified mediator's signature on Page 9 of Form C100 or Page 4 of Form A (or evidenced exemption) may be stayed, and under amended FPR Part 28.3 courts may consider costs primarily in financial remedy proceedings (costs orders in children proceedings remain rare).",
     "legalFramework": "Children and Families Act 2014 Section 10, Family Procedure Rules 2010 (amended April 2024) Part 3, and FPR Part 28.3 (cost sanctions for unreasonable refusal to mediate).",
     "practicalSteps": [
       {
@@ -868,7 +868,7 @@ export const SITE1_BLOG_POSTS: BlogPost[] = [
       },
       {
         "question": "How did the April 2024 Family Procedure Rules change MIAM requirements?",
-        "answer": "The April 2024 reforms removed loopholes for self-certification exemptions, mandated stricter mediator inquiries, and empowered judges to order cost penalties under FPR Part 28.3 against parties refusing mediation."
+        "answer": "The April 2024 amendments curtailed non-evidenced self-certification exemptions, required courts to encourage non-court dispute resolution under FPR Part 3, and confirmed that courts may consider unreasonable refusal to attend a MIAM or mediate on costs under FPR Part 28.3 (primarily in financial remedy proceedings; cost orders in children proceedings remain rare)."
       },
       {
         "question": "How long is a signed MIAM court certificate valid for?",

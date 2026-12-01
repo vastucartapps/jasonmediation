@@ -32,8 +32,8 @@ export const MediationCalculator: React.FC<MediationCalculatorProps> = ({
   // Total couple mediation cost calculation
   const totalMiamCouple = MIAM_COST_PER_PERSON * 2;
   const totalSessionsCouple = SESSION_COST_PER_PERSON * 2 * sessions;
-  const grossMediation = totalMiamCouple + totalSessionsCouple;
-  const netMediation = isVoucherEligible ? Math.max(0, grossMediation - MOJ_VOUCHER_GRANT) : grossMediation;
+  const voucherApplied = isVoucherEligible ? Math.min(MOJ_VOUCHER_GRANT, totalSessionsCouple) : 0;
+  const netMediation = totalMiamCouple + (totalSessionsCouple - voucherApplied);
 
   // Contested court litigation benchmark averages (Per party x 2 for couple comparison)
   const courtLitigationMin = disputeType === 'children' ? 12000 : disputeType === 'finances' ? 18000 : 25000;
@@ -56,9 +56,9 @@ export const MediationCalculator: React.FC<MediationCalculatorProps> = ({
             MoJ Voucher Scheme Approved
           </span>
         </div>
-        <h3 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-white mb-2">
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-white mb-2">
           Mediation vs. Court Litigation Cost Calculator
-        </h3>
+        </h2>
         <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
           Estimate statutory mediation fees versus contentious court litigation costs, factoring in the non-means-tested £500 Ministry of Justice voucher scheme.
         </p>
@@ -196,10 +196,10 @@ export const MediationCalculator: React.FC<MediationCalculatorProps> = ({
                 <span>{sessions} Joint Mediation Sessions:</span>
                 <span className="font-bold">£{totalSessionsCouple}</span>
               </div>
-              {isVoucherEligible && (
+              {isVoucherEligible && voucherApplied > 0 && (
                 <div className="flex justify-between text-emerald-700 font-bold">
                   <span>MoJ Voucher Scheme Grant:</span>
-                  <span>-£{MOJ_VOUCHER_GRANT}</span>
+                  <span>-£{voucherApplied}</span>
                 </div>
               )}
               <div className="flex justify-between pt-2 border-t border-slate-200 text-slate-900 font-bold">
@@ -234,7 +234,7 @@ export const MediationCalculator: React.FC<MediationCalculatorProps> = ({
               </div>
               <div className="flex justify-between text-rose-700 font-bold">
                 <span>Risk of Adverse Costs (FPR 28.3):</span>
-                <span>Substantial</span>
+                <span>{disputeType === 'children' ? 'Rare (Welfare Principle)' : 'Substantial (Amended Part 28)'}</span>
               </div>
               <div className="flex justify-between pt-2 border-t border-slate-200 text-slate-900 font-bold">
                 <span>Average Court Hearing Wait:</span>
@@ -277,7 +277,7 @@ export const MediationCalculator: React.FC<MediationCalculatorProps> = ({
         {/* Statutory Verified Disclaimer */}
         <div className="pt-2 text-center">
           <p className="text-[11px] text-slate-600 leading-relaxed max-w-3xl mx-auto italic">
-            <strong>Data Verification &amp; Statutory Disclaimer:</strong> Data verified &amp; last updated: September 2026. Figures based on Ministry of Justice Family Mediation Voucher Scheme guidelines, Family Mediation Council fee standards, and HMCTS contested court statistics. Court litigation estimates exclude potential adverse cost sanctions under Family Procedure Rules Part 28.3. Figures provided for guidance; exact fees confirmed during individual MIAM consultation.
+            <strong>Data Verification &amp; Statutory Disclaimer:</strong> Data verified &amp; last updated: 14-11-2026. Figures based on Ministry of Justice Family Mediation Voucher Scheme guidelines, Family Mediation Council fee standards, and HMCTS contested court statistics. Court litigation estimates exclude potential adverse cost sanctions under Family Procedure Rules 2010, Part 28.3 (as amended 29 April 2024). Figures provided for guidance; exact fees confirmed during individual MIAM consultation with an FMCA-accredited mediator.
           </p>
         </div>
       </div>

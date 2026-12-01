@@ -107,7 +107,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-200">
               <a href="#quick-answer" className="hover:text-amber-300 transition flex items-center gap-1.5">
-                <span className="text-amber-400 font-mono">01.</span> Executive Summary &amp; Direct Answer
+                <span className="text-amber-400 font-mono">01.</span> Executive Summary &amp; Statutory Guidance
               </a>
               <a href="#legal-framework" className="hover:text-amber-300 transition flex items-center gap-1.5">
                 <span className="text-amber-400 font-mono">02.</span> UK Statutory Legal Framework
@@ -159,7 +159,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                 </div>
                 <div>
                   <h2 className="font-serif font-bold text-slate-950 text-xl mb-3">
-                    Executive Summary &amp; Legal Position
+                    Information Summary &amp; Procedural Context
                   </h2>
                   <p className="text-slate-900 text-sm sm:text-base leading-relaxed font-medium mb-3">
                     {post.directAnswer}
@@ -179,7 +179,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                 Need Fast, Confidential Guidance on This Situation?
               </p>
               <p className="text-xs text-slate-600">
-                Our accredited mediators conduct confidential MIAM sessions within 24–48 hours to help you protect children and finances without court stress.
+                Independent FMCA-accredited mediators we connect you with conduct confidential MIAM sessions within 24–48 hours to help you explore solutions for children and finances without court stress.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
@@ -215,10 +215,10 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                 <div className="p-4 bg-white rounded-xl border border-slate-200">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-900 mb-1">
                     <AwardSealIcon className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>Family Procedure Rules (FPR 2024)</span>
+                    <span>Family Procedure Rules 2010, Part 3 (as amended 29 April 2024)</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Judges possess statutory authority to pause court timetables and order cost sanctions against parties unreasonably refusing mediation.
+                    Under amended FPR Part 28.3, courts may take into account an unreasonable failure to attend a MIAM or mediate when deciding costs, primarily in financial remedy proceedings; costs orders in children proceedings remain rare.
                   </p>
                 </div>
                 <div className="p-4 bg-white rounded-xl border border-slate-200">
@@ -227,7 +227,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                     <span>Statutory MIAM Exemption Audit</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Under Section 10 of the Children and Families Act 2014, self-certification is strictly scrutinized. Authorised FMC mediator signatures are mandatory on Form C100 / Form A.
+                    Under Section 10 of the Children and Families Act 2014, statutory exemptions must be properly evidenced (e.g. domestic abuse or urgent protection). Otherwise, an authorized FMCA mediator signature is required on Form C100 (page 9) or Form A (page 4).
                   </p>
                 </div>
               </div>
@@ -348,7 +348,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                   <span>Unilateral Action or Ultimatums</span>
                 </div>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  Booking flights without written consent, cancelling joint mortgages unilaterally, or withholding passports triggers emergency court applications that judges view with severe disfavor.
+                  Booking flights without written consent, cancelling joint mortgages unilaterally, or withholding passports triggers emergency court applications that judges view with severe disfavour.
                 </p>
               </div>
               <div className="p-5 rounded-xl bg-amber-50/50 border-2 border-amber-200 space-y-2">
@@ -357,7 +357,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                   <span>Ignoring Pre-Action Dispute Protocols</span>
                 </div>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  Filing Form C100 or Form A without an accredited mediator signature risks automatic strike-out or adverse cost sanctions under amended Family Procedure Rules Part 28.3.
+                  Filing Form C100 or Form A without an accredited FMCA mediator signature or valid evidenced exemption risks case delay or potential adverse cost consideration under amended FPR Part 28.3.
                 </p>
               </div>
             </div>
@@ -417,13 +417,13 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                 Explore Accredited {relatedService.title} in Your Practice Hub:
               </h2>
               <p className="text-xs sm:text-sm text-slate-700 font-medium">
-                Our accredited mediators deliver fast-track video appointments and in-person sessions across regional family court districts:
+                Independent FMCA-accredited mediators in our network deliver fast-track video appointments and regional consultation rooms across family court districts:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
                 {matchedTowns.map((town) => (
                   <Link
                     key={town.slug}
-                    href={`/locations/${town.countySlug}/${town.slug}/${relatedService.slug}`}
+                    href={`/locations/${town.countySlug}/${town.slug}/${relatedService.slug}/`}
                     className="p-3 bg-white rounded-xl border-2 border-slate-200 hover:border-amber-500 text-xs font-bold text-slate-900 hover:text-amber-800 transition flex items-center justify-between shadow-xs"
                   >
                     <span>{relatedService.navLabel} in {town.name}</span>
@@ -433,7 +433,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
               </div>
               <div className="pt-2 text-right">
                 <Link
-                  href={`/services/${relatedService.slug}`}
+                  href={`/services/${relatedService.slug}/`}
                   className="text-xs font-bold text-amber-700 hover:text-amber-900 underline inline-flex items-center gap-1"
                 >
                   <span>Read full statutory procedure for {relatedService.title}</span>
@@ -453,7 +453,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                     Related Family Law Articles &amp; Practical Advice
                   </h2>
                 </div>
-                <Link href="/blog" className="text-xs font-bold text-amber-700 hover:underline">
+                <Link href="/blog/" className="text-xs font-bold text-amber-700 hover:underline">
                   Browse All Family Law Guides &rarr;
                 </Link>
               </div>
@@ -461,7 +461,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                 {relatedPosts.map((relPost) => (
                   <Link
                     key={relPost.slug}
-                    href={`/blog/${relPost.slug}`}
+                    href={`/blog/${relPost.slug}/`}
                     className="p-4 rounded-xl border-2 border-slate-200 hover:border-amber-500 bg-white hover:bg-slate-50 transition space-y-2 flex flex-col justify-between group shadow-xs"
                   >
                     <div className="space-y-1.5">

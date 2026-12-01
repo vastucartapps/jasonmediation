@@ -20,7 +20,10 @@ export async function GET() {
     { loc: `${baseUrl}/contact/`, lastmod, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/privacy/`, lastmod, changefreq: 'monthly', priority: '0.3' },
     { loc: `${baseUrl}/terms/`, lastmod, changefreq: 'monthly', priority: '0.3' },
-    { loc: `${baseUrl}/sitemap/`, lastmod, changefreq: 'weekly', priority: '0.5' }
+    { loc: `${baseUrl}/sitemap/`, lastmod, changefreq: 'weekly', priority: '0.5' },
+    { loc: `${baseUrl}/tools/mediation-cost-calculator/`, lastmod, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${baseUrl}/tools/home-equity-calculator/`, lastmod, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${baseUrl}/tools/voucher-scheme-calculator/`, lastmod, changefreq: 'monthly', priority: '0.8' }
   );
 
   // Services
@@ -35,6 +38,14 @@ export async function GET() {
 
   // Regional Practice Locations & Services
   SITE1_COUNTIES.forEach((county) => {
+    // County Index Hub
+    urls.push({
+      loc: `${baseUrl}/locations/${county.slug}/`,
+      lastmod,
+      changefreq: 'weekly',
+      priority: '0.85',
+    });
+
     county.towns.forEach((town) => {
       // Town Practice Location
       urls.push({
@@ -82,7 +93,7 @@ ${urls
 
   return new NextResponse(xml, {
     headers: {
-      'Content-Type': 'application/xml',
+      'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'public, max-age=86400',
     },
   });

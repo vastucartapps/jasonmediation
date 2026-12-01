@@ -21,6 +21,10 @@ export * from './components/LocalProcedureGuide';
 export * from './components/ArticleView';
 export * from './components/MatomoTracker';
 export * from './components/MediationCalculator';
+export * from './components/tools/HomeEquityCalculator';
+export * from './components/tools/VoucherEligibilityDiagnostic';
+export * from './templates/llms-txt';
 export * from './components/CookieConsentBanner';
 export * from './components/CookieSettingsButton';
+
 

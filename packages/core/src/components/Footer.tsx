@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
             <div className="pt-2 space-y-2.5 text-xs text-slate-300">
               <div className="flex items-center gap-2.5">
                 <AwardSealIcon className="w-4 h-4 text-amber-400 shrink-0" />
-                <span className="font-medium text-slate-200">FMC Accredited Family Dispute Resolution</span>
+                <span className="font-medium text-slate-200">FMCA Accredited Mediators &amp; Dispute Resolution</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <ShieldCheckIcon className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -97,7 +97,7 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
               </div>
               <div className="flex items-center gap-2.5">
                 <ClockIcon className="w-4 h-4 text-slate-400 shrink-0" />
-                <span className="text-slate-300">Mon–Fri: 8:30am–6:00pm | Sat: 9:00am–1:00pm</span>
+                <span className="text-slate-300">Mon-Fri: 8:30am-6:00pm | Sat: 9:00am-1:00pm</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <MailIcon className="w-4 h-4 text-slate-400 shrink-0" />
@@ -198,7 +198,7 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
               {brand.counties.map((county) => (
                 <li key={county.slug}>
                   <Link
-                    href={`/locations/#${county.slug}`}
+                    href={`/locations/${county.slug}/`}
                     className="text-slate-300 hover:text-white transition block"
                   >
                     {county.name}
@@ -223,6 +223,21 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
               <li>
                 <Link href="/blog/" className="text-slate-300 hover:text-white transition block">
                   Family Law &amp; Dispute Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/mediation-cost-calculator/" className="text-slate-300 hover:text-white transition block">
+                  Mediation Cost Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/home-equity-calculator/" className="text-slate-300 hover:text-white transition block">
+                  Home Equity Split Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/voucher-scheme-calculator/" className="text-slate-300 hover:text-white transition block">
+                  £500 Voucher Scheme Checker
                 </Link>
               </li>
               <li>

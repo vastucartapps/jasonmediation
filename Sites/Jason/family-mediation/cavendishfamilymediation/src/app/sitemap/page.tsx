@@ -110,6 +110,39 @@ export default function SitemapPage() {
             </div>
           </div>
 
+          {/* Interactive Tools */}
+          <div>
+            <h2 className="text-xl font-serif font-bold text-stone-900 mb-4 border-b border-stone-200 pb-2">
+              Interactive Dispute &amp; Settlement Tools
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <Link href="/tools/mediation-cost-calculator/" className="font-bold text-stone-900 hover:text-emerald-800 block mb-1">
+                  Mediation vs Court Cost Calculator
+                </Link>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  Interactive fee comparison modeling private FMCA mediation costs against contested court litigation, factoring in the £500 MoJ voucher scheme.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <Link href="/tools/home-equity-calculator/" className="font-bold text-stone-900 hover:text-emerald-800 block mb-1">
+                  Family Home Equity Split Calculator
+                </Link>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  Calculate net property equity after mortgage redemption and legal conveyancing, and explore separation division scenarios.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                <Link href="/tools/voucher-scheme-calculator/" className="font-bold text-stone-900 hover:text-emerald-800 block mb-1">
+                  £500 Family Mediation Voucher Scheme Checker
+                </Link>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  60-second diagnostic assessing statutory eligibility for the non-means-tested £500 Ministry of Justice child mediation grant.
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* Location Practices & Services */}
           <div>
             <h2 className="text-xl font-serif font-bold text-stone-900 mb-4 border-b border-stone-200 pb-2">
@@ -119,7 +152,12 @@ export default function SitemapPage() {
               {SITE2_COUNTIES.map((county) => (
                 <div key={county.slug} className="bg-stone-50 rounded-2xl p-6 border border-stone-200">
                   <h3 className="text-lg font-serif font-bold text-stone-900 mb-4">
-                    {county.name} County Coverage
+                    <Link
+                      href={`/locations/${county.slug}/`}
+                      className="hover:text-emerald-800 transition"
+                    >
+                      {county.name} County Overview &rarr;
+                    </Link>
                   </h3>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

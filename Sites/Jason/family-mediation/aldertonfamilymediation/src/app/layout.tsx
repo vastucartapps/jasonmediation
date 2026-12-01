@@ -21,9 +21,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: ALDERTON_BRAND.brandName }],
   creator: ALDERTON_BRAND.brandName,
-  alternates: {
-    canonical: './',
-  },
   icons: {
     icon: [
       { url: '/favicon.ico' },

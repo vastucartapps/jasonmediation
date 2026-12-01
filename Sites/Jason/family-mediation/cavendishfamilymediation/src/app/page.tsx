@@ -1,7 +1,17 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CAVENDISH_BRAND } from '../config/brand';
+
+export const metadata: Metadata = {
+  title: `${CAVENDISH_BRAND.brandName} | FMC-Accredited Mediation`,
+  description:
+    'FMC-accredited family mediation practice serving the South East. Rapid MIAM assessments, child rotas & financial clean breaks. Book online in 48 hours.',
+  alternates: {
+    canonical: `${CAVENDISH_BRAND.siteUrl}/`,
+  },
+};
 import {
   CORE_SERVICES,
   SITE2_COUNTIES,
@@ -59,15 +69,15 @@ export default function CavendishHomePage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900 text-amber-300 border border-emerald-700 text-xs font-bold backdrop-blur-sm">
                 <AwardSealIcon className="w-4 h-4 text-amber-300" />
-                <span>Family Mediation Council (FMC) Accredited Practice</span>
+                <span>Mediators Accredited by the Family Mediation Council (FMCA)</span>
               </div>
 
               <h1 className="text-fluid-hero font-serif font-bold text-white tracking-tight leading-tight">
-                Discrete, Accredited Family Mediation & Court MIAMs
+                Discreet, Accredited Family Mediation & Court MIAMs
               </h1>
 
               <p className="text-base sm:text-lg text-emerald-50 leading-relaxed max-w-2xl font-normal">
-                Protecting your children’s emotional well-being and preserving family assets across Suffolk, Essex, Kent, and Sussex. Discrete, professional resolution without stressful court battles.
+                Protecting your children’s emotional well-being and preserving family assets across Suffolk, Essex, Kent, and Sussex. Discreet, professional resolution without stressful court battles.
               </p>
 
               {/* Trust Indicators in clean pills */}
@@ -160,20 +170,20 @@ export default function CavendishHomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-300">93%</div>
-              <div className="text-xs sm:text-sm text-emerald-100 font-medium mt-1">Settlement Rate Without Court Litigation</div>
+              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-300">Structured</div>
+              <div className="text-xs sm:text-sm text-emerald-100 font-medium mt-1">Financial &amp; Property Settlement Frameworks</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-300">24–48 hrs</div>
-              <div className="text-xs sm:text-sm text-emerald-100 font-medium mt-1">Average MIAM Appointment Waiting Time</div>
+              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-300">24-48 hrs</div>
+              <div className="text-xs sm:text-sm text-emerald-100 font-medium mt-1">Typical MIAM Appointment Availability</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-300">£18,000+</div>
-              <div className="text-xs sm:text-sm text-emerald-100 font-medium mt-1">Average Family Legal Savings</div>
+              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-300">Up to £500</div>
+              <div className="text-xs sm:text-sm text-emerald-100 font-medium mt-1">MoJ Voucher Toward Eligible Joint Sessions</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-300">100%</div>
-              <div className="text-xs sm:text-sm text-emerald-100 font-medium mt-1">FMC Accredited Practitioners</div>
+              <div className="text-3xl sm:text-4xl font-serif font-bold text-amber-300">FMCA</div>
+              <div className="text-xs sm:text-sm text-emerald-100 font-medium mt-1">Independent FMC-Accredited Mediators</div>
             </div>
           </div>
         </div>
@@ -312,11 +322,11 @@ export default function CavendishHomePage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircleIcon className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                    <span>Covers disputes involving child arrangements</span>
+                    <span>Applies strictly to joint child mediation sessions (excludes MIAM fee)</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircleIcon className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                    <span>We handle the government paperwork directly</span>
+                    <span>Your FMCA mediator administers eligible applications (checked 14-11-2026)</span>
                   </li>
                 </ul>
               </div>
@@ -548,9 +558,9 @@ export default function CavendishHomePage() {
               <span className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 text-amber-300 flex items-center justify-center font-bold text-sm">
                 03
               </span>
-              <h3 className="font-serif font-bold text-white text-lg">Children First</h3>
+              <h3 className="font-serif font-bold text-white text-lg">Child Welfare &amp; Stability</h3>
               <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed font-normal">
-                Arrangements are crafted around real schooling routines, holidays, and living needs rather than rigid court-imposed orders.
+                Co-parenting structures and maintenance plans are tailored to protect your children&apos;s long-term housing, educational security, and emotional stability.
               </p>
             </div>
 

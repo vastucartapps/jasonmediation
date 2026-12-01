@@ -18,14 +18,14 @@ import {
 export const metadata: Metadata = {
   title: `Family Mediation Services & MIAM | ${CAVENDISH_BRAND.shortName}`,
   description:
-    'Explore our FMC-accredited mediation services across the South East. Statutory MIAM certificates, child arrangements, and fair financial settlements.',
+    'Explore mediation services across the South East connecting you with independent FMCA-accredited mediators for MIAMs, parenting, and finances.',
   alternates: {
     canonical: `${CAVENDISH_BRAND.siteUrl}/services/`,
   },
   openGraph: {
     title: `Family Mediation Services & MIAM | ${CAVENDISH_BRAND.shortName}`,
     description:
-      'Explore our FMC-accredited mediation services across the South East. Statutory MIAM certificates, child arrangements, and fair financial settlements.',
+      'Explore mediation services across the South East connecting you with independent FMCA-accredited mediators for MIAMs, parenting, and finances.',
     url: `${CAVENDISH_BRAND.siteUrl}/services/`,
     type: 'website',
     images: [
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `Family Mediation Services & MIAM | ${CAVENDISH_BRAND.shortName}`,
     description:
-      'Explore our FMC-accredited mediation services across the South East. Statutory MIAM certificates, child arrangements, and fair financial settlements.',
+      'Explore mediation services across the South East connecting you with independent FMCA-accredited mediators for MIAMs, parenting, and finances.',
     images: [`${CAVENDISH_BRAND.siteUrl}/images/hero-mediation.webp`],
   },
 };

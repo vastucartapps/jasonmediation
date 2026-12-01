@@ -76,6 +76,7 @@ export default function ContactPage() {
                 brandName={CAVENDISH_BRAND.brandName}
                 phone={CAVENDISH_BRAND.phone}
                 formattedPhone={CAVENDISH_BRAND.formattedPhone}
+                townPlaceholder="e.g. Ipswich / Chelmsford / Brighton"
                 buttonBgClass="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold border border-amber-600 shadow-md"
               />
             </div>
@@ -177,7 +178,7 @@ export default function ContactPage() {
                   <span>Confidentiality & Safeguarding Guarantee</span>
                 </div>
                 <p className="leading-relaxed">
-                  We never contact your former partner without your explicit instruction. If you are experiencing domestic abuse or have urgent safety concerns, we will advise you on statutory MIAM exemptions and emergency support.
+                  We never contact your former partner without your explicit instruction. Mediation is unsuitable where domestic abuse or safeguarding risks exist. In immediate danger call 999, or contact the National Domestic Abuse Helpline on 0808 2000 247; your assigned FMCA mediator can conduct separate screening and clarify statutory MIAM exemptions (we do not provide legal advice).
                 </p>
               </div>
             </div>

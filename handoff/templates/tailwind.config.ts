@@ -5,6 +5,10 @@ const config: Config = {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    // CRITICAL: Monorepo shared packages (prevents Tailwind purge dropping CSS bundle below 40KB):
+    '../../packages/core/src/**/*.{js,ts,jsx,tsx,mdx}',
+    '../core/src/**/*.{js,ts,jsx,tsx,mdx}',
+    './node_modules/@mediation/core/**/*.{js,ts,jsx,tsx}',
   ],
   darkMode: 'class',
   theme: {

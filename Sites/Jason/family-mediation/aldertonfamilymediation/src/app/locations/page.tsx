@@ -94,7 +94,12 @@ export default function LocationsPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-slate-200 pb-4">
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-                    {county.name}
+                    <Link
+                      href={`/locations/${county.slug}/`}
+                      className="hover:text-amber-600 transition"
+                    >
+                      {county.name}
+                    </Link>
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1">
                     {county.description}

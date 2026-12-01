@@ -16,14 +16,14 @@ import {
 export const metadata: Metadata = {
   title: `Family Law & Separation Blog | ${ALDERTON_BRAND.shortName}`,
   description:
-    'Search-led, solicitor-reviewed guides on UK child arrangements, passport custody, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
+    'Solicitor-reviewed guides on UK child arrangements, passport custody, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
   alternates: {
     canonical: `${ALDERTON_BRAND.siteUrl}/blog/`,
   },
   openGraph: {
     title: `Family Law & Separation Blog | ${ALDERTON_BRAND.shortName}`,
     description:
-      'Search-led, solicitor-reviewed guides on UK child arrangements, passport custody, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
+      'Solicitor-reviewed guides on UK child arrangements, passport custody, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
     url: `${ALDERTON_BRAND.siteUrl}/blog/`,
     type: 'website',
     images: [
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `Family Law & Separation Blog | ${ALDERTON_BRAND.shortName}`,
     description:
-      'Search-led, solicitor-reviewed guides on UK child arrangements, passport custody, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
+      'Solicitor-reviewed guides on UK child arrangements, passport custody, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
     images: [`${ALDERTON_BRAND.siteUrl}/images/hero-mediation.webp`],
   },
 };
@@ -141,7 +141,7 @@ export default function BlogIndexPage() {
                     href={`/blog/${post.slug}/`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-900 transition group"
                   >
-                    <span>Read Complete Legal Analysis</span>
+                    <span>Read Practical Guide</span>
                     <ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>

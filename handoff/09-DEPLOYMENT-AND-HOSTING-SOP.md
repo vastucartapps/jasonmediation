@@ -1,28 +1,107 @@
 # Deployment & Hosting SOP: Zero-Downtime Live Production
 
-> **MANDATE**: Deploy statically compiled Next.js applications (`output: 'export'`) to Ubuntu VPS (Nginx) or Cloudflare Pages with SSL encryption, HTTP/2 performance, and seamless domain switching.
+> **🚨 MANDATORY OPERATIONAL DIRECTIVE: ABSOLUTE DEPLOYMENT LOCKDOWN**
+> 1. **DO NOT DEPLOY, UPLOAD, OR SYNC ANYTHING WITHOUT EXPLICIT USER PERMISSION.**
+> 2. Premature deployments cost time, cause downtime, burn quota, and interrupt live traffic.
+> 3. All coding, compiling, testing, and Gatekeeper audits must be 100% completed and verified locally first.
+> 4. Only when the user explicitly clears the path (*"Deploy now"*, *"Upload to server"*, *"Approved for deployment"*) may an agent execute any upload.
+> 5. Deployments must target **their respective designated servers only**.
+> **LAST UPDATED**: November 30, 2026 - Enterprise Production Standard
 
 ---
 
-## 1. Nginx Production Server Configuration
+## 1. Multi-Server Target Architecture & Allocation Matrix
 
-When hosting on a Linux VPS (Ubuntu/Debian), use this hardened, high-performance Nginx server block:
+Every website in this portfolio has a strictly dedicated hosting destination. Never deploy a site to the wrong environment:
 
+```mermaid
+graph TD
+    Sites["Website Monorepo"]
+    
+    Sites --> CPanel["cPanel Cloud Hosting<br/>Host: s688.lon1.mysecurecloudhost.com<br/>Protocol: FTPS (Explicit TLS, Port 21)<br/>Credentials: .secrets/.env.cpanel"]
+    CPanel --> S1["aldertonfamilymediation.co.uk"]
+    CPanel --> S2["cavendishfamilymediation.co.uk"]
+    
+    Sites --> ClientVPS["Client Dedicated VPS<br/>Host: 129.121.94.176<br/>Protocol: SSH / Docker / Nginx<br/>Credentials: .secrets/client_vps.json"]
+    ClientVPS --> S3["peptides-uk.org"]
+    ClientVPS --> S4["trustlypharma.uk"]
+    ClientVPS --> S5["aminoacidsupplements.co"]
+    
+    Sites --> UserVPS["User Dedicated VPS<br/>Host: 129.121.135.0<br/>Protocol: SSH / Docker Swarm / Nginx<br/>Credentials: .secrets/user_vps.json"]
+    UserVPS --> S6["vastucart.in & Astro Engines"]
+```
+
+---
+
+## 2. Environment A: cPanel Shared Hosting Deployment (FTPS)
+
+Applies to: **Alderton Family Mediation** and **Cavendish Family Mediation**.
+
+### Pre-Deployment Checklist (Local Machine):
+1. Compile static Next.js export:
+   ```bash
+   pnpm build
+   ```
+2. Verify CSS bundle size in `out/_next/static/css/` is **>= 40 KB** (Tailwind purge check).
+3. Run Gatekeeper audit:
+   ```bash
+   python3 handoff/scripts/gatekeeper.py --dir out
+   ```
+4. Verify `.htaccess` file exists in `out/` with:
+   - Trailing slash redirect enforcement.
+   - HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy headers.
+   - Long-lived cache control (`max-age=31536000, immutable`) for static assets.
+   - Direct `POST` referer security lock.
+
+### Automated FTPS Upload Script:
+Deployments are performed via Python `ftplib` with `FTP_TLS` connecting to port 21:
+```python
+import ftplib
+import os
+import ssl
+
+class ReusedSslSocket(ssl.SSLSocket):
+    def unwrap(self):
+        pass
+
+class CustomFTP_TLS(ftplib.FTP_TLS):
+    """Reuses SSL session to prevent cPanel FTPS 425 data connection errors."""
+    def ntransfercmd(self, cmd, rest=None):
+        conn, size = ftplib.FTP.ntransfercmd(self, cmd, rest)
+        if self._cnx:
+            conn = self.context.wrap_socket(conn, server_hostname=self.host,
+                                             session=self.sock.session)
+        return conn, size
+
+def deploy_to_cpanel(local_dir, remote_path, host, user, passwd):
+    ftps = CustomFTP_TLS()
+    ftps.connect(host, 21, timeout=30)
+    ftps.auth()
+    ftps.prot_p()
+    ftps.login(user, passwd)
+    print(f"✅ Connected to cPanel FTPS: {host}")
+    # Sync files from local_dir to remote_path...
+    ftps.quit()
+```
+
+---
+
+## 3. Environment B: Client VPS Deployment (Docker / Nginx)
+
+Applies to: **Peptides UK**, **Trustly Pharma**, and **Amino Acid Supplements**.
+
+### Architecture:
+- Host: `129.121.94.176` (Root SSH access via `.secrets/client_vps.json`).
+- Reverse Proxy: Host-level Nginx with Let's Encrypt SSL certificates.
+- Containers: Dockerized Next.js Node runtime or static Nginx containers managed via Docker Compose in `/root/`.
+
+### Hardened Nginx Host Configuration:
 ```nginx
 server {
     listen 80;
     listen [::]:80;
     server_name example.com www.example.com;
-
-    # Certbot ACME Challenge Path
-    location /.well-known/acme-challenge/ {
-        root /var/www/certbot;
-    }
-
-    # Redirect all HTTP traffic to HTTPS
-    location / {
-        return 301 https://$host$request_uri;
-    }
+    return 301 https://$host$request_uri;
 }
 
 server {
@@ -30,94 +109,55 @@ server {
     listen [::]:443 ssl http2;
     server_name example.com www.example.com;
 
-    root /var/www/example.com/out;
-    index index.html;
-
-    # SSL Certificates (Managed by Certbot)
     ssl_certificate /etc/letsencrypt/live/example.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers HIGH:!aNULL:!MD5;
 
-    # Mandatory Security Headers (100/100 Best Practices)
+    # Mandatory Security Headers
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header Cross-Origin-Opener-Policy "same-origin" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 
-    # Compression (Gzip & Brotli)
-    gzip on;
-    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript image/svg+xml;
-
-    # Trailing Slash Handling & Clean Route Resolution
-    location / {
-        try_files $uri $uri/ /404.html;
-    }
+    # Keep-Alive buffers to prevent Cloudflare 520 timeouts
+    keepalive_timeout 65;
+    keepalive_requests 1000;
 
     # Static Assets Long-Term Caching
     location ~* \.(webp|png|jpg|jpeg|svg|ico|css|js|woff2)$ {
         expires 1y;
         add_header Cache-Control "public, max-age=31536000, immutable";
+        access_log off;
     }
 
-    # Explicit 404 Error Page
-    error_page 404 /404.html;
-    location = /404.html {
-        internal;
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 60s;
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
     }
 }
 ```
 
 ---
 
-## 2. SSL Activation via Let's Encrypt (Certbot)
+## 4. Post-Deployment Double-Assurance Crawl & Verification
 
-Run Certbot to obtain and auto-renew TLS certificates:
-
-```bash
-sudo certbot --nginx -d example.com -d www.example.com --non-interactive --agree-tos -m admin@example.com
-```
-
----
-
-## 3. Zero-Downtime Domain Transition SOP
-
-When a site is developed on a temporary staging domain (e.g. `swanmediation.online`) and is ready to switch to the final domain (e.g. `aminoacidsupplements.co`):
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Client as Domain Registrar (DNS)
-    participant VPS as Web Server (Nginx)
-    participant Certbot as Let's Encrypt CA
-
-    Client->>Client: Add DNS A Record (@ and www -> VPS IP)
-    Client->>VPS: DNS resolves to VPS IP
-    VPS->>VPS: Update CANONICAL_BASE_URL in src/lib/discovery.ts
-    VPS->>VPS: Run pnpm build to recompile HTML with live domain
-    VPS->>Certbot: Issue live SSL certificates for final domain
-    VPS->>VPS: Reload Nginx (systemctl reload nginx)
-    VPS-->>Client: Site live with green padlock in 0 seconds downtime
-```
-
-1. **Client DNS Action**: Client sets an `A` record pointing the root `@` and `www` to the VPS server IP.
-2. **Rebuild Static HTML**: In `src/lib/discovery.ts`, update `CANONICAL_BASE_URL = 'https://example.com'` and run `pnpm build`.
-3. **Nginx Symlink & SSL**: Update the Nginx `server_name` directive and run Certbot.
-4. **Reload**: `sudo nginx -t && sudo systemctl reload nginx`.
-
----
-
-## 4. Post-Deployment Double-Assurance Crawl
-
-Run the automated verification script against the live endpoint:
+Once user permission is granted and upload completes, immediately run the live crawler:
 
 ```bash
 python3 handoff/scripts/crawl-verifier.py --url https://example.com/
 ```
 
-Verify:
-- [ ] 0 HTTP 3xx redirects across internal navigation.
-- [ ] 0 HTTP 4xx errors on all pages and assets.
-- [ ] 0 broken images or unrendered SVG icons.
-- [ ] HSTS and COOP security headers return in response.
+Verify the following 6 production conditions:
+- [ ] **HTTP 200** returned on all crawled routes.
+- [ ] **0 Internal 3xx redirects** across internal navigation links.
+- [ ] **0 Internal 4xx/5xx errors** (zero broken links, zero 520/525 chunk errors).
+- [ ] **CSS bundle size >= 40 KB** loaded in browser.
+- [ ] **HSTS & security headers** present in response headers.
+- [ ] **IndexNow ping submitted** for updated routes.

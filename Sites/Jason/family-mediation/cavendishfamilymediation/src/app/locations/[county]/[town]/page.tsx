@@ -51,14 +51,22 @@ export async function generateMetadata({ params }: TownLocationProps): Promise<M
   const canonicalUrl = `${CAVENDISH_BRAND.siteUrl}/locations/${countySlug}/${townSlug}/`;
   const imageUrl = `${CAVENDISH_BRAND.siteUrl}/images/hero-mediation.webp`;
 
+  const baseTitle = `Family Mediation in ${town.name}`;
+  const titleCandidates = [
+    `${baseTitle} | ${CAVENDISH_BRAND.brandName}`,
+    `${baseTitle} | ${CAVENDISH_BRAND.shortName}`,
+    `${baseTitle} | ${CAVENDISH_BRAND.brandName.split(' ')[0]}`,
+  ];
+  const pageTitle = titleCandidates.find((c) => c.length >= 45 && c.length <= 60) || titleCandidates[titleCandidates.length - 1];
+
   return {
-    title: `Family Mediation in ${town.name} | ${CAVENDISH_BRAND.shortName}`,
+    title: pageTitle,
     description: `FMC-accredited family mediation in ${town.name}, ${town.county}. Professional MIAM assessments, child rotas & financial clean breaks. Book in 48 hours.`,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `Family Mediation in ${town.name} | ${CAVENDISH_BRAND.shortName}`,
+      title: pageTitle,
       description: `FMC-accredited family mediation in ${town.name}, ${town.county}. Professional MIAM assessments, child rotas & financial clean breaks. Book in 48 hours.`,
       url: canonicalUrl,
       type: 'website',
@@ -73,7 +81,7 @@ export async function generateMetadata({ params }: TownLocationProps): Promise<M
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Family Mediation in ${town.name} | ${CAVENDISH_BRAND.shortName}`,
+      title: pageTitle,
       description: `FMC-accredited family mediation in ${town.name}, ${town.county}. Professional MIAM assessments, child rotas & financial clean breaks. Book in 48 hours.`,
       images: [imageUrl],
     },
@@ -105,6 +113,7 @@ export default async function TownLocationPage({ params }: TownLocationProps) {
 
   const breadcrumbs = [
     { label: 'Locations', href: '/locations/' },
+    { label: county.name, href: `/locations/${county.slug}/` },
     { label: town.name, href: `/locations/${county.slug}/${town.slug}/` },
   ];
 
@@ -175,7 +184,7 @@ export default async function TownLocationPage({ params }: TownLocationProps) {
                 </div>
                 <div className="pt-2 border-t border-emerald-800/80">
                   <strong className="text-amber-300 font-bold">Statutory MIAM Protocol:</strong>{' '}
-                  Under Family Procedure Rules (FPR 2024 Part 3), individual MIAM assessments for {town.name} residents are completed in 48 hours. Signed Form C100 or Form A court certificates are issued within 24 hours of assessment completion.
+                  Under Family Procedure Rules 2010, Part 3 (as amended 29 April 2024), individual MIAM assessments for {town.name} residents are typically scheduled within 48 hours via an independent FMCA-accredited mediator. Signed Form C100 (page 9) or Form A (page 4) court certificates remain valid for 4 months.
                 </div>
               </div>
 
@@ -202,6 +211,7 @@ export default async function TownLocationPage({ params }: TownLocationProps) {
                 phone={CAVENDISH_BRAND.phone}
                 formattedPhone={CAVENDISH_BRAND.formattedPhone}
                 defaultTown={town.name}
+                townPlaceholder={`e.g. ${town.name} / ${town.postalDistricts[0]}`}
                 buttonBgClass="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold border border-amber-600 shadow-md"
               />
             </div>

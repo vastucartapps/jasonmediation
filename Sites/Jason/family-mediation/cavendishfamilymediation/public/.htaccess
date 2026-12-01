@@ -8,6 +8,7 @@ DirectoryIndex index.html
 
 # Fallback 404 Error Document
 ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -18,9 +19,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_URI} ^(.*)/index\.txt$ [NC]
   RewriteRule ^(.*)/index\.txt$ $1/ [R=301,L]
 
-  # 0b. Block raw direct HTTP POST requests to static HTML pages (drops dumb scrapers)
+  # 0b. Block raw direct HTTP POST requests to static HTML pages (Anti-Spam Direct-POST Lock)
   RewriteCond %{REQUEST_METHOD} POST
-  RewriteCond %{REQUEST_URI} ^/(contact|index|about|services|fees|faq|privacy|terms)?/?$ [NC]
+  RewriteCond %{REQUEST_URI} !^/api/ [NC]
   RewriteRule .* - [F,L]
 
   # 1. Cloudflare Email Protection 404 Fallback
@@ -67,8 +68,14 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
-  # Do not cache HTML so updates reflect immediately
+  # Do not cache HTML and TXT; ensure UTF-8 charset (prevents mojibake)
   <FilesMatch "\.(html)$">
+    Header set Content-Type "text/html; charset=utf-8"
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.(txt)$">
+    Header set Content-Type "text/plain; charset=utf-8"
     Header set Cache-Control "no-cache, no-store, must-revalidate"
   </FilesMatch>
 

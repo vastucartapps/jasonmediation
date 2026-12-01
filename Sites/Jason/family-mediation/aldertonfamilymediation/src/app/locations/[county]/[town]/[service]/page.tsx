@@ -58,14 +58,22 @@ export async function generateMetadata({ params }: LocationServicePageProps): Pr
   const canonicalUrl = `${ALDERTON_BRAND.siteUrl}/locations/${countySlug}/${townSlug}/${serviceSlug}/`;
   const imageUrl = `${ALDERTON_BRAND.siteUrl}${service.heroImage || '/images/hero-mediation.webp'}`;
 
+  const baseTitle = `${service.navLabel} in ${town.name}`;
+  const titleCandidates = [
+    `${baseTitle} | ${ALDERTON_BRAND.brandName}`,
+    `${baseTitle} | ${ALDERTON_BRAND.shortName}`,
+    `${baseTitle} | ${ALDERTON_BRAND.brandName.split(' ')[0]}`,
+  ];
+  const pageTitle = titleCandidates.find((c) => c.length >= 45 && c.length <= 60) || titleCandidates[titleCandidates.length - 1];
+
   return {
-    title: `${service.navLabel} in ${town.name} | Alderton`,
+    title: pageTitle,
     description: `Accredited ${service.navLabel} in ${town.name}, ${town.county}. Fast MIAM certificates, fair agreements & court forms. Book consultation in 48 hours.`,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${service.navLabel} in ${town.name} | Alderton`,
+      title: pageTitle,
       description: `Accredited ${service.navLabel} in ${town.name}, ${town.county}. Fast MIAM certificates, fair agreements & court forms. Book consultation in 48 hours.`,
       url: canonicalUrl,
       type: 'website',
@@ -80,7 +88,7 @@ export async function generateMetadata({ params }: LocationServicePageProps): Pr
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${service.navLabel} in ${town.name} | Alderton`,
+      title: pageTitle,
       description: `Accredited ${service.navLabel} in ${town.name}, ${town.county}. Fast MIAM certificates, fair agreements & court forms. Book consultation in 48 hours.`,
       images: [imageUrl],
     },
@@ -113,6 +121,7 @@ export default async function LocationServicePage({ params }: LocationServicePag
 
   const breadcrumbs = [
     { label: 'Locations', href: '/locations/' },
+    { label: county.name, href: `/locations/${county.slug}/` },
     { label: town.name, href: `/locations/${county.slug}/${town.slug}/` },
     { label: service.navLabel, href: `/locations/${county.slug}/${town.slug}/${service.slug}/` },
   ];

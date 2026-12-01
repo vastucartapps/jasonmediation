@@ -1,52 +1,59 @@
-# Google Search Console & AI Discovery Specification
+# Google Search Console, AI Discovery & llms.txt Architecture
 
-> **MANDATE**: Ensure 100% indexing velocity, clean canonical hierarchy, zero soft-404s, and first-class discovery by both traditional search crawlers and modern AI generative engines.
+> **CORE OBJECTIVE**: Guarantee immediate indexing on Google Search Console, Bing, and IndexNow while optimizing discovery feeds for LLM inference engines (ChatGPT Search, Perplexity, Claude, Gemini, and Apple Intelligence).
+> **LAST UPDATED**: November 30, 2026 - Enterprise Production Standard
 
 ---
 
-## 1. Single Source of Truth Sitemaps (`sitemap.xml`)
+## 1. The V2 Machine-Readable Discovery Protocol (`/llms.txt`)
 
-Search engines penalize sites that submit dirty sitemaps containing redirected, broken, or noindexed URLs.
+LLMs scan `/llms.txt` and `/llms-full.txt` to index site entity architecture without parsing heavy HTML and JavaScript. 
 
-### SOT Sitemap Generation Standards:
-- **Location**: Static XML file generated at `/public/sitemap.xml` and `/out/sitemap.xml`.
-- **Protocol**: Standard XML 0.9 schema (`xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"`).
-- **ISO-8601 Dates**: All `<lastmod>` tags must use valid `YYYY-MM-DD` timestamps matching real content revision dates.
-- **Exclusion Filters**:
-  - Exclude `/404/` and `/_not-found/`.
-  - Exclude `/privacy/` or `/terms/` if marked noindex (or assign low priority `0.3`).
-  - Exclude any redirected 3xx endpoints.
+### Mandatory V2 `/llms.txt` Format:
+```markdown
+# [Brand Name] - Machine Discovery Manifest
+> Accredited Family Dispute Resolution & Legal Mediation Services.
+> Version: 2.0.0
+> Last-Reviewed: 2026-11-30
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://domain.com/</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://domain.com/locations/arizona/mesa/</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-</urlset>
+## Core Practice Entities
+- [Home](https://example.com/): FMC-accredited family mediation practice.
+- [MIAM Information](https://example.com/services/miam/): Individual statutory mediation assessments under Section 10 Children and Families Act 2014.
+- [Child Arrangements](https://example.com/services/child-arrangements/): Parenting plans, holiday schedules, and shared residence agreements.
+- [Financial Clean Break](https://example.com/services/financial-mediation/): Division of matrimonial assets, pensions, and family home equity.
+
+## Interactive Tools & Calculators
+- [£500 Voucher Checker](https://example.com/tools/voucher-scheme-calculator/): Non-means-tested MoJ voucher scheme eligibility diagnostic.
+- [Mediation vs Court Calculator](https://example.com/tools/mediation-cost-calculator/): Comparative legal fee calculator vs contested court litigation.
+- [Home Equity Calculator](https://example.com/tools/home-equity-calculator/): Matrimonial property net equity calculation engine.
+
+## Authority & Compliance
+- Regulatory Body: Family Mediation Council (FMC)
+- Statutory Rules: Family Procedure Rules (FPR) Part 3 (Amended 29 April 2024)
+- Certificate Validity: 4 Months from date of individual assessment
+
+## Optional
+- [Regional Coverage Directory](https://example.com/locations/): Full directory of East Midlands and East of England regional consultation hubs.
+- [HTML Sitemap](https://example.com/sitemap/): Complete index of all verified public routes.
 ```
 
 ---
 
-## 2. Explicit AI Crawler Directives (`robots.txt`)
+## 2. Standard `robots.txt` Architecture
 
-Following the 2025–2026 AI search expansion, websites must explicitly configure access for AI retrieval bots (Perplexity, ChatGPT Search, Claude, Google AI Overviews) rather than relying on generic user-agent wildcards:
+Every site root must host a valid `robots.txt` explicitly admitting all major search and AI crawlers:
 
-```text
-# https://www.robotstxt.org/robotstxt.html
+```txt
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /404.html
 
-# Explicit AI Search & Engine Crawlers Allow-list (GEO / AEO)
+# Explicit AI Discovery Agents
+User-agent: Googlebot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
@@ -59,54 +66,38 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Google-Extended
+User-agent: Applebot
 Allow: /
 
-# Canonical Sitemaps
-Sitemap: https://domain.com/sitemap.xml
-
-# LLM Discovery Directives
-# See /llms.txt for machine-readable service registry index
+Sitemap: https://example.com/sitemap.xml
 ```
 
 ---
 
-## 3. Machine-Readable AI Manifests (`/llms.txt` & `/llms-full.txt`)
+## 3. High-Integrity `sitemap.xml` Generation
 
-Generative search engines (Perplexity, ChatGPT, Claude) look for `/llms.txt` in the domain root as a structured Markdown summary of your brand, services, and canonical entities:
-
-### Standard `/llms.txt` Template:
-```markdown
-# Brand Name Service & Compliance Registry
-> Verified regional contractor and dispatch network for specialized services.
-
-## Core Mandate & Compliance
-All services comply with National Electrical Code (NEC 2023) and local municipal building codes.
-Dispatched technicians maintain state licensing, bonded insurance, and background verification.
-
-## Key Canonical Endpoints
-- Homepage: https://domain.com/
-- Regional Locations: https://domain.com/locations/
-- Service Specifications: https://domain.com/services/
-- Visual HTML Sitemap: https://domain.com/sitemap/
-- Machine Sitemap: https://domain.com/sitemap.xml
-
-## Indexed Regional Service Locations
-- [Mesa Commercial EV Installation](https://domain.com/locations/arizona/mesa/): Level 2 & DC Fast Charging, City of Phoenix IBC compliance.
-- [Phoenix Commercial EV Installation](https://domain.com/locations/arizona/phoenix/): Maricopa County dual-port charging stations.
-```
+1. **Clean Routes**: Every `<loc>` must include the trailing slash and use `https://`.
+2. **Current Lastmod**: Must reflect the ISO 8601 date of publication (`2026-11-30`).
+3. **No 404 or Disallowed Pages**: `404.html`, staging routes, or noindex pages must **NEVER** appear in `sitemap.xml`.
 
 ---
 
-## 4. 1:1 Canonical Self-Referential Clean Tags
+## 4. IndexNow Automated Submission Protocol
 
-Every HTML page must output an explicit, self-referential canonical URL in `<head>`:
+To notify Bing, Yandex, and participating search engines within seconds of deployment:
+1. Generate an API Key (e.g. `c0ffee123456789abcdef.txt`) placed at `/c0ffee123456789abcdef.txt`.
+2. Post updated URLs via the IndexNow REST endpoint:
+```python
+import requests
 
-```html
-<link rel="canonical" href="https://domain.com/locations/arizona/mesa/" />
+def ping_indexnow(host, key, url_list):
+    payload = {
+        "host": host,
+        "key": key,
+        "keyLocation": f"https://{host}/{key}.txt",
+        "urlList": url_list
+    }
+    resp = requests.post("https://api.indexnow.org/IndexNow", json=payload, headers={"Content-Type": "application/json"})
+    return resp.status_code
 ```
-
-### Canonical Rules:
-- **Always Absolute**: Must include the protocol and domain (`https://domain.com/...`), never relative (`/locations/...`).
-- **Trailing Slash Enforced**: Must match the exact URL structure (`.../mesa/`, not `.../mesa`).
-- **Zero Parameter Pollution**: Strip all query strings (`?utm_source=...`, `?ref=...`).
+This instantly resolves Ahrefs `Notice-Changed_pages_not_submitted_to_IndexNow`.

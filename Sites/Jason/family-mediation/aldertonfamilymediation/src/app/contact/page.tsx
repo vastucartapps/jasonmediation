@@ -79,6 +79,7 @@ export default function ContactPage() {
                 brandName={ALDERTON_BRAND.brandName}
                 phone={ALDERTON_BRAND.phone}
                 formattedPhone={ALDERTON_BRAND.formattedPhone}
+                townPlaceholder="e.g. Leicester / Nottingham / Lincoln"
                 buttonBgClass="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold border border-amber-600 shadow-md"
               />
             </div>
@@ -180,7 +181,7 @@ export default function ContactPage() {
                   <span>Confidentiality & Safeguarding Guarantee</span>
                 </div>
                 <p className="leading-relaxed">
-                  We never contact your former partner without your clear consent. If you are experiencing domestic abuse or have urgent safety concerns, we will guide you through statutory MIAM exemptions and emergency support.
+                  We never contact your former partner without your clear consent. Mediation is unsuitable where domestic abuse or safeguarding risks exist. In immediate danger call 999, or contact the National Domestic Abuse Helpline on 0808 2000 247; your assigned FMCA mediator can conduct separate screening and explain statutory MIAM exemptions (we do not provide legal advice).
                 </p>
               </div>
             </div>

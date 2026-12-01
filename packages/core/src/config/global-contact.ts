@@ -28,10 +28,15 @@ export const GLOBAL_CONTACT = {
   ],
   openingHoursText: 'Monday to Friday: 8:30am – 6:00pm | Saturday: 9:00am – 1:00pm',
 
-  // Professional Accreditations
+  // Professional Accreditations & Statutory Rules
   accreditationBody: 'Family Mediation Council (FMC)',
   regulatoryStandards: 'FMC Code of Professional Conduct',
-  courtStandardsCitation: 'Section 10 of the Children and Families Act 2014 & Family Procedure Rules 2010 Part 3',
+  fmcaAttributionStandard: 'All mediations conducted by Family Mediation Council Accredited Mediators (FMCA)',
+  courtStandardsCitation: 'Section 10 of the Children and Families Act 2014 & Family Procedure Rules 2010, Part 3 (as amended 29 April 2024)',
+  statutoryRuleFormalTitle: 'Family Procedure Rules 2010, Part 3 (as amended 29 April 2024)',
+  miamCertificateValidityMonths: 4,
+  mojVoucherGrantAmount: 500,
+  dataLastVerified: '14-11-2026',
 
   // Form Submission & Lead Notification Destination (SSOT for all brands)
   leadRecipientEmail: 'comms@1str.co.uk',

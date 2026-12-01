@@ -7,13 +7,13 @@ export const ALDERTON_BRAND: BrandConfig = {
   legalEntityName: 'Alderton Family Mediation Services Ltd',
   siteUrl: 'https://www.aldertonfamilymediation.co.uk',
   domain: 'aldertonfamilymediation.co.uk',
-  tagline: 'Accredited Family Mediation & Fast MIAM Assessments in the East Midlands',
+  tagline: 'FMCA-Accredited Family Mediation & Fast MIAM Assessments in the East Midlands',
   strapline: 'Resolving children arrangements and financial settlements calmly, affordably, and confidentially without painful court battles.',
   phone: ALDERTON_CONTACT.phone, // SSOT: 03300100199
   formattedPhone: ALDERTON_CONTACT.formattedPhone, // SSOT: 03300 100 199
   contactEmail: ALDERTON_CONTACT.email,
   primaryServiceArea: 'Leicestershire, Rutland, Lincolnshire & Nottinghamshire',
-  fmcAccreditationText: 'Family Mediation Council (FMC) Accredited Practice',
+  fmcAccreditationText: 'Mediations conducted by Family Mediation Council Accredited Mediators (FMCA)',
   leadWebhookUrl: ALDERTON_CONTACT.leadWebhookEndpoint,
   leadRecipientEmail: ALDERTON_CONTACT.leadRecipientEmail,
   counties: SITE1_COUNTIES,

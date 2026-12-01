@@ -20,14 +20,14 @@ import {
 export const metadata: Metadata = {
   title: `Family Mediation Services & MIAM | ${ALDERTON_BRAND.shortName}`,
   description:
-    'Explore our FMC-accredited mediation services across the East Midlands. Statutory MIAM certificates, child arrangements, and fair financial settlements.',
+    'Explore mediation services across the East Midlands connecting you with independent FMCA-accredited mediators for MIAMs, parenting, and finances.',
   alternates: {
     canonical: `${ALDERTON_BRAND.siteUrl}/services/`,
   },
   openGraph: {
     title: `Family Mediation Services & MIAM | ${ALDERTON_BRAND.shortName}`,
     description:
-      'Explore our FMC-accredited mediation services across the East Midlands. Statutory MIAM certificates, child arrangements, and fair financial settlements.',
+      'Explore mediation services across the East Midlands connecting you with independent FMCA-accredited mediators for MIAMs, parenting, and finances.',
     url: `${ALDERTON_BRAND.siteUrl}/services/`,
     type: 'website',
     images: [
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `Family Mediation Services & MIAM | ${ALDERTON_BRAND.shortName}`,
     description:
-      'Explore our FMC-accredited mediation services across the East Midlands. Statutory MIAM certificates, child arrangements, and fair financial settlements.',
+      'Explore mediation services across the East Midlands connecting you with independent FMCA-accredited mediators for MIAMs, parenting, and finances.',
     images: [`${ALDERTON_BRAND.siteUrl}/images/hero-mediation.webp`],
   },
 };

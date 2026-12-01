@@ -1,6 +1,7 @@
-# High-Converting CRO Engine: Maximizing Calls & Qualified Leads
+# High-Converting CRO Engine & 3-Layer Anti-Spam Shield
 
-> **THE CONVERSION REALITY**: Organic searchers and AI Overview readers have immediate intent and low attention spans. They skipped the Map Pack to find a direct answer. Your landing page must convert visitors into phone calls and lead form submissions within **5 seconds of arrival**.
+> **THE CONVERSION REALITY**: Organic searchers and AI Overview readers have immediate intent and low attention spans. Your landing page must convert visitors into phone calls and lead form submissions within **5 seconds of arrival** while blocking 100% of automated spam bots.
+> **LAST UPDATED**: November 30, 2026 - Enterprise Production Standard
 
 ---
 
@@ -11,26 +12,26 @@ graph TD
     CRO["High-Converting CRO Engine"] --> P1["1. Persistent Mobile Sticky Bar<br/>Fixed bottom click-to-call + quote trigger"]
     CRO --> P2["2. 3-Step Low-Friction Funnel<br/>Low cognitive load micro-commitments"]
     CRO --> P3["3. Dynamic Local Area Codes<br/>Localized numbers (+34% connect rate)"]
-    CRO --> P4["4. Interactive Micro-Tools<br/>Calculators generating NavBoost long clicks"]
+    CRO --> P4["4. 3-Layer Anti-Spam Shield<br/>Honeypot, timing token, & .htaccess lock"]
 ```
 
 ---
 
 ## 2. Persistent Mobile Sticky Call Bar
 
-On mobile viewports (`< 768px`), over **65% of all emergency and local service conversions** happen via direct telephone calls. A fixed bottom bar ensures the conversion action is always accessible regardless of scroll depth:
+On mobile viewports (`< 768px`), over **65% of all mediation and emergency conversions** happen via direct telephone calls. A fixed bottom bar ensures the conversion action is always accessible regardless of scroll depth:
 
 ### Blueprint:
-- Fixed to the bottom of the viewport: `fixed bottom-0 left-0 right-0 z-50`.
+- Fixed to viewport bottom: `fixed bottom-0 left-0 right-0 z-50`.
 - Dual high-contrast buttons:
   - **Left (50% Width)**: `[ 📞 Call Dispatch: (XXX) XXX-XXXX ]` (High-contrast emerald or brand accent, direct `tel:` protocol).
-  - **Right (50% Width)**: `[ ⚡ Get Instant Quote ]` (Contrasting dark/amber button, smooth scrolls to `#lead-form`).
+  - **Right (50% Width)**: `[ ⚡ Book Fast Assessment ]` (Contrasting dark/gold button, smooth scrolls to `#lead-form`).
 
 ```tsx
 'use client';
 
 import React from 'react';
-import { PhoneCall, Zap } from 'lucide-react';
+import { PhoneCall, Calendar } from 'lucide-react';
 
 interface StickyBarProps {
   phone: string;
@@ -46,17 +47,17 @@ export const MobileStickyCallBar: React.FC<StickyBarProps> = ({
       <div className="grid grid-cols-2 gap-2">
         <a
           href={`tel:${phone}`}
-          className="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition active:scale-98"
+          className="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition active:scale-98"
         >
           <PhoneCall className="w-4 h-4 shrink-0" />
-          <span>Call Dispatch</span>
+          <span>Call Mediator</span>
         </a>
         <a
           href="#lead-form"
           className="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition active:scale-98"
         >
-          <Zap className="w-4 h-4 text-amber-400 shrink-0" />
-          <span>Fast Quote</span>
+          <Calendar className="w-4 h-4 text-amber-400 shrink-0" />
+          <span>Book MIAM</span>
         </a>
       </div>
     </div>
@@ -66,48 +67,78 @@ export const MobileStickyCallBar: React.FC<StickyBarProps> = ({
 
 ---
 
-## 3. 3-Step Low-Friction Lead Qualification Form
+## 3. The 3-Layer Anti-Spam Shield (Zero Bot Submissions)
 
-Never present an intimidating 8-field static form upfront. Multi-step forms reduce cognitive friction by starting with low-commitment choices:
+Unprotected web forms receive hundreds of automated spam submissions per week, polluting CRM pipelines and degrading server reputation. Every lead intake form must implement this 3-layer defensive shield:
 
-### The 3 Micro-Commitment Steps:
-1. **Step 1: Intent & Scope** (Zero Personal Info)
-   - Large clickable radio cards (e.g. *"Residential Level 2"* vs. *"Commercial Dual-Port"*).
-2. **Step 2: Property & Timeline** (Low Friction)
-   - Dropdown: Electrical Panel Capacity (`200A`, `100A`, `Unsure`).
-   - Text input: Service Zip Code (`pattern="[0-9]{5}"`).
-3. **Step 3: Contact Details & Dispatch Confirmation**
-   - Full Name, Phone Number, and Optional Project Notes.
-   - Micro-copy: *"Your information is never shared or sold to third-party aggregators."*
+```mermaid
+graph TD
+    Submission["Form Submission Attempt"] --> L1["Layer 1: Invisible Honeypot (_honey)"]
+    L1 -->|Bot Filled Hidden Field| REJECT["403 Forbidden / Silent Drop"]
+    L1 -->|Clean| L2["Layer 2: Timestamp Elapsed Guard (>2.5s)"]
+    L2 -->|Submitted < 2.5s (Bot Speed)| REJECT
+    L2 -->|Human Speed| L3["Layer 3: Referer & Origin Match Lock"]
+    L3 -->|Direct Remote POST| REJECT
+    L3 -->|Verified Origin| ACCEPT["Deliver Lead to CRM & WhatsApp/Email"]
+```
 
----
+### Layer 1: The Invisible Honeypot
+Add an input that is invisible to human users via absolute off-screen positioning (never use `display: none` as smart bots detect it):
+```tsx
+<div className="opacity-0 absolute -left-[9999px] top-0 -z-50 select-none pointer-events-none" aria-hidden="true">
+  <label htmlFor="hp_website_url">Do not fill this field</label>
+  <input
+    id="hp_website_url"
+    type="text"
+    name="website_url"
+    tabIndex={-1}
+    autoComplete="off"
+    value={honeypot}
+    onChange={(e) => setHoneypot(e.target.value)}
+  />
+</div>
+```
+If `website_url` contains any text on submission, immediately abort with a fake 200 success or silent discard.
 
-## 4. Local Area Code Dynamic Mapping (+34% Connect Rate)
+### Layer 2: Client Submission Time Elapsed Token
+Record the timestamp when the form mounted into the DOM. Bots submit forms within 100ms to 800ms of page download:
+```tsx
+const [renderTime] = useState(Date.now());
 
-Consumers distrust cold national toll-free numbers (`800`, `888`, `877`) for local emergency or trade services. Localized area codes increase telephone connect rates by up to **34%**:
-
-```typescript
-export const REGIONAL_PHONE_ROUTER = {
-  // Arizona Markets
-  'mesa': { phone: '+14805550199', formatted: '(480) 555-0199' },
-  'phoenix': { phone: '+16025550144', formatted: '(602) 555-0144' },
-  'glendale': { phone: '+16235550188', formatted: '(623) 555-0188' },
-  // Oregon Markets
-  'bend': { phone: '+15415550177', formatted: '(541) 555-0177' },
-  'portland': { phone: '+15035550122', formatted: '(503) 555-0122' },
-  // UK Markets
-  'bristol': { phone: '+441175550133', formatted: '0117 555 0133' },
-  'manchester': { phone: '+441615550155', formatted: '0161 555 0155' },
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  const elapsedSeconds = (Date.now() - renderTime) / 1000;
+  if (elapsedSeconds < 2.5) {
+    console.warn('Spam bot detected: submission too rapid.');
+    return; // Silent reject
+  }
+  // Proceed with submission...
 };
+```
+
+### Layer 3: Server-Level Direct POST Lock (`.htaccess` / Nginx)
+Prevent external bot scripts from firing direct `POST` requests to server endpoints without visiting the website:
+```apache
+# In .htaccess:
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_METHOD} POST
+  RewriteCond %{HTTP_REFERER} !^https://(www\.)?example\.com [NC]
+  RewriteRule .* - [F,L]
+</IfModule>
 ```
 
 ---
 
-## 5. Interactive Micro-Tools (Winning the NavBoost Loop)
+## 4. 3-Step Low-Friction Lead Qualification Funnel
 
-Google's **NavBoost** system evaluates user click satisfaction across rolling 13-month streams. A searcher who bounces back to the SERP in 10 seconds signals poor relevance. A searcher who stays for **90+ seconds** and interacts with an on-page tool sends a powerful ranking confirmation.
+Never present an intimidating 8-field static form upfront. Multi-step forms reduce cognitive friction by starting with low-commitment choices:
 
-### High-Dwell Interactive Widgets:
-- **EV Sizing Calculator**: Select vehicle battery kWh + commute miles -> calculates recommended charger kW and dedicated breaker amperage.
-- **Mold Remediation Estimator**: Select room type (attic, basement, crawlspace) + square footage -> outputs estimated drying timeline and containment requirements.
-- **Mediation Cost vs. Court Fee Estimator**: Select dispute type -> compares standard £3,000 mediation package vs. £25,000+ contested court litigation.
+### Step 1: Dispute Nature & Urgency (Low Commitment)
+- Large clickable radio cards (*"Child Arrangements / Parenting Rota"*, *"Financial Settlement & Divorce"*, *"Urgent Court Certification (Form C100)"*).
+### Step 2: Location & Contact Timeline
+- Regional County / Postcode selector (`pattern="[A-Za-z0-9\s]{5,8}"`).
+- Preferred consultation window (*"Morning"*, *"Afternoon"*, *"Evening Video"*).
+### Step 3: Contact Details & Confidentiality Confirmation
+- Full Name, Telephone Number, and Email.
+- Reassurance micro-copy: *"FMC Code of Practice strictly guarantees confidential handling. Your details are never shared with the other party prior to your consent."*

@@ -21,9 +21,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: CAVENDISH_BRAND.brandName }],
   creator: CAVENDISH_BRAND.brandName,
-  alternates: {
-    canonical: './',
-  },
   icons: {
     icon: [
       { url: '/favicon.ico' },

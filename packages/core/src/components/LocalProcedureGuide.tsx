@@ -88,26 +88,26 @@ export const LocalProcedureGuide: React.FC<LocalProcedureGuideProps> = ({
                 </div>
                 <div>
                   <h3 className="font-serif font-bold text-lg sm:text-xl text-slate-950 leading-tight">
-                    The 2024 Family Procedure Rules (FPR) Enforcement
+                    Family Procedure Rules 2010 (Amended April 2024)
                   </h3>
                   <p className="text-xs text-slate-500 font-medium mt-0.5">
-                    Strict Judicial Scrutiny under CPR / FPR Part 3.4 &amp; Part 28
+                    Judicial Review under FPR 2010 Part 3 &amp; Part 28.3
                   </p>
                 </div>
               </div>
 
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
-                Following major amendments to the Family Procedure Rules, family judges at <strong>{court.name}</strong> actively enforce the requirement for separating parties to explore non-court dispute resolution (NCDR). If a party unreasonably fails or refuses to attend a MIAM or engage in mediation, judges possess statutory authority under FPR 28.3 to impose substantial adverse cost orders against them.
+                Under Family Procedure Rules 2010, Part 3 (as amended 29 April 2024), family judges at <strong>{court.name}</strong> actively encourage separating parties to explore non-court dispute resolution (NCDR). Under amended FPR Part 28.3, courts may take into account an unreasonable failure to attend a MIAM or mediate when deciding costs, primarily in financial remedy proceedings; costs orders in children proceedings remain rare.
               </p>
 
               {/* Authoritative Certification Seal Banner (Eliminates Nested Dull Box) */}
               <div className="rounded-xl p-4 sm:p-5 bg-gradient-to-r from-amber-500/10 via-amber-50/60 to-white border border-amber-300/80 border-l-4 border-l-amber-500 shadow-xs space-y-2">
                 <div className="flex items-center gap-2 font-bold text-slate-950 text-xs sm:text-sm">
                   <AwardSealIcon className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Statutory Rule: Why Self-Certification is Strictly Prohibited</span>
+                  <span>Statutory Rule: Mediator Certification &amp; Evidenced Exemptions</span>
                 </div>
                 <p className="text-xs text-slate-700 leading-relaxed font-medium">
-                  Only a mediator holding Full FMC Accreditation (FMCA) is legally authorized to sign Section 14 / Page 9 of court Form C100 or Page 2 of Form A. Paperwork signed by unaccredited individuals or attempted self-certification will be immediately struck out by HMCTS courts.
+                  Where no valid statutory exemption applies, only a mediator holding Full FMC Accreditation (FMCA) is legally authorized to sign Page 9 of court Form C100 or Page 4 of Form A (valid for 4 months). Valid statutory exemptions (such as evidenced domestic abuse or urgent protection) do not require a mediator signature when properly evidenced.
                 </p>
               </div>
             </div>

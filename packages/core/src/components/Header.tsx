@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({ brand, brandVariant = 'alderton'
           <div className="flex items-center gap-3 sm:gap-4">
             <span className="inline-flex items-center gap-1.5 text-white font-semibold tracking-wide">
               <AwardSealIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <span>Family Mediation Council (FMC) Accredited Practice</span>
+              <span>FMCA Accredited Mediators (Family Mediation Council)</span>
             </span>
             <span className="hidden md:inline text-slate-500">|</span>
             <span className="hidden md:inline-flex items-center gap-1.5 text-slate-300 font-medium">
@@ -182,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ brand, brandVariant = 'alderton'
           <div className="flex items-center justify-between pb-3 border-b border-slate-200 text-xs text-slate-700 font-bold">
             <span className="flex items-center gap-1.5">
               <AwardSealIcon className="w-4 h-4 text-amber-500" />
-              <span>FMC Accredited Practice</span>
+              <span>FMCA Accredited Mediators</span>
             </span>
             <span className="text-emerald-700 font-bold">48hr MIAM Available</span>
           </div>

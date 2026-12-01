@@ -32,9 +32,12 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
   const fullImageUrl = `${CAVENDISH_BRAND.siteUrl}${postImageUrl.startsWith('/') ? postImageUrl : `/${postImageUrl}`}`;
   const canonicalUrl = `${CAVENDISH_BRAND.siteUrl}/blog/${post.slug}/`;
 
+  const rawDesc = post.metaDescription || post.summary;
+  const pageDesc = rawDesc.length > 155 ? `${rawDesc.slice(0, 152).trim()}...` : rawDesc;
+
   return {
     title: post.metaTitle || post.title.slice(0, 55),
-    description: post.metaDescription || post.summary.slice(0, 155),
+    description: pageDesc,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -46,7 +49,7 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
     ],
     openGraph: {
       title: post.metaTitle || post.title.slice(0, 55),
-      description: post.metaDescription || post.summary.slice(0, 155),
+      description: pageDesc,
       url: canonicalUrl,
       type: 'article',
       images: [

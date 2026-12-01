@@ -52,14 +52,22 @@ export async function generateMetadata({ params }: TownLocationProps): Promise<M
 
   const canonicalUrl = `${ALDERTON_BRAND.siteUrl}/locations/${countySlug}/${townSlug}/`;
 
+  const baseTitle = `Family Mediation in ${town.name}`;
+  const titleCandidates = [
+    `${baseTitle} | ${ALDERTON_BRAND.brandName}`,
+    `${baseTitle} | ${ALDERTON_BRAND.shortName}`,
+    `${baseTitle} | ${ALDERTON_BRAND.brandName.split(' ')[0]}`,
+  ];
+  const pageTitle = titleCandidates.find((c) => c.length >= 45 && c.length <= 60) || titleCandidates[titleCandidates.length - 1];
+
   return {
-    title: `Family Mediation in ${town.name} | ${ALDERTON_BRAND.shortName}`,
+    title: pageTitle,
     description: `FMC-accredited family mediation in ${town.name}, ${town.county}. Professional MIAM assessments, child rotas & financial clean breaks. Book in 48 hours.`,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `Family Mediation in ${town.name} | ${ALDERTON_BRAND.shortName}`,
+      title: pageTitle,
       description: `FMC-accredited family mediation in ${town.name}, ${town.county}. Professional MIAM assessments, child rotas & financial clean breaks. Book in 48 hours.`,
       url: canonicalUrl,
       type: 'website',
@@ -74,7 +82,7 @@ export async function generateMetadata({ params }: TownLocationProps): Promise<M
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Family Mediation in ${town.name} | ${ALDERTON_BRAND.shortName}`,
+      title: pageTitle,
       description: `FMC-accredited family mediation in ${town.name}, ${town.county}. Professional MIAM assessments, child rotas & financial clean breaks. Book in 48 hours.`,
       images: [`${ALDERTON_BRAND.siteUrl}/images/hero-mediation.webp`],
     },
@@ -106,6 +114,7 @@ export default async function TownLocationPage({ params }: TownLocationProps) {
 
   const breadcrumbs = [
     { label: 'Locations', href: '/locations/' },
+    { label: county.name, href: `/locations/${county.slug}/` },
     { label: town.name, href: `/locations/${county.slug}/${town.slug}/` },
   ];
 
@@ -176,7 +185,7 @@ export default async function TownLocationPage({ params }: TownLocationProps) {
                 </div>
                 <div className="pt-2 border-t border-slate-700/80">
                   <strong className="text-amber-400 font-bold">Statutory MIAM Protocol:</strong>{' '}
-                  Under Family Procedure Rules (FPR 2024 Part 3), individual MIAM assessments for {town.name} residents are completed in 48 hours. Signed Form C100 or Form A court certificates are issued within 24 hours of assessment completion.
+                  Under Family Procedure Rules 2010, Part 3 (as amended 29 April 2024), individual MIAM assessments for {town.name} residents are typically scheduled within 48 hours via an independent FMCA-accredited mediator. Signed Form C100 (page 9) or Form A (page 4) court certificates remain valid for 4 months.
                 </div>
               </div>
 

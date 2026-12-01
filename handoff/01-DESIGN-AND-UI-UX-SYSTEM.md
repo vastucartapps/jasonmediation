@@ -1,6 +1,7 @@
 # UI/UX & Design System: Eliminating the "Generic AI Slop" Look
 
 > **PRIMARY OBJECTIVE**: Build interfaces that exude human craftsmanship, visual hierarchy, authoritative credibility, and flawless responsiveness. Never produce generic, cookie-cutter AI templates.
+> **LAST UPDATED**: November 30, 2026 - Enterprise Production Standard
 
 ---
 
@@ -11,18 +12,143 @@ Clients and users intuitively recognize low-effort AI web designs because they e
 - **The Monotonous Color Palette**: Every element is the same flat shade of blue or purple with no contrast dynamics.
 - **The Dense Wall of Text**: Paragraph after paragraph of unstyled, unformatted body copy with zero scannability.
 - **Broken Empty Placeholders**: Gray boxes where images should be, undefined numbers in process steps, and empty accordion triggers.
-- **Careless Mobile Overflow**: Broken tables running off the screen, non-wrapping pills, and microscopic button touch targets.
+- **Careless Mobile Overflow & Horizontal Scrolling**: Broken tables running off the screen, non-wrapping pills, negative margins pushing beyond the viewport, and microscopic touch targets.
+- **The Tailwind CSS Purge Catastrophe**: Misconfigured Tailwind content globs causing 90% of styling to be stripped, producing an ugly 4KB unstyled skeleton.
 
 ---
 
-## 2. Typography Token Standards
+## 2. Inviolable Rule: Zero Horizontal Scrolling (`scrollWidth <= clientWidth`)
+
+Horizontal scrolling on mobile devices is the #1 complaint from clients and causes instant mobile UX penalties in Google Search Console:
+
+```mermaid
+graph TD
+    A["Zero Horizontal Scroll Mandate"] --> B["1. Body & HTML Shell: overflow-x-hidden"]
+    A --> C["2. Container Sizing: w-full max-w-* (Never fixed px)"]
+    A --> D["3. Responsive Tables: overflow-x-auto wrapper"]
+    A --> E["4. Pill / Badge Groups: flex-wrap gap-2"]
+    A --> F["5. Safe Negative Margins: Contain inside relative parent"]
+    A --> G["6. Pre / Code Blocks: overflow-x-auto break-words"]
+```
+
+### The 6 Mandatory Responsive Architecture Rules:
+
+1. **Root Viewport Containment**:
+   - In `globals.css` or layout root:
+     ```css
+     html, body {
+       max-width: 100vw;
+       overflow-x: hidden;
+       position: relative;
+     }
+     ```
+   - Never place `overflow-x: hidden` solely on an inner div while allowing `<body>` to bleed out.
+
+2. **Container Widths**:
+   - **NEVER** use fixed pixel widths on layout wrappers (e.g. `w-[750px]`, `min-w-[600px]`, `width: 900px`).
+   - **ALWAYS** use fluid fluid percentage widths bounded by max-width constraints:
+     ```tsx
+     // ❌ WRONG (Crashes on mobile < 600px):
+     <div className="w-[600px] mx-auto">...</div>
+
+     // ✅ CORRECT:
+     <div className="w-full max-w-2xl mx-auto px-4 sm:px-6">...</div>
+     ```
+
+3. **Tables Wrapped in Scroll Containers**:
+   - Every semantic `<table>` element **MUST** be wrapped in an explicit responsive container:
+     ```tsx
+     <div className="w-full overflow-x-auto my-6 border border-slate-200 rounded-xl shadow-xs">
+       <table className="w-full text-left text-sm text-slate-700">
+         ...
+       </table>
+     </div>
+     ```
+
+4. **Tags, Pills, and Badges Must Wrap**:
+   - Any collection of badges, service pills, or filter tags must include `flex-wrap`:
+     ```tsx
+     // ❌ WRONG (Pushes past right edge of iPhone screens):
+     <div className="flex gap-2">...</div>
+
+     // ✅ CORRECT:
+     <div className="flex flex-wrap gap-2 items-center">...</div>
+     ```
+
+5. **Safe Negative Margins**:
+   - When using negative horizontal margins (e.g., `-mx-4 sm:-mx-6` to make mobile banners bleed to the viewport edge), the parent container must enforce overflow isolation:
+     ```tsx
+     <div className="relative overflow-hidden w-full">
+       <div className="-mx-4 sm:mx-0 p-4">...</div>
+     </div>
+     ```
+
+6. **Preformatted & Code Elements**:
+   - Any `<pre>` or `<code>` block displaying formulas, citations, or data snippets must include:
+     ```css
+     overflow-x: auto;
+     white-space: pre-wrap;
+     word-break: break-word;
+     ```
+
+---
+
+## 3. Tailwind CSS Purge Protection (>40 KB Bundle Standard)
+
+A recurring catastrophic error occurs when Tailwind scans only local `./src` files but forgets shared packages (such as `@mediation/core` or components in `packages/core`). When this happens:
+- Tailwind purges 90% of the utility classes used by imported components.
+- The compiled CSS bundle drops from **65 KB down to 4 KB**.
+- Buttons lose padding, grids collapse into vertical stacks, colors turn to black-and-white, and the entire layout breaks.
+
+### Mandatory `tailwind.config.ts` Configuration:
+```typescript
+import type { Config } from 'tailwindcss';
+
+const config: Config = {
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    // CRITICAL: Must include monorepo shared packages:
+    '../../packages/core/src/**/*.{js,ts,jsx,tsx,mdx}',
+    '../core/src/**/*.{js,ts,jsx,tsx,mdx}',
+    './node_modules/@mediation/core/**/*.{js,ts,jsx,tsx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          primary: '#0B192C',
+          secondary: '#1E3E62',
+          accent: '#D4AF37',
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;
+```
+
+### Automated Gatekeeper Bundle Check:
+Before authorizing any build, verify the compiled CSS bundle size:
+```bash
+find out/_next/static/css -name "*.css" -exec ls -lh {} +
+```
+- **If CSS size < 40 KB**: The build is **BROKEN** due to class purging. Do not deploy! Check `tailwind.config.ts` content paths.
+- **If CSS size >= 40 KB**: Tailwind classes are successfully preserved.
+
+---
+
+## 4. Typography Token Standards
 
 Every site must feature an **authoritative typographic pairing** that separates editorial dignity from functional interface elements:
 
 ```mermaid
 graph LR
     H["Headings (Editorial / Authority)<br/>Playfair Display / Plus Jakarta Sans / Merriweather"]
-    B["Body & Interface (Precision / Readability)<br/>Inter / Outfit / DM Sans"]
+    B["Body & Interface (Precision / Readability)<br/>Inter / Outfit / Plus Jakarta Sans"]
     H --> S["Golden Ratio Scale: 1.25 - 1.33<br/>H1: 2.75rem - 3.75rem<br/>H2: 1.875rem - 2.25rem<br/>Body: 1rem - 1.125rem"]
 ```
 
@@ -36,53 +162,23 @@ graph LR
 
 ---
 
-## 3. High-Contrast Color System & Accessibility (WCAG 4.5:1+)
+## 5. High-Contrast Color System & Accessibility (WCAG 4.5:1+)
 
-Every palette must pass **WCAG AA (4.5:1) for body text and 3:1 for large text**. Use CSS variables or Tailwind tokens:
+Every palette must pass **WCAG AA (4.5:1) for body text and 3:1 for large text**:
 
 ### Palette Structure:
 1. **Dominant Canvas Background**:
-   - *Light Theme*: Crisp warm slate/zinc (`bg-slate-50` or `bg-zinc-50`), with white cards (`bg-white`).
+   - *Light Theme*: Crisp warm slate/zinc (`bg-slate-50` or `bg-zinc-50`), with pure white cards (`bg-white`).
    - *Dark Theme*: Deep rich obsidian (`bg-slate-950` or `bg-zinc-950`), with subtle charcoal cards (`bg-zinc-900/80`).
 2. **Primary Brand Accent (40% Weight)**:
-   - Deep Royal Navy (`#0F172A` / `#1E3A8A`), Forest Emerald (`#064E3B` / `#047857`), or Surgical Copper (`#7C2D12` / `#C2410C`).
+   - Deep Royal Navy (`#0B192C` / `#1E3E62`), Forest Emerald (`#064E3B` / `#047857`), or Surgical Steel (`#1E293B`).
 3. **High-Contrast Call-to-Action Color (10% Weight)**:
-   - Amber / Gold (`#F59E0B` / `#D97706`), Radiant Emerald (`#10B981`), or Vivid Electric Blue (`#256FDC`).
+   - Gold / Amber (`#D4AF37` / `#D97706`), Radiant Emerald (`#10B981`), or Vivid Royal Blue (`#256FDC`).
    - Must contrast strongly against both background cards and text.
 
 ---
 
-## 4. Hero Blueprints That Look Human-Crafted
-
-Never render a bare H1 in an empty rectangle. Use one of these three battle-tested Hero architectures:
-
-### Hero Pattern A: Split-Screen Form Hero (High Lead-Gen)
-- **Left Column (60% Desktop)**:
-  - Trust Eyebrow Pill: `[ ⚡ 24/7 Rapid Local Dispatch • Licensed & Insured Network ]` (subtle border, colored badge).
-  - High-Impact H1: 3-4 lines maximum, bold typography, highlighted accent words.
-  - Bulleted Value Points: 3 clear checkmark items with specific numbers (*"Avg. 45-Min Arrival"*, *"100% Free On-Site Estimates"*).
-  - Social Proof Strip: Star rating badge with real customer count (*"Rated 4.9/5 by 380+ Local Property Owners"*).
-- **Right Column (40% Desktop)**:
-  - Elevated Card Container: `bg-white dark:bg-zinc-900 rounded-2xl shadow-xl border border-slate-200 dark:border-zinc-800 p-6`.
-  - Instant 2-Step Quote Funnel or Triage Estimator.
-
-### Hero Pattern B: Centered Authority Proof Hero (High Trust / Professional)
-- **Top Badge**: Glowing ambient pill with shield icon (*"Accredited Family Mediation Council Registry"*).
-- **Centered Editorial H1**: Elegant serif typography with balanced word wrapping (`max-w-3xl mx-auto`).
-- **Sub-headline**: 2 sentences explaining the core value proposition with zero fluff.
-- **Dual Action Bar**:
-  - Primary Button: `[ 📞 Call Dispatch: (XXX) XXX-XXXX ]` (high-contrast vibrant color, hover lift).
-  - Secondary Button: `[ ⚡ Request Confidential Assessment ]` (subtle white/dark backdrop blur).
-- **Credential Marquee**: A 4-logo strip featuring official industry associations, municipal compliance badges, or ISO/FMC accreditations.
-
-### Hero Pattern C: Technical SOP Hero (Industrial / Code-Heavy Trades)
-- Left-aligned technical H1 with direct BLUF summary capsule.
-- Right-aligned live operational status card (*"Current Response Status: Priority Dispatch Active"*).
-- Highway corridor or service radius map snippet.
-
----
-
-## 5. Opening Text & Summary Formatting (The Anti-Wall-of-Text Rule)
+## 6. Opening Text & Summary Formatting (The Anti-Wall-of-Text Rule)
 
 Never present opening summaries as dense, gray blocks of text. Transform them into **Structured Executive Summary Cards**:
 
@@ -96,14 +192,14 @@ Never present opening summaries as dense, gray blocks of text. Transform them in
     <div class="space-y-4 w-full">
       <div class="flex items-center gap-2">
         <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-900 dark:text-amber-300">
-          Executive Summary &amp; Key Findings
+          Executive Summary &amp; Legal Framework
         </span>
       </div>
       
       <p class="text-slate-900 dark:text-zinc-100 text-base leading-relaxed font-medium">
-        In <strong>Maricopa County, Arizona</strong>, commercial EV charger installations require compliance with 
-        <strong>NEC Article 625</strong> and City of Phoenix municipal electrical amendments. Average turnaround 
-        spans <strong>3 to 5 business days</strong> with costs ranging from <strong>$2,800 to $6,500 per port</strong>.
+        Under <strong>Family Procedure Rules Part 3 (amended 29 April 2024)</strong>, court proceedings for child arrangements 
+        or financial remedy require prior attendance at a <strong>Mediation Information and Assessment Meeting (MIAM)</strong>. 
+        Alderton Family Mediation provides accredited online MIAMs within <strong>24 to 48 hours</strong> with fast-track Form C100/Form A signing.
       </p>
 
       <!-- Numbered Empirical Finding Badges -->
@@ -111,13 +207,13 @@ Never present opening summaries as dense, gray blocks of text. Transform them in
         <div class="flex items-start gap-2.5 bg-white dark:bg-zinc-950 p-3 rounded-xl border border-amber-100 dark:border-zinc-800">
           <span class="text-xs font-bold text-amber-600 dark:text-amber-400 font-mono">01.</span>
           <p class="text-xs text-slate-700 dark:text-zinc-300">
-            <strong class="text-slate-900 dark:text-white">PERMIT PROTOCOL:</strong> Dual electrical plan submission mandated for commercial 480V installations.
+            <strong class="text-slate-900 dark:text-white">FMC ACCREDITATION:</strong> Conducted exclusively by FMCA-registered mediators.
           </p>
         </div>
         <div class="flex items-start gap-2.5 bg-white dark:bg-zinc-950 p-3 rounded-xl border border-amber-100 dark:border-zinc-800">
           <span class="text-xs font-bold text-amber-600 dark:text-amber-400 font-mono">02.</span>
           <p class="text-xs text-slate-700 dark:text-zinc-300">
-            <strong class="text-slate-900 dark:text-white">PRICING BENCHMARK:</strong> Dedicated 240V/50A residential installation averages $750 - $1,400.
+            <strong class="text-slate-900 dark:text-white">CERTIFICATE VALIDITY:</strong> Signed MIAM certificates remain legally valid for exactly 4 months.
           </p>
         </div>
       </div>
@@ -128,44 +224,25 @@ Never present opening summaries as dense, gray blocks of text. Transform them in
 
 ---
 
-## 6. Mobile Responsiveness & Breakpoint Standards
-
-Every page must render impeccably across **6 standard viewport sizes**:
-- **320px** (Old mobile / small displays)
-- **375px - 414px** (Standard mobile iPhones / Androids)
-- **640px** (Large mobile / landscape)
-- **768px** (iPads / tablets)
-- **1024px** (Laptops)
-- **1280px+** (Desktop monitors)
-
-### Responsive Rules:
-1. **Zero Horizontal Scrolling**: Add `overflow-x-hidden` on `<body>` and `<html>`. Never set fixed pixel widths on layout containers (e.g., `w-[750px]`). Always use `max-w-* w-full`.
-2. **Tables in Responsive Wrappers**: Every HTML `<table>` must be wrapped in `<div class="w-full overflow-x-auto my-6 border rounded-xl">` with clear cell padding.
-3. **Pill & Badge Wrapping**: Groups of tags or badges must always include `flex-wrap gap-2`. Never allow pills to clip off-screen.
-4. **Touch Target Dimensions**: All buttons, links, and form selectors must have a minimum clickable height of **44px to 48px** on mobile viewports.
-
----
-
 ## 7. Form Controls & Accessibility (Zero Unlabeled Inputs)
 
-Every input, select, and textarea element **MUST** have an explicit label to satisfy Core Web Vitals accessibility audits:
+Every input, select, and textarea element **MUST** have an explicit `<label htmlFor="...">` to satisfy Core Web Vitals accessibility audits:
 
 ```tsx
-// ❌ WRONG (Causes accessibility failure & form errors):
-<input type="text" placeholder="Enter your Zip Code" className="..." />
+// ❌ WRONG (Fails Lighthouse Accessibility & triggers Ahrefs warnings):
+<input type="text" placeholder="Enter your Postcode" className="..." />
 
 // ✅ CORRECT:
 <div className="space-y-1.5">
-  <label htmlFor="user-zip" className="block text-xs font-semibold text-slate-700 dark:text-zinc-300">
-    Service Zip Code <span className="text-red-500">*</span>
+  <label htmlFor="user-postcode" className="block text-xs font-semibold text-slate-700 dark:text-zinc-300">
+    Your Local Postcode <span className="text-red-500">*</span>
   </label>
   <input
-    id="user-zip"
-    name="zipCode"
+    id="user-postcode"
+    name="postcode"
     type="text"
     required
-    pattern="[0-9]{5}"
-    placeholder="e.g. 85001"
+    placeholder="e.g. LE1 5QQ"
     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
   />
 </div>
@@ -175,11 +252,11 @@ Every input, select, and textarea element **MUST** have an explicit label to sat
 
 ## 8. Defending Against UI Placeholder & Data Key Errors
 
-### A. The Image Rendering Rule
-Never allow empty image slots. Always use defensive fallbacks:
+### A. The Image Rendering Defense
+Never allow empty image slots. Always use defensive fallbacks and explicit aspect ratios:
 ```tsx
-const heroImage = post.image || '/images/hero-default.webp';
-const imageAlt = post.imageAlt || `${post.title} - Professional Service`;
+const heroImage = post.image || '/images/hero-mediation.webp';
+const imageAlt = post.imageAlt || `${post.title} - FMC Accredited Family Mediation`;
 
 <Image
   src={heroImage}
@@ -191,37 +268,20 @@ const imageAlt = post.imageAlt || `${post.title} - Professional Service`;
 />
 ```
 
-### B. The FAQ Key Defense Rule
+### B. The FAQ Key Defense
 Never assume data keys are uniform. Support both standard and abbreviated keys:
 ```tsx
 {faqs.map((faq, idx) => {
   const question = faq.question || faq.q || 'Frequently Asked Question';
-  const answer = faq.answer || faq.a || 'Contact our team for detailed guidance.';
+  const answer = faq.answer || faq.a || 'Contact our accredited team for detailed guidance.';
   return (
-    <div key={idx} className="border-b py-4">
-      <h3 className="font-bold text-base">{question}</h3>
-      <p className="text-sm text-slate-600 mt-1">{answer}</p>
+    <div key={idx} className="border-b border-slate-200 py-4">
+      <h3 className="font-bold text-base text-slate-900">{question}</h3>
+      <p className="text-sm text-slate-600 mt-1 leading-relaxed">{answer}</p>
     </div>
   );
 })}
 ```
 
-### C. The Protocol Step Number Rule
-Handle missing or array-based step numbers:
-```tsx
-{steps.map((step, idx) => {
-  const stepNumber = step.stepNumber ?? step.number ?? (idx + 1);
-  const stepTitle = step.title ?? step.name ?? `Step ${stepNumber}`;
-  return (
-    <div key={idx} className="flex gap-3">
-      <div className="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-bold shrink-0">
-        {stepNumber}
-      </div>
-      <div>
-        <h4 className="font-bold text-sm">{stepTitle}</h4>
-        <p className="text-xs text-slate-600">{step.description || step.text}</p>
-      </div>
-    </div>
-  );
-})}
-```
+### C. Touch Target Dimensions
+All buttons, links, and form selectors must have a minimum clickable height of **44px to 48px** on mobile viewports to prevent "Tap targets are not sized appropriately" warnings.

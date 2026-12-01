@@ -140,7 +140,7 @@ export default function BlogIndexPage() {
                     href={`/blog/${post.slug}/`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-emerald-950 transition group"
                   >
-                    <span>Read Complete Legal Analysis</span>
+                    <span>Read Practical Guide</span>
                     <ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
@@ -225,7 +225,7 @@ export default function BlogIndexPage() {
                 Facing an Active Family Dispute in the South East?
               </h2>
               <p className="text-sm text-emerald-100 font-medium max-w-xl">
-                Our accredited FMC practitioners arrange confidential MIAM assessments within 24 to 48 hours across Ipswich, Chelmsford, Brighton, and Canterbury.
+                Independent FMCA-accredited mediators in our network arrange confidential MIAM assessments within 24 to 48 hours across Ipswich, Chelmsford, Maidstone, and Brighton &amp; Hove.
               </p>
             </div>
             <Link

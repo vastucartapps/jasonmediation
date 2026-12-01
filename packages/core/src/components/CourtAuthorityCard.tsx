@@ -27,7 +27,7 @@ export const CourtAuthorityCard: React.FC<CourtAuthorityCardProps> = ({
         </div>
         <div className="self-start sm:self-auto inline-flex items-center gap-1.5 text-[11px] bg-slate-800/90 text-amber-300 px-3 py-1 rounded-full border border-slate-700 font-semibold shadow-xs">
           <AwardSealIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-          <span>FMC Accredited Practice</span>
+          <span>Connecting Clients With FMCA Mediators</span>
         </div>
       </div>
 
@@ -36,7 +36,7 @@ export const CourtAuthorityCard: React.FC<CourtAuthorityCardProps> = ({
           Statutory MIAM Guidelines &amp; Legal Procedure for {townName}
         </h3>
         <p className="text-xs sm:text-sm text-slate-700 mb-6 leading-relaxed">
-          Under Section 10 of the Children and Families Act 2014, separating parents and couples in <strong>{townName}</strong> must attend an accredited Mediation Information and Assessment Meeting (MIAM) before making private family law applications, unless an official exemption applies.
+          Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules 2010, Part 3 (as amended 29 April 2024), separating parents and couples in <strong>{townName}</strong> must attend an accredited Mediation Information and Assessment Meeting (MIAM) before making private family law applications, unless an official statutory exemption applies.
         </p>
 
         {/* 2 Distinct Modern Authority Feature Blocks (Replaces Dull Wireframe Boxes) */}
@@ -69,7 +69,7 @@ export const CourtAuthorityCard: React.FC<CourtAuthorityCardProps> = ({
               Accredited Mediation
             </strong>
             <p className="text-xs text-emerald-100 leading-relaxed">
-              Over 80% of couples reach durable agreements out of court, reducing emotional strain and saving thousands.
+              Family Mediation Council data indicates the majority of couples reach lasting out-of-court agreements, reducing conflict and preserving capital.
             </p>
           </div>
         </div>
