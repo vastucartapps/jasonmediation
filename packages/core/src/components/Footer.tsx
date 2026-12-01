@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
             </div>
             <div className="shrink-0 w-full sm:w-auto">
               <Link
-                href="/services/miam-assessment"
+                href="/services/miam-assessment/"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition shadow-xs whitespace-nowrap"
               >
                 <span>MIAM Exemptions Guide</span>
@@ -83,7 +83,7 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm font-normal">
-              {brand.tagline}. Authorized practitioners adhering strictly to the Family Mediation Council (FMC) Code of Professional Conduct.
+              {brand.tagline}. An introductory service connecting separating couples with independent mediators accredited by the Family Mediation Council (FMCA).
             </p>
 
             <div className="pt-2 space-y-2.5 text-xs text-slate-300">
@@ -104,7 +104,7 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
                 <Link
                   href="/contact/"
                   className="text-slate-300 hover:text-white transition select-all"
-                  title="Contact our practice"
+                  title="Contact our connecting desk"
                 >
                   <span dangerouslySetInnerHTML={{ __html: `<!--email_off-->${brand.contactEmail}<!--/email_off-->` }} />
                 </Link>
@@ -304,10 +304,10 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-amber-400 block mb-1">
-                Regulated Practice &amp; Professional Accreditations
+                Professional &amp; Regulatory Standards
               </span>
               <p className="text-xs text-slate-400 max-w-xl leading-relaxed">
-                All mediation practitioners operate in full compliance with the statutory codes and ethical standards established by the Family Mediation Council (FMC), College of Mediators, and Resolution.
+                Independent mediators connected through our network operate in full compliance with the statutory codes and ethical standards established by the Family Mediation Council (FMC), College of Mediators, and Resolution.
               </p>
             </div>
           </div>
@@ -318,7 +318,7 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
                 <Image
                   src="/images/family-mediation-council.webp"
                   alt="Family Mediation Council (FMC) Regulatory Accreditation Crest"
-                  title="Family Mediation Council (FMC) - Regulated Practice"
+                  title="Family Mediation Council (FMC) - Individual Mediator Standards"
                   width={40}
                   height={40}
                   className="max-h-full max-w-full object-contain"

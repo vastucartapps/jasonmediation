@@ -39,7 +39,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
       },
     ],
     sources: [
-      { label: 'GOV.UK Mediation Voucher Guidance', url: 'https://www.gov.uk/government/publications/family-mediation-voucher-scheme' },
+      { label: 'GOV.UK Mediation Voucher Guidance', url: 'https://www.gov.uk/guidance/family-mediation-voucher-scheme' },
       { label: 'Family Mediation Council Standards', url: 'https://www.familymediationcouncil.org.uk/' },
       { label: 'Family Procedure Rules Part 3', url: 'https://www.justice.gov.uk/courts/procedure-rules/family/parts/part_03' },
     ],
@@ -179,7 +179,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
       },
     ],
     sources: [
-      { label: 'GOV.UK Family Mediation Voucher Scheme', url: 'https://www.gov.uk/government/publications/family-mediation-voucher-scheme' },
+      { label: 'GOV.UK Family Mediation Voucher Scheme', url: 'https://www.gov.uk/guidance/family-mediation-voucher-scheme' },
       { label: 'FMC Voucher Information', url: 'https://www.familymediationcouncil.org.uk/mediation-voucher-scheme/' },
       { label: 'Check Legal Aid Eligibility (GOV.UK)', url: 'https://www.gov.uk/legal-aid' },
     ],
@@ -251,7 +251,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
     sources: [
       { label: 'Children Act 1989 Section 1 Welfare', url: 'https://www.legislation.gov.uk/ukpga/1989/41/section/1' },
       { label: 'GOV.UK Making Child Arrangements', url: 'https://www.gov.uk/looking-after-children-divorce' },
-      { label: 'CAFCASS Parenting Plan Guidance', url: 'https://www.cafcass.gov.uk/parent-carer-or-family-member/my-family-is-separating/parenting-plan' },
+      { label: 'CAFCASS Parenting Plan Guidance', url: 'https://www.cafcass.gov.uk/parent-carer-or-family-member/my-family-involved-private-law-proceedings/help-planning-together-children' },
     ],
     faqs: [
       {
@@ -459,7 +459,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
       },
     ],
     sources: [
-      { label: 'GOV.UK Form E Disclosure Guide', url: 'https://www.gov.uk/government/publications/form-e-financial-statement' },
+      { label: 'GOV.UK Financial Remedy Forms & Form E', url: 'https://www.gov.uk/government/collections/financial-remedy-forms' },
       { label: 'FMC Mediation Preparation Advice', url: 'https://www.familymediationcouncil.org.uk/family-mediation/' },
       { label: 'Form C100 Application Notes', url: 'https://www.gov.uk/government/publications/form-c100-application-under-the-children-act-1989-for-a-child-arrangements-prohibited-steps-specific-issue-section-8-order-or-to-vary-or-discharge' },
     ],
@@ -529,7 +529,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideContent> = {
       },
     ],
     sources: [
-      { label: 'CAFCASS Co-Parenting Communication', url: 'https://www.cafcass.gov.uk/parent-carer-or-family-member/my-family-is-separating' },
+      { label: 'CAFCASS Co-Parenting & Separation Support', url: 'https://www.cafcass.gov.uk/parent-carer-or-family-member/my-family-involved-private-law-proceedings/resources-help-you-make-arrangements-are-your-childs-best-interests/supporting-your-child-through-divorce-and-separation' },
       { label: 'GOV.UK Domestic Abuse Support', url: 'https://www.gov.uk/guidance/domestic-abuse-how-to-get-help' },
       { label: 'Family Mediation Council', url: 'https://www.familymediationcouncil.org.uk/' },
     ],

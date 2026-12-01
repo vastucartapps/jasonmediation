@@ -147,7 +147,7 @@ export default async function CountyIndexPage({ params }: CountyPageProps) {
           },
           {
             '@type': 'Question',
-            name: `Are your mediators accredited by the Family Mediation Council in ${county.name}?`,
+            name: `Are connected mediators accredited by the Family Mediation Council in ${county.name}?`,
             acceptedAnswer: {
               '@type': 'Answer',
               text: `Yes. All individual mediators connected through our service hold full Family Mediation Council Accreditation (FMCA) and are authorized to sign court documentation including Form C100 and Form A.`,
@@ -262,7 +262,7 @@ export default async function CountyIndexPage({ params }: CountyPageProps) {
               <thead className="bg-slate-900 text-white font-bold text-xs uppercase tracking-wider">
                 <tr>
                   <th className="p-4">Benchmark Metric</th>
-                  <th className="p-4">FMC Accredited Mediation</th>
+                  <th className="p-4">FMCA-Accredited Mediation</th>
                   <th className="p-4">Contested Family Court Hearing</th>
                 </tr>
               </thead>
@@ -274,13 +274,13 @@ export default async function CountyIndexPage({ params }: CountyPageProps) {
                 </tr>
                 <tr className="bg-slate-50">
                   <td className="p-4 font-bold text-slate-900">Estimated Cost Per Party</td>
-                  <td className="p-4 text-emerald-700 font-bold">£400 - £900 (Voucher Eligible)</td>
-                  <td className="p-4 text-rose-700 font-bold">£15,000 - £35,000+</td>
+                  <td className="p-4 text-emerald-700 font-bold">Illustrative £120-£160 MIAM; £500 MoJ Voucher Eligible</td>
+                  <td className="p-4 text-rose-700 font-bold">Substantial private legal fees</td>
                 </tr>
                 <tr className="bg-white">
                   <td className="p-4 font-bold text-slate-900">Statutory Requirement</td>
-                  <td className="p-4">Mandatory MIAM before application</td>
-                  <td className="p-4">Adverse costs risk under FPR Part 28</td>
+                  <td className="p-4">Applicant MIAM usually required unless exempt (FPR 2010 Pt 3)</td>
+                  <td className="p-4">FPR Part 28.3 cost consideration (primarily finance)</td>
                 </tr>
                 <tr className="bg-slate-50">
                   <td className="p-4 font-bold text-slate-900">Government Grant</td>

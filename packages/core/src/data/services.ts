@@ -13,7 +13,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     legalFramework: 'Under the law of England and Wales, anyone wishing to apply to family court for a child arrangements order or financial settlement must first attend a Mediation Information and Assessment Meeting (MIAM) with an authorized FMCA-accredited mediator, unless a valid statutory exemption applies.',
     courtFormRequired: 'Form C100 (Page 9) or Form A (Page 4)',
     typicalDuration: '45 to 60 minutes per individual',
-    metaTitle: 'MIAM Assessment & Court Certification',
+    metaTitle: 'MIAM Assessment & Court Forms',
     metaDescription: 'Statutory MIAM assessments in England and Wales with FMCA mediators. Secure online appointments within 48h and Form C100 / Form A sign-off.',
     keyBenefits: [
       'Strictly individual and confidential - you do not attend with your former partner',
@@ -33,20 +33,20 @@ export const CORE_SERVICES: ServiceItem[] = [
       {
         stepNumber: '02',
         title: 'Exploration & Options Appraisal',
-        description: 'Your accredited mediator explains the mediation process, evaluates suitability, and screens for any safety, legal aid, or exemption requirements.',
+        description: 'An independent FMCA mediator explains the mediation process, evaluates suitability, and screens for any safety, legal aid, or exemption requirements.',
         duration: '45–60 minutes',
       },
       {
         stepNumber: '03',
         title: 'Next Steps or Court Certification',
-        description: 'If you choose to proceed, we invite the other party with care. If mediation is not suitable or declined, your mediator signs the official court forms immediately.',
+        description: 'If you choose to proceed, the connected mediator invites the other party with care. If mediation is not suitable or declined, the mediator can sign the official court certification where appropriate.',
         duration: 'Issued within 24 hours',
       },
     ],
     faqs: [
       {
         question: 'What is a MIAM and is it legally compulsory in England and Wales?',
-        answer: 'A MIAM stands for Mediation Information and Assessment Meeting. Under Section 10 of the Children and Families Act 2014, attending a MIAM is a legal requirement before you can apply to a family court for a Child Arrangements Order (Form C100) or Financial Order (Form A), unless you meet specific statutory exemptions.',
+        answer: 'A MIAM stands for Mediation Information and Assessment Meeting. Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules 2010, Part 3 (as amended 29 April 2024), attending an individual MIAM is usually required for the applicant before applying to a family court for a Child Arrangements Order (Form C100) or Financial Order (Form A), unless a valid statutory exemption applies. Mediation itself remains strictly voluntary.',
       },
       {
         question: 'Do I have to attend the MIAM in the same room as my ex-partner?',
@@ -58,7 +58,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       },
       {
         question: 'How quickly can I receive my signed Form C100 or Form A?',
-        answer: 'Once your individual assessment is completed and it is determined that mediation cannot proceed, our accredited mediator will sign and send your certified court form within 24 to 48 hours.',
+        answer: 'Once an individual assessment is completed and it is confirmed that mediation cannot proceed, the independent FMCA-accredited mediator can sign and issue your certified court form promptly, typically within 24 to 48 hours.',
       },
       {
         question: 'What are the official exemptions from attending a MIAM?',
@@ -117,7 +117,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       },
       {
         question: 'Can mediation help if communication between parents has completely broken down?',
-        answer: 'Yes. Our mediators are specifically trained in high-conflict de-escalation. If sitting together is not possible, we use shuttle mediation where the mediator alternates between separate virtual or physical rooms.',
+        answer: 'Yes. Connected FMCA mediators are experienced in high-conflict de-escalation. If sitting together is not appropriate, they can conduct shuttle mediation where the mediator alternates between separate virtual or physical rooms.',
       },
       {
         question: 'Who keeps the children’s passports after separation?',
@@ -207,7 +207,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     title: 'All-Issues Family Mediation',
     navLabel: 'All-Issues Mediation',
     badge: 'Comprehensive Package',
-    summary: 'A unified, seamless mediation process resolving child arrangements, housing, and financial settlements together in one coordinated pathway.',
+    summary: 'A coordinated, structured mediation pathway addressing child arrangements, housing, and financial settlements together.',
     heroHeadline: 'Complete Conflict Resolution: Children, Property & Finances',
     heroSubheadline: 'Save thousands in legal fees by resolving every aspect of your separation under one coordinated, compassionate mediation framework.',
     statutoryBasis: 'Children Act 1989 & Matrimonial Causes Act 1973',
@@ -257,11 +257,11 @@ export const CORE_SERVICES: ServiceItem[] = [
       },
       {
         question: 'How much money can couples save through All-Issues Mediation?',
-        answer: 'Contested court litigation for both children and finances routinely costs over £20,000 to £40,000 per person in legal fees. All-Issues Mediation typically costs a small fraction of this, preserving family assets for your future.',
+        answer: 'Contested court litigation involving both children and finances across multiple hearings often incurs substantial five-figure legal fees per person. All-Issues Mediation typically costs significantly less when couples reach agreement out of court.',
       },
       {
         question: 'Can All-Issues Mediation be completed entirely online?',
-        answer: 'Yes. Our secure, encrypted video conference facilities enable you to complete the entire sequence from home, regardless of where either party resides in England.',
+        answer: 'Yes. Encrypted video conference sessions arranged through independent FMCA mediators allow both parties to mediate remotely regardless of where either resides across England and Wales.',
       },
       {
         question: 'What if we agree on children but get stuck on finances?',

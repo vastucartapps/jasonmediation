@@ -15,14 +15,14 @@ import {
 export const metadata: Metadata = {
   title: `Family Law & Separation Blog | ${CAVENDISH_BRAND.shortName}`,
   description:
-    'Authoritative, solicitor-reviewed guides on UK parental relocation, parental house deposits, final salary pension sharing, and Form E financial disclosure.',
+    'Authoritative, fact-checked guides on UK parental relocation, parental house deposits, final salary pension sharing, and Form E financial disclosure.',
   alternates: {
     canonical: `${CAVENDISH_BRAND.siteUrl}/blog/`,
   },
   openGraph: {
     title: `Family Law & Separation Blog | ${CAVENDISH_BRAND.shortName}`,
     description:
-      'Authoritative, solicitor-reviewed guides on UK parental relocation, parental house deposits, final salary pension sharing, and Form E financial disclosure.',
+      'Authoritative, fact-checked guides on UK parental relocation, parental house deposits, final salary pension sharing, and Form E financial disclosure.',
     url: `${CAVENDISH_BRAND.siteUrl}/blog/`,
     type: 'website',
     images: [
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `Family Law & Separation Blog | ${CAVENDISH_BRAND.shortName}`,
     description:
-      'Authoritative, solicitor-reviewed guides on UK parental relocation, parental house deposits, final salary pension sharing, and Form E financial disclosure.',
+      'Authoritative, fact-checked guides on UK parental relocation, parental house deposits, final salary pension sharing, and Form E financial disclosure.',
     images: [`${CAVENDISH_BRAND.siteUrl}/images/hero-mediation.webp`],
   },
 };
@@ -95,7 +95,7 @@ export default function BlogIndexPage() {
       <section className="py-16 sm:py-20 bg-stone-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {SITE2_BLOG_POSTS.map((post) => (
+            {SITE2_BLOG_POSTS.map((post, idx) => (
               <article
                 key={post.slug}
                 className="bg-white rounded-2xl p-6 sm:p-8 border-2 border-stone-200 shadow-sm hover:shadow-md transition flex flex-col justify-between group overflow-hidden"
@@ -106,6 +106,7 @@ export default function BlogIndexPage() {
                       src={post.image}
                       alt={post.imageAlt}
                       fill
+                      priority={idx === 0}
                       sizes="(max-width: 768px) 100vw, 550px"
                       className="object-cover object-center group-hover:scale-105 transition duration-300"
                     />
@@ -197,7 +198,7 @@ export default function BlogIndexPage() {
               Regional Family Court Districts &amp; Local Centres Served:
             </p>
             <p className="text-xs text-stone-600 text-center mb-5 max-w-xl mx-auto">
-              Our accredited family mediators serve separating parents and couples across all South East and East Anglia county court areas:
+              Connecting separating parents and couples with independent FMCA-accredited mediators across South East and East Anglia court areas:
             </p>
             <div className="flex flex-wrap justify-center gap-2 text-xs">
               {SITE2_COUNTIES.flatMap((c) =>

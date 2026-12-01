@@ -55,7 +55,7 @@ export default function LocationsPage() {
     {
       question: 'Will our local family court accept mediation certificates from Cavendish?',
       answer:
-        'Yes. All our mediators are fully accredited by the Family Mediation Council (FMC). Our Form C100 and Form A certificates are universally recognized by HM Courts & Tribunals Service throughout England.',
+        'Yes. Independent mediators connected via our service hold full Family Mediation Council Accreditation (FMCA), and their signed Form C100 and Form A certificates are recognized by HM Courts & Tribunals Service across England and Wales.',
     },
     {
       question: 'Can parents living in different towns mediate together?',

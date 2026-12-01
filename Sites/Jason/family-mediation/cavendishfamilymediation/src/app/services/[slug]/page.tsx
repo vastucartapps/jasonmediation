@@ -39,13 +39,13 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const serviceCanonical = `${CAVENDISH_BRAND.siteUrl}/services/${service.slug}/`;
 
   return {
-    title: `${service.navLabel} | ${CAVENDISH_BRAND.brandName}`,
+    title: `${service.metaTitle} | ${CAVENDISH_BRAND.shortName}`,
     description: service.metaDescription || service.summary.slice(0, 155),
     alternates: {
       canonical: serviceCanonical,
     },
     openGraph: {
-      title: `${service.navLabel} | ${CAVENDISH_BRAND.brandName}`,
+      title: `${service.metaTitle} | ${CAVENDISH_BRAND.shortName}`,
       description: service.metaDescription || service.summary.slice(0, 155),
       url: serviceCanonical,
       type: 'website',
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${service.navLabel} | ${CAVENDISH_BRAND.brandName}`,
+      title: `${service.metaTitle} | ${CAVENDISH_BRAND.shortName}`,
       description: service.metaDescription || service.summary.slice(0, 155),
       images: [`${CAVENDISH_BRAND.siteUrl}${service.heroImage}`],
     },
@@ -173,16 +173,17 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="lg:col-span-6 relative aspect-video rounded-2xl overflow-hidden border-2 border-stone-200 shadow-md bg-stone-100">
               <Image
                 src={service.heroImage}
-                alt={`${service.title} - FMC Accredited UK Mediation Practice - ${CAVENDISH_BRAND.brandName}`}
+                alt={`${service.title} - Independent FMCA Mediators - ${CAVENDISH_BRAND.brandName}`}
                 title={`${service.title} - ${CAVENDISH_BRAND.brandName}`}
                 fill
+                priority
                 sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-cover object-center"
               />
             </div>
             <div className="lg:col-span-6 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-                FMC Accredited Dispute Resolution
+                FMCA-Accredited Mediator Standards
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-950">
                 Professional Mediation for {service.navLabel}

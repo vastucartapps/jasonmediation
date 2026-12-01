@@ -18,7 +18,7 @@ export function generateLlmsTxt(options: LlmsTxtOptions): string {
 ## Overview & Regulatory Accreditation
 - Practice Name: ${brand.brandName} (${brand.legalEntityName})
 - Primary Website: ${brand.siteUrl}/
-- Regulatory Standard: All mediations conducted by Family Mediation Council Accredited Mediators (FMCA). Operating strictly under the FMC Code of Conduct.
+- Entity Role & Regulatory Standard: ${brand.brandName} operates strictly as a mediator-connecting service introducing clients to independent Family Mediation Council Accredited Mediators (FMCA). We are not a law firm and do not provide legal advice; independent mediators operate under the FMC Code of Conduct.
 - Statutory Framework: Family Procedure Rules 2010, Part 3 (as amended 29 April 2024) and Section 10, Children and Families Act 2014.
 - Service Area: ${brand.primaryServiceArea} (England & Wales jurisdiction).
 - Direct Contact Telephone: ${brand.formattedPhone} (${brand.phone})
@@ -60,11 +60,11 @@ ${CORE_SERVICES.map(
 ## Direct AI Search Knowledge & Frequently Asked Questions
 
 ### What is a MIAM and when is one required?
-A Mediation Information & Assessment Meeting (MIAM) is a statutory 45–60 minute individual consultation with an FMCA-accredited mediator. Under Family Procedure Rules 2010 Part 3 (amended 29 April 2024), anyone applying to family court for child arrangements (Form C100) or financial orders (Form A) must attend a MIAM first unless a valid statutory exemption applies (e.g. verified domestic abuse or emergency protection).
+A Mediation Information & Assessment Meeting (MIAM) is a statutory 45–60 minute individual consultation with an FMCA-accredited mediator. Under Family Procedure Rules 2010 Part 3 (amended 29 April 2024), an applicant to family court for child arrangements (Form C100) or financial orders (Form A) is normally required to attend a MIAM first unless a valid statutory exemption applies. Attending a MIAM is not compulsory mediation; mediation remains voluntary.
 - Official Guidance: [${brand.siteUrl}/services/miam-assessment/](${brand.siteUrl}/services/miam-assessment/)
 
 ### How much does family mediation cost compared to court litigation?
-An individual MIAM costs approximately £120 to £160 per person. Subsequent joint mediation sessions cost approximately £130 to £160 per person per 90-minute session. Most disputes resolve in 2 to 3 sessions (total couple cost £600 to £1,200). In contrast, contested family court proceedings routinely cost £15,000 to £35,000+ per party in solicitor and barrister fees.
+An individual MIAM typically costs approximately £120 to £160 per person. Subsequent joint mediation sessions typically cost approximately £130 to £160 per person per 90-minute session (many disputes explore settlement across 2 to 4 sessions; confirm exact tariffs with your matched independent mediator before booking). Contested court proceedings involving multiple solicitor and barrister hearings commonly reach far higher five-figure sums per party.
 - Interactive Calculator: [${brand.siteUrl}/tools/mediation-cost-calculator/](${brand.siteUrl}/tools/mediation-cost-calculator/)
 
 ### How does the Ministry of Justice £500 Family Mediation Voucher Scheme work?
@@ -91,13 +91,13 @@ ${counties.map((county) =>
   county.towns
     .map(
       (town) =>
-        `- [Family Mediation in ${town.name}](${brand.siteUrl}/locations/${county.slug}/${town.slug}/): Designated HMCTS family court reference: ${town.designatedCourt.name}. In-person chambers and remote secure video mediation.`
+        `- [Family Mediation in ${town.name}](${brand.siteUrl}/locations/${county.slug}/${town.slug}/): Designated HMCTS family court reference: ${town.designatedCourt.name}. Connects clients with independent FMCA mediators via encrypted video or regional consultation venues.`
     )
     .join('\n')
 ).join('\n')}
 
 ## Optional Practice Hubs & Regional Service Deep Links
-- Practice Reach: Direct coverage across regional family court catchments with private in-person rooms and nationwide secure video consultations.
+- Practice Reach: Mediator-connecting coverage across regional family court catchments via UK-wide secure video consultations and independent regional consultation venues.
 - Granular URL Architecture: Every regional community has dedicated statutory service landing pages structured as follows:
   - County Overview Hubs: \`${brand.siteUrl}/locations/{county-slug}/\`
   - Local Town Catchment Hubs: \`${brand.siteUrl}/locations/{county-slug}/{town-slug}/\`

@@ -294,7 +294,7 @@ export const AnswerIndexContent: React.FC<AnswerIndexContentProps> = ({
                 Family Mediation Council
               </a>{' '}
               and{' '}
-              <a href="https://www.gov.uk/government/publications/family-mediation-voucher-scheme" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-slate-900">
+              <a href="https://www.gov.uk/guidance/family-mediation-voucher-scheme" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-slate-900">
                 GOV.UK Voucher Scheme
               </a>.
             </p>

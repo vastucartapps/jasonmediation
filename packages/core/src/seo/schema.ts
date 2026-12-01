@@ -32,7 +32,7 @@ export function createStandardImageObject(
     license: `${brand.siteUrl}/terms/`,
     acquireLicensePage: `${brand.siteUrl}/contact/`,
     copyrightNotice: `© 2026 ${brand.legalEntityName}. All rights reserved.`,
-    creditText: `${brand.brandName} Family Mediation Practice`,
+    creditText: `${brand.brandName} Mediator Connection Service`,
     creator: {
       '@type': 'Organization',
       name: brand.brandName,
@@ -131,9 +131,9 @@ export function generateLocalBusinessSchema(
       height: 675,
       caption: town
         ? service
-          ? `FMC-accredited ${service.title} session serving ${town.name}, ${town.county}`
-          : `Accredited Family Mediation Practice serving ${town.name}, ${town.county}`
-        : `${brand.brandName} - Accredited Family Mediation Practice`,
+          ? `FMCA-accredited ${service.title} via independent mediators serving ${town.name}, ${town.county}`
+          : `Independent FMCA-accredited mediator connection service for ${town.name}, ${town.county}`
+        : `${brand.brandName} - Independent FMCA Mediator Connection Service`,
       contentLocation: town
         ? {
             '@type': 'Place',
@@ -172,12 +172,6 @@ export function generateLocalBusinessSchema(
           name: c.name,
         })),
     sameAs: [
-      'https://www.familymediationcouncil.org.uk/',
-      'https://www.gov.uk/looking-after-children-divorce',
-      'https://www.wikidata.org/wiki/Q1048835', // Family mediation
-      'https://www.wikidata.org/wiki/Q1519789', // Ministry of Justice (United Kingdom)
-      'https://www.wikidata.org/wiki/Q5818968', // HMCTS
-      'https://www.wikidata.org/wiki/Q5098319', // Children Act 1989
       ...(brand.socialLinks ? Object.values(brand.socialLinks).filter((url): url is string => Boolean(url)) : []),
     ],
     hasOfferCatalog: {
@@ -244,20 +238,20 @@ export function generateDefinedTermSetSchema(siteUrl: string) {
       },
       {
         '@type': 'DefinedTerm',
-        name: 'Family Procedure Rules Part 3 (Amended April 2024)',
-        description: 'Court rules empowering judges in England and Wales to consider cost sanctions under FPR Part 28 against parties unreasonably refusing non-court dispute resolution.',
+        name: 'Family Procedure Rules 2010 Part 3 (as amended 29 April 2024)',
+        description: 'Procedural rules in England and Wales (amended 29 April 2024) requiring applicants to consider NCDR; under FPR Part 28.3, courts may take an unreasonable failure to attend a MIAM or mediate into account on costs, primarily in financial remedy proceedings (costs orders in children proceedings remain rare).',
         inDefinedTermSet: `${siteUrl}/#glossary`,
       },
       {
         '@type': 'DefinedTerm',
         name: 'Family Mediation Voucher Scheme',
-        description: 'Ministry of Justice financial grant contributing up to £500 towards accredited mediation costs for qualifying disputes involving children.',
+        description: 'Ministry of Justice financial grant contributing up to £500 towards joint mediation sessions with FMCA mediators for qualifying disputes involving children (excludes initial MIAM fee).',
         inDefinedTermSet: `${siteUrl}/#glossary`,
       },
       {
         '@type': 'DefinedTerm',
         name: 'Consent Order',
-        description: 'A legally binding court order drafted from a mediated Memorandum of Understanding, approved by a judge without contentious hearings.',
+        description: 'A legally binding court order prepared following independent legal advice from mediated proposals (MOU/OFS) and submitted for judicial approval by consent.',
         inDefinedTermSet: `${siteUrl}/#glossary`,
       },
     ],
@@ -405,8 +399,8 @@ export function generateGeoImageSchema(
 ) {
   const caption = town
     ? service
-      ? `FMC-accredited ${service.title} consultation serving ${town.name}, ${town.county}`
-      : `Accredited Family Mediation Centre serving ${town.name}, ${town.county}`
+      ? `FMCA-accredited ${service.title} via independent mediators serving ${town.name}, ${town.county}`
+      : `Independent FMCA Mediator Connection Service serving ${town.name}, ${town.county}`
     : `${title} - ${brand.brandName}`;
 
   const imageObj = createStandardImageObject(brand, {
@@ -501,13 +495,6 @@ export function generateWebApplicationSchema(
     applicationCategory: tool.applicationCategory || 'BusinessApplication',
     operatingSystem: 'All modern web browsers',
     browserRequirements: 'Requires JavaScript. Requires HTML5.',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      ratingCount: '48',
-      bestRating: '5',
-      worstRating: '1',
-    },
     offers: {
       '@type': 'Offer',
       price: '0',

@@ -1,11 +1,20 @@
 import React from 'react';
 import Link from 'next/link';
+import { Metadata } from 'next';
 import { ALDERTON_BRAND } from '../config/brand';
+
+export const metadata: Metadata = {
+  title: `Page Not Found (404) | ${ALDERTON_BRAND.shortName}`,
+  description: `The requested page could not be found on ${ALDERTON_BRAND.brandName}. Browse UK family mediation services, tools, or MIAM booking.`,
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function NotFound() {
   return (
     <div className="w-full bg-slate-50 min-h-[70vh] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8">
-      <meta name="robots" content="noindex, nofollow" />
       <div className="max-w-md w-full text-center bg-white p-8 sm:p-10 rounded-2xl shadow-sm border-2 border-slate-200">
         <span className="text-xs font-bold uppercase tracking-wider text-amber-600 block mb-2 font-mono">
           Error 404

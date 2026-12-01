@@ -242,9 +242,10 @@ export default async function LocationServicePage({ params }: LocationServicePag
             <div className="lg:col-span-6 relative aspect-video rounded-2xl overflow-hidden border-2 border-slate-200 shadow-md bg-slate-900 group">
               <Image
                 src={service.cardImage || service.heroImage}
-                alt={`${service.title} in ${town.name}, ${town.county} - FMC Accredited ${ALDERTON_BRAND.brandName}`}
+                alt={`${service.title} in ${town.name}, ${town.county} - ${ALDERTON_BRAND.brandName}`}
                 title={`${service.title} in ${town.name} - ${ALDERTON_BRAND.brandName}`}
                 fill
+                priority
                 sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
               />
@@ -255,13 +256,13 @@ export default async function LocationServicePage({ params }: LocationServicePag
                 </span>
               </div>
               <div className="absolute bottom-3 left-4 right-4 text-white text-xs font-medium bg-slate-950/80 px-3 py-1.5 rounded-lg backdrop-blur-xs border border-slate-700">
-                FMC-Accredited Mediation Practice Serving {town.name}
+                Connecting Clients With FMCA Mediators Serving {town.name}
               </div>
             </div>
 
             <div className="lg:col-span-6 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
-                Local Legal Authority &amp; Practice Standards
+                Local Legal Authority &amp; Mediator Standards
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-950">
                 Accredited {service.title} in {town.name}
@@ -270,7 +271,7 @@ export default async function LocationServicePage({ params }: LocationServicePag
                 {service.legalFramework}
               </p>
               <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
-                Families in <strong>{town.name}</strong> and surrounding {town.county} areas can access both secure encrypted online video mediation sessions and private meeting facilities. Our FMC-accredited mediators deliver impartial dispute resolution adhering strictly to Family Procedure Rules (FPR) Part 3. Agreements reached in mediation can be formalized into legally binding Consent Orders submitted directly to {town.designatedCourt.name}.
+                Families in <strong>{town.name}</strong> and surrounding {town.county} areas can access both secure encrypted online video mediation sessions and regional consultation venues via independent FMCA-accredited mediators adhering strictly to Family Procedure Rules 2010, Part 3 (as amended 29 April 2024). Proposals reached in mediation are not automatically legally binding, but can be submitted to {town.designatedCourt.name} by consent and sealed as an enforceable Consent Order following independent legal advice.
               </p>
               <div className="pt-2 flex items-center gap-4">
                 <Link
@@ -297,7 +298,7 @@ export default async function LocationServicePage({ params }: LocationServicePag
               How {service.title} Works for {town.name} Clients
             </h2>
             <p className="text-slate-800 font-medium text-sm leading-relaxed">
-              Our accredited mediators provide a calm, structured sequence of steps to guide you from initial inquiry to final legal paperwork.
+              Independent FMCA-accredited mediators we connect you with follow a calm, structured sequence of steps from initial enquiry to final court paperwork.
             </p>
           </div>
 

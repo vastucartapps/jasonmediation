@@ -60,12 +60,12 @@ export default function ServicesPage() {
     {
       question: 'Do I need a MIAM even if I know mediation will not work?',
       answer:
-        'Yes. In the vast majority of cases, family court judges at Leicester, Nottingham, and Lincoln will reject private law applications unless page 9 of Form C100 or Form A is officially signed by an accredited FMC mediator at a MIAM.',
+        'Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules 2010, Part 3 (as amended 29 April 2024), attending an individual MIAM is usually required for an applicant before filing Form C100 or Form A unless a valid evidenced statutory exemption applies.',
     },
     {
       question: 'Can mediation handle complex pensions and properties?',
       answer:
-        'Yes. Our specialists possess extensive experience working with high-value residential homes, defined benefit pensions (NHS, local government, military, teachers), private pensions, and business assets.',
+        'Yes. Independent FMCA-accredited mediators in our network regularly support couples with residential homes, defined benefit pensions (NHS, local government, military, teachers), private pensions, and business assets.',
     },
   ];
 
@@ -94,7 +94,7 @@ export default function ServicesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="text-xs font-semibold uppercase tracking-wider text-amber-400 block mb-2">
-              FMC-Accredited Professional Practice
+              Independent FMCA Mediator Network
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">
               Family Mediation Services & Court Certification
@@ -110,7 +110,7 @@ export default function ServicesPage() {
       <section className="py-16 sm:py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {CORE_SERVICES.map((service) => (
+            {CORE_SERVICES.map((service, idx) => (
               <div
                 key={service.slug}
                 className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between group"
@@ -119,9 +119,10 @@ export default function ServicesPage() {
                 <div className="relative h-52 w-full overflow-hidden bg-slate-900">
                   <Image
                     src={service.cardImage || service.heroImage}
-                    alt={`${service.title} - Accredited Family Mediation Services from ${ALDERTON_BRAND.brandName}`}
+                    alt={`${service.title} - Independent FMCA Mediators - ${ALDERTON_BRAND.brandName}`}
                     title={`${service.title} - ${ALDERTON_BRAND.brandName}`}
                     fill
+                    priority={idx === 0}
                     sizes="(max-width: 768px) 100vw, 600px"
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   />
@@ -206,7 +207,7 @@ export default function ServicesPage() {
               Mediation vs Family Court Litigation
             </h2>
             <p className="text-slate-600 text-sm max-w-xl mx-auto">
-              A factual breakdown of the differences between amicable mediation and contested court hearings in England.
+              A factual breakdown of the differences between non-court family mediation and contested court hearings in England and Wales.
             </p>
           </div>
 
@@ -227,8 +228,8 @@ export default function ServicesPage() {
                 </tr>
                 <tr>
                   <td className="p-4 font-semibold">Average Costs</td>
-                  <td className="p-4 bg-amber-50/50 text-slate-900 font-medium">£500 – £2,000 per couple</td>
-                  <td className="p-4 text-slate-600">£15,000 – £40,000+ per party</td>
+                  <td className="p-4 bg-amber-50/50 text-slate-900 font-medium">Illustrative MIAM (~£120-£160) &amp; sessions (~£130-£160); £500 MoJ grant on child disputes</td>
+                  <td className="p-4 text-slate-600">Substantial private solicitor &amp; barrister fees across hearings</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-semibold">Confidentiality</td>

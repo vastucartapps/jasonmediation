@@ -14,16 +14,16 @@ import {
 } from '@mediation/core';
 
 export const metadata: Metadata = {
-  title: `About Our FMC Practice | ${ALDERTON_BRAND.brandName}`,
+  title: `About Our Mediator Network | ${ALDERTON_BRAND.shortName}`,
   description:
-    'Learn about our FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the UK.',
+    'Learn about our UK mediator-connecting service, independent FMCA mediator verification via the FMC Register, and child-focused mediation standards.',
   alternates: {
     canonical: `${ALDERTON_BRAND.siteUrl}/about/`,
   },
     openGraph: {
-    title: `About Our FMC Practice | ${ALDERTON_BRAND.brandName}`,
+    title: `About Our Mediator Network | ${ALDERTON_BRAND.shortName}`,
     description:
-      'Learn about our FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the UK.',
+      'Learn about our UK mediator-connecting service, independent FMCA mediator verification via the FMC Register, and child-focused mediation standards.',
     url: `${ALDERTON_BRAND.siteUrl}/about/`,
     type: 'website',
     images: [
@@ -37,15 +37,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `About Our FMC Practice | ${ALDERTON_BRAND.brandName}`,
+    title: `About Our Mediator Network | ${ALDERTON_BRAND.shortName}`,
     description:
-      'Learn about our FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the UK.',
+      'Learn about our UK mediator-connecting service, independent FMCA mediator verification via the FMC Register, and child-focused mediation standards.',
     images: [`${ALDERTON_BRAND.siteUrl}/images/hero-mediation.webp`],
   },
 };
 
 export default function AboutPage() {
-  const breadcrumbs = [{ label: 'About Practice', href: '/about/' }];
+  const breadcrumbs = [{ label: 'About Network', href: '/about/' }];
 
   return (
     <div className="w-full bg-white">
@@ -85,7 +85,15 @@ export default function AboutPage() {
                 Separation and divorce are among the most stressful transitions anyone can experience. When couples enter contentious court litigation, communication breaks down permanently, legal expenses escalate uncontrollably, and children bear the emotional burden.
               </p>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                At {ALDERTON_BRAND.brandName}, our core objective is to offer an authoritative, dignified alternative. We create a neutral, structured environment where separating parents and couples can discuss living arrangements, financial divisions, and parenting routines with clarity and mutual respect.
+                {ALDERTON_BRAND.brandName} ({ALDERTON_BRAND.legalEntityName}) operates strictly as a mediator-connecting service, not a law firm. We connect separating parents and couples with independent Family Mediation Council Accredited Mediators (FMCA), whose individual FMC registration numbers are provided prior to engagement and can be verified on the official{' '}
+                <a
+                  href="https://www.familymediationcouncil.org.uk/find-local-mediator/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-700 font-semibold underline hover:text-amber-900"
+                >
+                  Family Mediation Council Register
+                </a>.
               </p>
             </div>
 
@@ -138,17 +146,17 @@ export default function AboutPage() {
                   Absolute Impartiality
                 </h3>
                 <p className="text-xs text-slate-800 font-medium leading-relaxed">
-                  Our mediators do not take sides, judge past actions, or impose decisions. We facilitate fair, balanced negotiations where both voices are respected equally.
+                  Independent FMCA mediators we connect you with do not take sides, judge past actions, or impose decisions, supporting fair, balanced discussions where both voices are heard equally.
                 </p>
               </div>
 
               <div className="bg-slate-50 rounded-xl p-6 border-2 border-slate-200">
                 <ScalesOfJusticeIcon className="w-8 h-8 text-amber-800 mb-3" />
                 <h3 className="font-serif font-bold text-slate-950 text-base mb-2">
-                  Legal & Court Alignment
+                  Legal &amp; Court Alignment
                 </h3>
                 <p className="text-xs text-slate-800 font-medium leading-relaxed">
-                  Our documentation adheres strictly to Family Procedure Rules Part 3 and Section 10 of the Children and Families Act 2014, facilitating seamless Consent Orders.
+                  Connected mediators adhere to Family Procedure Rules 2010, Part 3 (as amended 29 April 2024) and Section 10 of the Children and Families Act 2014; MOU proposals can be converted into a Consent Order via a solicitor.
                 </p>
               </div>
 
@@ -158,7 +166,7 @@ export default function AboutPage() {
                   Rapid Accessibility
                 </h3>
                 <p className="text-xs text-slate-800 font-medium leading-relaxed">
-                  Family crises cannot wait months. We provide individual MIAM appointments within 24 to 48 hours across our East Midlands practice centres and online.
+                  Family transitions cannot wait months. Independent mediators in our network typically offer individual MIAM appointments within 24 to 48 hours via online video and regional consultation venues.
                 </p>
               </div>
             </div>

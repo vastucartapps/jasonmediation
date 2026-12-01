@@ -42,13 +42,13 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const serviceCanonical = `${ALDERTON_BRAND.siteUrl}/services/${service.slug}/`;
 
   return {
-    title: `${service.navLabel} | ${ALDERTON_BRAND.brandName}`,
+    title: `${service.metaTitle} | ${ALDERTON_BRAND.shortName}`,
     description: service.metaDescription || service.summary.slice(0, 155),
     alternates: {
       canonical: serviceCanonical,
     },
     openGraph: {
-      title: `${service.navLabel} | ${ALDERTON_BRAND.brandName}`,
+      title: `${service.metaTitle} | ${ALDERTON_BRAND.shortName}`,
       description: service.metaDescription || service.summary.slice(0, 155),
       url: serviceCanonical,
       type: 'website',
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${service.navLabel} | ${ALDERTON_BRAND.brandName}`,
+      title: `${service.metaTitle} | ${ALDERTON_BRAND.shortName}`,
       description: service.metaDescription || service.summary.slice(0, 155),
       images: [`${ALDERTON_BRAND.siteUrl}${service.heroImage}`],
     },
@@ -176,16 +176,17 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="lg:col-span-6 relative aspect-video rounded-2xl overflow-hidden border-2 border-slate-200 shadow-md bg-slate-100">
               <Image
                 src={service.heroImage}
-                alt={`${service.title} - FMC Accredited UK Mediation Practice - ${ALDERTON_BRAND.brandName}`}
+                alt={`${service.title} - Independent FMCA Mediators - ${ALDERTON_BRAND.brandName}`}
                 title={`${service.title} - ${ALDERTON_BRAND.brandName}`}
                 fill
+                priority
                 sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-cover object-center"
               />
             </div>
             <div className="lg:col-span-6 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-800">
-                FMC Accredited Dispute Resolution
+                FMCA-Accredited Mediator Standards
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-950">
                 Professional Mediation for {service.navLabel}

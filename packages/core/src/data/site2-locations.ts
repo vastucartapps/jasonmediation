@@ -40,7 +40,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           "Claydon",
           "Rushmere St Andrew"
         ],
-        "localContext": "As Suffolk’s principal county town and historic port, Ipswich families experience significant waiting times in the regional family courts. Our accredited mediators offer a calm, cost-effective alternative for structuring parenting rotas and financial divisions.",
+        "localContext": "As Suffolk’s principal county town and historic port, Ipswich families experience significant waiting times in the regional family courts. Independent FMCA-accredited mediators offer a structured, practical option for arranging parenting rotas and financial divisions.",
         "faqs": [
           {
             "question": "Can I attend my MIAM remotely from Ipswich or do I have to attend an in-person meeting?",
@@ -72,7 +72,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Ipswich has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Ipswich and Suffolk schools?",
@@ -80,7 +80,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Ipswich?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       },
@@ -114,7 +114,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           "Corton",
           "Pakefield"
         ],
-        "localContext": "Serving Lowestoft, Oulton Broad, and the coastal East Suffolk region. Our specialists work with maritime, energy, and local professionals to establish dependable co-parenting schedules and fair property agreements.",
+        "localContext": "Serving Lowestoft, Oulton Broad, and the coastal East Suffolk region. Connected FMCA-accredited mediators work with maritime, energy, and local professionals to establish dependable co-parenting schedules and fair property agreements.",
         "faqs": [
           {
             "question": "Can I attend my MIAM remotely from Lowestoft or do I have to attend an in-person meeting?",
@@ -146,7 +146,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Lowestoft has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Lowestoft and Suffolk schools?",
@@ -154,7 +154,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Lowestoft?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       },
@@ -224,7 +224,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Bury St Edmunds has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Bury St Edmunds and Suffolk schools?",
@@ -232,7 +232,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Bury St Edmunds?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       }
@@ -308,7 +308,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Southend-on-Sea has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Southend-on-Sea and Essex schools?",
@@ -316,7 +316,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Southend-on-Sea?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       },
@@ -354,7 +354,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           "West Mersea",
           "Marks Tey"
         ],
-        "localContext": "Serving Britain’s oldest recorded town and the wider North Essex community. Our mediators specialize in military family arrangements, London commuters, and local business owners seeking respectful, balanced solutions.",
+        "localContext": "Serving Colchester and the wider North Essex community. Connected FMCA-accredited mediators assist military families, London commuters, and local business owners seeking respectful, balanced solutions.",
         "faqs": [
           {
             "question": "Can I attend my MIAM remotely from Colchester or do I have to attend an in-person meeting?",
@@ -386,7 +386,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Colchester has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Colchester and Essex schools?",
@@ -394,7 +394,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Colchester?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       },
@@ -462,7 +462,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Chelmsford has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Chelmsford and Essex schools?",
@@ -470,7 +470,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Chelmsford?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       }
@@ -546,7 +546,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Maidstone has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Maidstone and Kent schools?",
@@ -554,7 +554,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Maidstone?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       },
@@ -621,7 +621,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Gillingham has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Gillingham and Kent schools?",
@@ -629,7 +629,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Gillingham?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       },
@@ -653,7 +653,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           "address": "Gun Wharf, Dock Road, Chatham",
           "postcode": "ME4 4AR",
           "jurisdiction": "North West Kent Family Circuit",
-          "c100SubmissionNote": "Following regional administration changes, family court proceedings for North West Kent (Dartford) are primarily heard at Medway County Court and Family Court. Our accredited mediators supply all required statutory certifications."
+          "c100SubmissionNote": "Following regional administration changes, family court proceedings for North West Kent (Dartford) are primarily heard at Medway County Court and Family Court. Independent FMCA-accredited mediators supply required statutory MIAM certification."
         },
         "transportAndAccess": "Adjacent to the M25 London Orbital and the Dartford Crossing (A282), with easy access to the A2. Dartford Railway Station offers frequent commuter links into London Charing Cross and Cannon Street.",
         "neighbouringAreas": [
@@ -696,7 +696,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Dartford has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Dartford and Kent schools?",
@@ -704,7 +704,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Dartford?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       }
@@ -750,7 +750,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           "Patcham",
           "Portslade"
         ],
-        "localContext": "As the cultural and commercial centre of Sussex, Brighton and Hove families seek progressive, non-adversarial dispute resolution. Our accredited mediators specialize in modern blended families, diverse co-parenting models, and creative financial settlements.",
+        "localContext": "As the cultural and commercial centre of Sussex, Brighton and Hove families seek structured, non-adversarial dispute resolution. Independent FMCA-accredited mediators support modern blended families, diverse co-parenting models, and practical financial settlements.",
         "faqs": [
           {
             "question": "Can I attend my MIAM remotely from Brighton and Hove or do I have to attend an in-person meeting?",
@@ -782,7 +782,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Brighton and Hove has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Brighton and Hove and Sussex schools?",
@@ -790,7 +790,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Brighton and Hove?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       },
@@ -827,7 +827,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           "Willingdon",
           "Polegate"
         ],
-        "localContext": "Covering Eastbourne, Sovereign Harbour, and the South Downs fringe. Our mediators assist separating couples with sensible parenting plans, school selections, and fair division of properties and pensions.",
+        "localContext": "Covering Eastbourne, Sovereign Harbour, and the South Downs fringe. Independent FMCA-accredited mediators assist separating couples with workable parenting plans, school selections, and fair division of properties and pensions.",
         "faqs": [
           {
             "question": "Can I attend my MIAM remotely from Eastbourne or do I have to attend an in-person meeting?",
@@ -859,7 +859,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Eastbourne has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Eastbourne and Sussex schools?",
@@ -867,7 +867,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Eastbourne?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       },
@@ -937,7 +937,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "Can we mediate if communication between us in Worthing has completely broken down?",
-            "answer": "Yes. Our accredited mediators are specialists in high-conflict dispute resolution. When parents cannot bear to be in the same space, we conduct shuttle mediation - either in separate physical consultation rooms or separate virtual breakout rooms where the mediator shuttles between you so you never have to interact directly."
+            "answer": "Yes. Connected FMCA-accredited mediators are experienced in high-conflict dispute resolution. When parents prefer not to sit in the same room, they conduct shuttle mediation - either via separate virtual breakout rooms or regional consultation venues where the mediator moves between parties."
           },
           {
             "question": "How are school holidays and regular parenting rotas tailored for Worthing and Sussex schools?",
@@ -945,7 +945,7 @@ export const SITE2_COUNTIES: CountyRegion[] = [
           },
           {
             "question": "How does mediation resolve property equity and pension division for divorcing couples in Worthing?",
-            "answer": "We facilitate complete financial disclosure under rules equivalent to Court Form E. Our mediators review family home equity, mortgage borrowing capacities, savings, business assets, and Cash Equivalent Transfer Values (CETVs) of pensions to help you reach a fair, realistic clean-break or deferred settlement."
+            "answer": "Independent FMCA-accredited mediators facilitate structured financial disclosure aligned with Court Form E, reviewing family home equity, mortgage capacity, savings, business assets, and pension Cash Equivalent Transfer Values (CETVs) to support realistic settlement options."
           }
         ]
       }

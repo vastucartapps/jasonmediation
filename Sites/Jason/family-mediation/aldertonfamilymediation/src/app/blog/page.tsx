@@ -16,14 +16,14 @@ import {
 export const metadata: Metadata = {
   title: `Family Law & Separation Blog | ${ALDERTON_BRAND.shortName}`,
   description:
-    'Solicitor-reviewed guides on UK child arrangements, passport custody, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
+    'Practical, fact-checked guides on UK child arrangements, passport disputes, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
   alternates: {
     canonical: `${ALDERTON_BRAND.siteUrl}/blog/`,
   },
   openGraph: {
     title: `Family Law & Separation Blog | ${ALDERTON_BRAND.shortName}`,
     description:
-      'Solicitor-reviewed guides on UK child arrangements, passport custody, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
+      'Practical, fact-checked guides on UK child arrangements, passport disputes, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
     url: `${ALDERTON_BRAND.siteUrl}/blog/`,
     type: 'website',
     images: [
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `Family Law & Separation Blog | ${ALDERTON_BRAND.shortName}`,
     description:
-      'Solicitor-reviewed guides on UK child arrangements, passport custody, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
+      'Practical, fact-checked guides on UK child arrangements, passport disputes, 50/50 parenting rotas, mortgage buy-outs, and family home equity division.',
     images: [`${ALDERTON_BRAND.siteUrl}/images/hero-mediation.webp`],
   },
 };
@@ -96,7 +96,7 @@ export default function BlogIndexPage() {
       <section className="py-16 sm:py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {SITE1_BLOG_POSTS.map((post) => (
+            {SITE1_BLOG_POSTS.map((post, idx) => (
               <article
                 key={post.slug}
                 className="bg-white rounded-2xl p-6 sm:p-8 border-2 border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between group overflow-hidden"
@@ -107,6 +107,7 @@ export default function BlogIndexPage() {
                       src={post.image}
                       alt={post.imageAlt}
                       fill
+                      priority={idx === 0}
                       sizes="(max-width: 768px) 100vw, 550px"
                       className="object-cover object-center group-hover:scale-105 transition duration-300"
                     />
@@ -198,7 +199,7 @@ export default function BlogIndexPage() {
               Regional Family Court Districts &amp; Local Centres Served:
             </p>
             <p className="text-xs text-slate-600 text-center mb-5 max-w-xl mx-auto">
-              Our accredited family mediators serve separating parents and couples across all East Midlands county court areas:
+              Connecting separating parents and couples with independent FMCA-accredited mediators across East Midlands court areas:
             </p>
             <div className="flex flex-wrap justify-center gap-2 text-xs">
               {SITE1_COUNTIES.flatMap((c) =>
@@ -226,7 +227,7 @@ export default function BlogIndexPage() {
                 Facing an Active Family Dispute in the East Midlands?
               </h2>
               <p className="text-sm text-slate-100 font-medium max-w-xl">
-                Our accredited mediators conduct confidential MIAM assessments within 24 to 48 hours across Leicester, Nottingham, Lincoln, and Rutland.
+                Connect with an independent FMCA-accredited mediator for a confidential MIAM assessment within 24 to 48 hours across Leicester, Nottingham, Lincoln, and Rutland.
               </p>
             </div>
             <Link

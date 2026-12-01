@@ -736,7 +736,7 @@ const BASE_SITE2_BLOG_POSTS: BlogPost[] = [
       },
       {
         "url": "/images/mediator-consultation.webp",
-        "alt": "Mediator explaining the April 2024 Family Procedure Rules amendments from Cavendish Family Mediation",
+        "alt": "Mediator explaining Family Procedure Rules 2010 Part 3 amendments from Cavendish Family Mediation",
         "caption": "Understanding judicial cost sanctions and pre-action dispute resolution rules."
       }
     ],
@@ -887,7 +887,7 @@ const BASE_SITE2_BLOG_POSTS: BlogPost[] = [
       },
       {
         "question": "Can we get a financial clean break without going to court hearings?",
-        "answer": "Yes. Over 95% of mediated financial settlements are approved by family judges through administrative paper/digital applications without either party ever setting foot in a courtroom."
+        "answer": "Yes. Most uncontested financial settlements submitted by consent with a D81 statement are approved administratively by family judges on paper or online without either party attending court."
       },
       {
         "question": "How much does mediation save compared to contested court financial proceedings?",

@@ -769,7 +769,7 @@ export const SITE1_BLOG_PHASE3: BlogPost[] = [
     practicalSteps: [
       {
         step: 'Prioritise Animal Welfare & Children’s Attachment',
-        detail: 'Discuss whether the family dog travels seamlessly with the children between homes on a 50/50 rota or stays settled in one garden.',
+        detail: 'Discuss whether the family dog moves smoothly alongside the children on a 50/50 rota or stays settled in one garden.',
       },
       {
         step: 'Audit Work Hours, Dog Walkers & Garden Space',

@@ -178,7 +178,7 @@ const BASE_SITE1_BLOG_POSTS: BlogPost[] = [
       {
         "url": "/images/shared-parenting-two-homes-rota.webp",
         "alt": "Shared care two homes rota and holiday transition from Alderton Family Mediation",
-        "caption": "Structuring seamless transitions between parents' homes during school holidays."
+        "caption": "Structuring calm, predictable transitions between parents' homes during school holidays."
       }
     ],
     "faqs": [
@@ -676,7 +676,7 @@ const BASE_SITE1_BLOG_POSTS: BlogPost[] = [
     "slug": "how-to-agree-50-50-parenting-rota-mediation",
     "title": "How to Agree a 50/50 Shared Parenting Rota: Mediation Protocols & Schedules",
     "metaTitle": "50/50 Shared Parenting Rota: UK Mediation Protocols",
-    "metaDescription": "How to build a realistic 50/50 equal-shared parenting schedule. Practical 2-2-3 and alternate week rotas that put children first and avoid family court.",
+    "metaDescription": "How to build a realistic 50/50 equal-shared parenting schedule. Practical 2-2-3 and alternate week rotas that prioritise child wellbeing out of court.",
     "clusterNumber": "03",
     "clusterName": "Shared Care, Rotas & Scheduling",
     "summary": "A complete practical guide to negotiating equal shared care arrangements, 2-2-3 vs 7-7 schedules, school logistics, and child wellbeing.",
@@ -786,11 +786,11 @@ const BASE_SITE1_BLOG_POSTS: BlogPost[] = [
   {
     "slug": "when-is-miam-legally-required-c100-form-a",
     "title": "When is a MIAM Legally Required? Court Exemptions, Form C100 & Form A Rules",
-    "metaTitle": "When is a MIAM Compulsory? C100 & Form A Court Rules",
+    "metaTitle": "When is a MIAM Required? C100 & Form A Court Rules",
     "metaDescription": "Statutory MIAM rules under Children and Families Act 2014. Understand court exemptions, mediator sign-offs, and urgent C100 / Form A procedures.",
     "clusterNumber": "08",
     "clusterName": "MIAM, Court Forms & Procedures",
-    "summary": "Everything you need to know about statutory MIAM requirements, the April 2024 Family Procedure Rules crackdown, and accredited mediator certification.",
+    "summary": "Everything you need to know about statutory MIAM requirements under Family Procedure Rules 2010 Part 3 (as amended 29 April 2024) and FMCA certification.",
     "readingTime": "9 min read",
     "publishedDate": "21 September 2026",
     "targetKeyword": "when is a miam legally required c100 form a uk",
@@ -868,8 +868,8 @@ const BASE_SITE1_BLOG_POSTS: BlogPost[] = [
         "answer": "Valid exemptions under FPR Part 3 include: documented domestic abuse evidence (police caution, court injunction, MARAC), child protection involvement, urgent risk of harm, or verified bankruptcy."
       },
       {
-        "question": "How did the April 2024 Family Procedure Rules change MIAM requirements?",
-        "answer": "The April 2024 amendments curtailed non-evidenced self-certification exemptions, required courts to encourage non-court dispute resolution under FPR Part 3, and confirmed that courts may consider unreasonable refusal to attend a MIAM or mediate on costs under FPR Part 28.3 (primarily in financial remedy proceedings; cost orders in children proceedings remain rare)."
+        "question": "How did the 29 April 2024 Family Procedure Rules 2010 Part 3 changes affect MIAMs?",
+        "answer": "The 29 April 2024 amendments to Family Procedure Rules 2010 Part 3 curtailed non-evidenced self-certification exemptions, required courts to encourage non-court dispute resolution, and confirmed that courts may consider unreasonable refusal to attend a MIAM or mediate on costs under FPR Part 28.3 (primarily in financial remedy proceedings; cost orders in children proceedings remain rare)."
       },
       {
         "question": "How long is a signed MIAM court certificate valid for?",

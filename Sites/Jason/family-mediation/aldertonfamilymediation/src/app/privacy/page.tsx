@@ -48,7 +48,7 @@ export default function PrivacyPage() {
             Privacy & Confidentiality Policy
           </h1>
           <p className="text-slate-600 text-sm">
-            Last updated: September 2026. Regulated under the Family Mediation Council (FMC) Code of Conduct and UK GDPR.
+            Last updated: November 2026. Data handling governed by UK GDPR &amp; Data Protection Act 2018; connected mediators follow the Family Mediation Council (FMC) Code of Practice.
           </p>
         </div>
       </section>
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
               2. Exceptions to Confidentiality (Safeguarding & Crime)
             </h2>
             <p>
-              In accordance with statutory duties, our mediators are obligated to break confidentiality only in specific circumstances: where there is a risk of significant harm to a child or vulnerable adult, where a mediator has reason to suspect money laundering or proceeds of crime, or where disclosure is required by law.
+              In accordance with statutory duties, independent FMCA-accredited mediators connected through {ALDERTON_BRAND.brandName} are obligated to break confidentiality only in specific circumstances: where there is a risk of significant harm to a child or vulnerable adult, where there is reason to suspect money laundering or proceeds of crime, or where disclosure is required by law.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
               3. Data Collection & GDPR Compliance
             </h2>
             <p>
-              We collect personal details (including names, contact numbers, email addresses, and factual financial disclosure schedules) strictly for the purpose of scheduling assessments, conducting mediation, and preparing court documentation (Forms C100 and Form A). Data is retained securely in encrypted storage in accordance with UK Data Protection Act 2018 guidelines.
+              {ALDERTON_BRAND.legalEntityName} collects enquiry contact details strictly for the purpose of connecting you with an independent FMCA-accredited mediator to arrange assessments and MIAM consultations. Sensitive financial disclosures and case files are handled directly by your chosen mediator under UK Data Protection Act 2018 and UK GDPR rules.
             </p>
           </div>
 

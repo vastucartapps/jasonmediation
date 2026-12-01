@@ -274,7 +274,7 @@ export const SITE1_ANSWER_HUBS: AnswerHub[] = [
     title: 'Online Video Mediation, Security & Evening Appointment Answers',
     metaTitle: 'Online & Remote Video Mediation Q&A | Alderton',
     metaDescription: '10 helpful answers on secure Zoom/Teams video MIAMs, private shuttle breakout rooms, online privacy, document sharing, and flexible appointment slots.',
-    blufSummary: 'Over 80% of modern MIAMs and joint sessions across England and Wales operate securely via encrypted video conference. Video mediation delivers full HMCTS court acceptance for Form C100 and Form A while offering private virtual breakout rooms for shuttle mediation and flexible early-evening or Saturday appointments.',
+    blufSummary: 'The majority of modern MIAMs and joint sessions across England and Wales now operate securely via encrypted video conference. Video mediation delivers full HMCTS court acceptance for Form C100 and Form A while offering private virtual breakout rooms for shuttle mediation and flexible early-evening or Saturday appointments.',
     tableRows: [
       { topic: 'Court Recognition', mediationRule: 'Video MIAMs carry identical HMCTS validity', statutoryRef: 'FPR 2010 Part 3' },
       { topic: 'Shuttle Format', mediationRule: 'Separate encrypted virtual breakout rooms', statutoryRef: 'FMCA Video Standards' },
@@ -313,7 +313,7 @@ export const SITE1_ANSWER_HUBS: AnswerHub[] = [
       },
       {
         question: 'Can one parent join from abroad while the other stays in England?',
-        answer: 'Yes. Video mediation connects parents across different UK counties or international time zones seamlessly.',
+        answer: 'Yes. Video mediation connects parents across different UK counties or international time zones efficiently.',
       },
       {
         question: 'What happens if my internet connection drops mid-session?',
@@ -357,8 +357,8 @@ export const SITE1_ANSWER_HUBS: AnswerHub[] = [
         answer: 'No. We operate as an introductory service providing remote encrypted video consultations alongside introductions to independent mediators using designated regional consultation rooms when in-person sessions are booked.',
       },
       {
-        question: 'Which HMCTS family court serves Scunthorpe residents now?',
-        answer: 'Scunthorpe County Court closed in January 2017; North Lincolnshire family cases are administered via Great Grimsby Combined Court Centre (Town Hall Square, DN31 1HX).',
+        question: 'Which HMCTS family court handles North Lincolnshire and Scunthorpe applications?',
+        answer: 'North Lincolnshire and Scunthorpe family proceedings are administered via Great Grimsby Combined Court Centre (Town Hall Square, DN31 1HX) following regional court consolidation.',
       },
       {
         question: 'Where is Mansfield Magistrates’ and County Court located?',
@@ -366,7 +366,7 @@ export const SITE1_ANSWER_HUBS: AnswerHub[] = [
       },
       {
         question: 'Can my former partner and I use mediation if one lives in Leicester and the other in Lincoln?',
-        answer: 'Yes. Secure video mediation handles cross-county distances seamlessly without either parent needing motorway travel.',
+        answer: 'Yes. Secure video mediation bridges cross-county distances smoothly without either parent needing motorway travel.',
       },
       {
         question: 'Do Ketton and Oakham families file applications at different courts?',
@@ -739,7 +739,7 @@ export const SITE2_ANSWER_HUBS: AnswerHub[] = [
       },
       {
         question: 'Do adult children in university affect financial settlements?',
-        answer: 'Courts focus primarily on minor children under 18, though parents frequently factor university accommodation contributions amicably into mediation budgets.',
+        answer: 'Courts focus primarily on minor children under 18, though parents frequently factor university accommodation contributions constructively into mediation budgets.',
       },
       {
         question: 'Can international residency affect whether mediation happens in England and Wales?',

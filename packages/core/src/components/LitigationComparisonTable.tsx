@@ -22,8 +22,8 @@ export const LitigationComparisonTable: React.FC<LitigationComparisonTableProps>
     },
     {
       factor: 'Total Legal Cost',
-      court: '£15,000 to £40,000+ per person in solicitor and barrister fees',
-      mediation: 'Typically £600 to £2,200 total per party (fraction of court costs)',
+      court: 'Substantial private solicitor and barrister fees across multi-hearing litigation',
+      mediation: 'Illustrative fees (~£120-£160 MIAM & £130-£160 per session; MoJ £500 voucher for child disputes)',
       mediationAdvantage: true,
     },
     {

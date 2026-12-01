@@ -235,7 +235,7 @@ export default async function TownLocationPage({ params }: TownLocationProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {CORE_SERVICES.map((service) => (
+            {CORE_SERVICES.map((service, idx) => (
               <div
                 key={service.slug}
                 className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between group"
@@ -244,9 +244,10 @@ export default async function TownLocationPage({ params }: TownLocationProps) {
                 <div className="relative h-48 w-full overflow-hidden bg-slate-900">
                   <Image
                     src={service.cardImage || service.heroImage}
-                    alt={`${service.title} consultation for separating couples in ${town.name}, ${town.county} - FMC Accredited ${ALDERTON_BRAND.brandName}`}
+                    alt={`${service.title} consultation for separating couples in ${town.name}, ${town.county} - ${ALDERTON_BRAND.brandName}`}
                     title={`${service.title} in ${town.name} - ${ALDERTON_BRAND.brandName}`}
                     fill
+                    priority={idx === 0}
                     sizes="(max-width: 768px) 100vw, 600px"
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   />

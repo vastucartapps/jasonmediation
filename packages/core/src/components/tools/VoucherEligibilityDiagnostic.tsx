@@ -251,7 +251,7 @@ export const VoucherEligibilityDiagnostic: React.FC<VoucherEligibilityDiagnostic
                   </div>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  Based on your responses, your dispute involves children and meets all core MoJ criteria. Because your mediation will be conducted by an FMCA-accredited mediator with {brand.brandName}, we can claim the £500 grant on your behalf.
+                  Based on your responses, your dispute involves children and appears to align with core MoJ criteria. When you connect with an independent FMCA-accredited mediator through {brand.brandName}, your matched mediator can apply for the £500 grant on your behalf toward eligible joint sessions.
                 </p>
                 <div className="p-4 rounded-xl bg-emerald-100/60 text-xs text-emerald-900 font-medium space-y-1">
                   <strong>Important Statutory Grant Rules:</strong>
@@ -300,7 +300,7 @@ export const VoucherEligibilityDiagnostic: React.FC<VoucherEligibilityDiagnostic
                 <div className="p-4 rounded-xl bg-slate-100 text-xs text-slate-700 space-y-1">
                   <strong>Mediation Still Saves Thousands Compared to Court:</strong>
                   <p>
-                    Even without voucher funding, private mediation resolves disputes in weeks for approximately £600 to £1,200 total per couple, saving over £25,000 compared to contested court litigation.
+                    Even without voucher funding, private mediation resolves disputes in weeks for illustrative couple fees typically far lower than contested court litigation costs.
                   </p>
                 </div>
                 <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">

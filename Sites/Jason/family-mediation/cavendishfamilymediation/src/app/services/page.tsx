@@ -58,12 +58,12 @@ export default function ServicesPage() {
     {
       question: 'Is a MIAM compulsory before going to family court in the South East?',
       answer:
-        'Yes. Designated family courts in Essex, Kent, Surrey, Sussex, and Suffolk will routinely reject private family applications unless an accredited mediator signs Form C100 or Form A, certifying that you attended a MIAM or qualify for an exemption.',
+        'Under Section 10 of the Children and Families Act 2014 and Family Procedure Rules 2010, Part 3 (as amended 29 April 2024), attending an individual MIAM is usually required for an applicant before filing Form C100 or Form A, unless a valid evidenced statutory exemption applies.',
     },
     {
       question: 'Can mediation handle high-value marital assets and complex pensions?',
       answer:
-        'Yes. Our practitioners have deep experience mediating substantial marital capital, London commuter property portfolios, defined benefit pensions (NHS, civil service, police), and family business interests.',
+        'Yes. Independent FMCA-accredited mediators in our network regularly support couples with residential property portfolios, defined benefit pensions (NHS, civil service, police), and family business interests.',
     },
   ];
 
@@ -92,13 +92,13 @@ export default function ServicesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="text-xs font-semibold uppercase tracking-wider text-amber-300 block mb-2">
-              FMC-Accredited Professional Practice
+              Independent FMCA Mediator Network
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">
               Specialist Family Mediation Services
             </h1>
             <p className="text-emerald-100 text-sm sm:text-base leading-relaxed">
-              Constructive, legally sound pathways designed to protect children’s emotional security and achieve fair financial settlements without adversarial litigation.
+              Structured, practical pathways connecting separating couples with independent FMCA-accredited mediators to resolve parenting and financial matters out of court.
             </p>
           </div>
         </div>
@@ -108,7 +108,7 @@ export default function ServicesPage() {
       <section className="py-16 sm:py-20 bg-stone-100/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {CORE_SERVICES.map((service) => (
+            {CORE_SERVICES.map((service, idx) => (
               <div
                 key={service.slug}
                 className="bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between group"
@@ -117,9 +117,10 @@ export default function ServicesPage() {
                 <div className="relative h-52 w-full overflow-hidden bg-emerald-950">
                   <Image
                     src={service.cardImage || service.heroImage}
-                    alt={`${service.title} - Accredited Family Mediation Services from ${CAVENDISH_BRAND.brandName}`}
+                    alt={`${service.title} - Independent FMCA Mediators - ${CAVENDISH_BRAND.brandName}`}
                     title={`${service.title} - ${CAVENDISH_BRAND.brandName}`}
                     fill
+                    priority={idx === 0}
                     sizes="(max-width: 768px) 100vw, 600px"
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   />

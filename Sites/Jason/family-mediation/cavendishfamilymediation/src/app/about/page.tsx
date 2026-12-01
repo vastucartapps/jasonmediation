@@ -13,16 +13,16 @@ import {
 } from '@mediation/core';
 
 export const metadata: Metadata = {
-  title: `About Our FMC Practice | ${CAVENDISH_BRAND.brandName}`,
+  title: `About Our Mediator Network | ${CAVENDISH_BRAND.shortName}`,
   description:
-    'FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the South East.',
+    'Learn about our South East mediator-connecting service, FMCA registration verification on the FMC Register, and confidential financial mediation.',
   alternates: {
     canonical: `${CAVENDISH_BRAND.siteUrl}/about/`,
   },
   openGraph: {
-    title: `About Our FMC Practice | ${CAVENDISH_BRAND.brandName}`,
+    title: `About Our Mediator Network | ${CAVENDISH_BRAND.shortName}`,
     description:
-      'FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the South East.',
+      'Learn about our South East mediator-connecting service, FMCA registration verification on the FMC Register, and confidential financial mediation.',
     url: `${CAVENDISH_BRAND.siteUrl}/about/`,
     type: 'website',
     images: [
@@ -36,15 +36,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `About Our FMC Practice | ${CAVENDISH_BRAND.brandName}`,
+    title: `About Our Mediator Network | ${CAVENDISH_BRAND.shortName}`,
     description:
-      'FMC accreditation, regulatory compliance, professional mediation ethics, and child-focused dispute resolution standards across the South East.',
+      'Learn about our South East mediator-connecting service, FMCA registration verification on the FMC Register, and confidential financial mediation.',
     images: [`${CAVENDISH_BRAND.siteUrl}/images/hero-mediation.webp`],
   },
 };
 
 export default function AboutPage() {
-  const breadcrumbs = [{ label: 'About Practice', href: '/about/' }];
+  const breadcrumbs = [{ label: 'About Network', href: '/about/' }];
 
   return (
     <div className="w-full bg-[#FAF9F5]">
@@ -84,7 +84,15 @@ export default function AboutPage() {
                 Separation in the South East often involves intricate financial realities: commuting commitments, high-value property portfolios, complex pensions, and business interests. When disputes escalate into court, costs quickly spiral into tens of thousands of pounds.
               </p>
               <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                At {CAVENDISH_BRAND.brandName}, we provide an executive, high-empathy alternative. We facilitate structured, private discussions where separating couples can resolve child living arrangements and financial settlements with dignity, confidentiality, and legal exactness.
+                {CAVENDISH_BRAND.brandName} ({CAVENDISH_BRAND.legalEntityName}) operates strictly as a mediator-connecting service, not a law firm. We connect separating couples with independent Family Mediation Council Accredited Mediators (FMCA) whose individual registration numbers are shared before engagement and verifiable on the{' '}
+                <a
+                  href="https://www.familymediationcouncil.org.uk/find-local-mediator/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-800 font-semibold underline hover:text-emerald-950"
+                >
+                  Family Mediation Council Register
+                </a>.
               </p>
             </div>
 
@@ -128,10 +136,10 @@ export default function AboutPage() {
           <div className="bg-emerald-950 text-white rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
               <h2 className="text-xl sm:text-2xl font-serif font-bold mb-2">
-                Speak With an Accredited Mediator in Confidence
+                Connect With an Independent FMCA Mediator in Confidence
               </h2>
               <p className="text-xs sm:text-sm text-emerald-100 font-medium">
-                Appointments available this week via secure video and across our South East and East Anglia practice centres.
+                Individual appointments arranged this week via secure encrypted video and regional consultation venues across the South East and East Anglia.
               </p>
             </div>
             <Link

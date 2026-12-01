@@ -12,7 +12,7 @@ interface AccreditationTrustBarProps {
 export const AccreditationTrustBar: React.FC<AccreditationTrustBarProps> = ({
   variant = 'light',
   title = 'Nationally Accredited & Regulated Standards',
-  subtitle = 'Our certified mediators operate strictly under the codes of conduct established by the UK’s governing family mediation bodies.',
+  subtitle = 'Independent FMCA-accredited mediators we connect you with operate strictly under the codes of conduct established by the UK’s governing family mediation bodies.',
   className = '',
 }) => {
   const accreditations = [
@@ -35,7 +35,7 @@ export const AccreditationTrustBar: React.FC<AccreditationTrustBarProps> = ({
       role: 'Constructive Family Resolution',
       detail: 'Adhering to the non-confrontational Code of Practice prioritizing the welfare and best interests of children.',
       badgeSrc: '/images/resolution.webp',
-      alt: 'Resolution First for Family Law Accredited Practice Membership Badge',
+      alt: 'Resolution Non-Confrontational Family Resolution Standards Reference Badge',
     },
   ];
 

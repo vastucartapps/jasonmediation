@@ -56,7 +56,7 @@ export default function LocationsPage() {
     {
       question: 'Do I have to live in the same town as the family court?',
       answer:
-        'No. Family court applications are typically filed at the designated family hearing centre closest to where the child primarily lives. Our mediators provide signed certificates recognized across all HM Courts & Tribunals Service centres.',
+        'No. Family court applications are typically filed at the designated family hearing centre closest to where the child primarily lives. Connected FMCA-accredited mediators provide signed certificates recognized across HM Courts & Tribunals Service centres in England and Wales.',
     },
     {
       question: 'Can parents in rural areas access mediation easily?',
