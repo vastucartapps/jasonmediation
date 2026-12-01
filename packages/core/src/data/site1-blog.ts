@@ -1,6 +1,7 @@
 import { BlogPost } from '../types';
+import { SITE1_BLOG_PHASE3 } from './site1-blog-phase3';
 
-export const SITE1_BLOG_POSTS: BlogPost[] = [
+const BASE_SITE1_BLOG_POSTS: BlogPost[] = [
   {
     "slug": "who-keeps-childrens-passports-after-separation",
     "title": "Who Keeps the Children's Passports After Separation? UK Family Law & Mediation Guide",
@@ -894,4 +895,9 @@ export const SITE1_BLOG_POSTS: BlogPost[] = [
     "image": "/images/miam-individual-assessment.webp",
     "imageAlt": "Client meeting privately with an accredited FMC mediator for a MIAM assessment from Alderton Family Mediation"
   }
+];
+
+export const SITE1_BLOG_POSTS: BlogPost[] = [
+  ...BASE_SITE1_BLOG_POSTS,
+  ...SITE1_BLOG_PHASE3,
 ];

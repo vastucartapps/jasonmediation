@@ -1,6 +1,7 @@
 import { BlogPost } from '../types';
+import { SITE2_BLOG_PHASE3 } from './site2-blog-phase3';
 
-export const SITE2_BLOG_POSTS: BlogPost[] = [
+const BASE_SITE2_BLOG_POSTS: BlogPost[] = [
   {
     "slug": "house-deposit-provided-by-parents-divorce-mediation",
     "title": "What Happens to a House Deposit Provided by Parents in Divorce? UK Family Law Guide",
@@ -896,4 +897,9 @@ export const SITE2_BLOG_POSTS: BlogPost[] = [
     "image": "/images/preparing-for-family-mediation-guide.webp",
     "imageAlt": "Preparing full financial disclosure Form E for mediation from Cavendish Family Mediation"
   }
+];
+
+export const SITE2_BLOG_POSTS: BlogPost[] = [
+  ...BASE_SITE2_BLOG_POSTS,
+  ...SITE2_BLOG_PHASE3,
 ];

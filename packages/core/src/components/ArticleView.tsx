@@ -231,6 +231,64 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                   </p>
                 </div>
               </div>
+
+              {/* Structured GEO Benchmark Table & Official Citations */}
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table className="w-full text-left text-xs text-slate-700">
+                  <thead className="bg-slate-900 text-white uppercase tracking-wider text-[11px]">
+                    <tr>
+                      <th className="p-3">Statutory Checkpoint</th>
+                      <th className="p-3">Mediation Pathway</th>
+                      <th className="p-3">Court Application Route</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    <tr>
+                      <td className="p-3 font-bold text-slate-900">Pre-Action Prerequisite</td>
+                      <td className="p-3">Individual MIAM with independent FMCA mediator</td>
+                      <td className="p-3">Signed Form C100 (p.9) / Form A (p.4) valid 4 months</td>
+                    </tr>
+                    <tr className="bg-slate-50">
+                      <td className="p-3 font-bold text-slate-900">Grant Support</td>
+                      <td className="p-3">Up to £500 MoJ Voucher (child joint sessions)</td>
+                      <td className="p-3">Statutory court issue fee (£255 - £300+)</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-bold text-slate-900">Enforceability</td>
+                      <td className="p-3">MOU / OFS sealed as Consent Order after legal advice</td>
+                      <td className="p-3">Contested Order (12 - 18 months typical wait)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-slate-600">
+                <div>
+                  Statutory References:{' '}
+                  <a href="https://www.familymediationcouncil.org.uk/" target="_blank" rel="noopener noreferrer" className="font-bold text-amber-800 underline">
+                    Family Mediation Council
+                  </a>{' '}
+                  |{' '}
+                  <a href="https://www.gov.uk/looking-after-children-divorce" target="_blank" rel="noopener noreferrer" className="font-bold text-amber-800 underline">
+                    GOV.UK Guidance
+                  </a>{' '}
+                  |{' '}
+                  <a href="https://www.legislation.gov.uk/uksi/2010/2955/part/3" target="_blank" rel="noopener noreferrer" className="font-bold text-amber-800 underline">
+                    FPR 2010 Part 3
+                  </a>
+                </div>
+                <div className="flex flex-wrap gap-3 font-bold">
+                  <Link href="/tools/mediation-cost-calculator/" className="text-slate-900 hover:text-amber-700 underline">
+                    Cost Calculator &rarr;
+                  </Link>
+                  <Link href="/tools/child-arrangements-planner/" className="text-slate-900 hover:text-amber-700 underline">
+                    Parenting Planner &rarr;
+                  </Link>
+                  <Link href="/tools/financial-settlement-calculator/" className="text-slate-900 hover:text-amber-700 underline">
+                    Settlement Tool &rarr;
+                  </Link>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -384,7 +442,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-slate-700">
-                If mediation does not reach complete settlement, your accredited FMC mediator issues the official signed certificate required for submission to these regional family court centres:
+                If mediation does not reach complete settlement, an independent FMCA-accredited mediator issues the certified form required for submission to these regional family court centres (valid for 4 months):
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
                 {matchedTowns.map((town) => (
@@ -489,7 +547,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
       <div id="faqs" className="scroll-mt-24">
         <FAQSection
           title={`Frequently Asked Questions: ${post.title}`}
-          subtitle="Practical, legally sound answers from accredited UK family mediators on court procedures, rights, and negotiation strategies."
+          subtitle="Practical procedural guidance aligned with England and Wales family mediation standards (general information only, not legal advice)."
           faqs={post.faqs}
         />
       </div>
