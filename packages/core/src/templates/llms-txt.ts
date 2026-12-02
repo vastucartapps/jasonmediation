@@ -11,7 +11,7 @@ export interface LlmsTxtOptions {
 export function generateLlmsTxt(options: LlmsTxtOptions): string {
   const { brand, counties = brand.counties || [], blogPosts = [], lastReviewedDate = '14-11-2026' } = options;
 
-  return `# ${brand.brandName}
+  const raw = `# ${brand.brandName}
 > ${brand.tagline}
 > Last-Reviewed: ${lastReviewedDate}
 
@@ -104,4 +104,12 @@ ${counties.map((county) =>
   - Statutory Service Pathways: \`${brand.siteUrl}/locations/{county-slug}/{town-slug}/{service-slug}/\`
     (Where service-slug is: miam-assessment, child-arrangements, financial-mediation, or all-issues-mediation).
 `;
+
+  // Enforce ASCII currency ("GBP 500") and straight punctuation to eliminate any Windows-1252 mojibake risk
+  return raw
+    .replace(/£(\d[\d,]*)/g, 'GBP $1')
+    .replace(/£/g, 'GBP ')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2013\u2014]/g, '-');
 }
