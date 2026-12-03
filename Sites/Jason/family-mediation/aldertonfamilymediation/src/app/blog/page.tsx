@@ -67,7 +67,7 @@ export default function BlogIndexPage() {
               Family Mediation & Separation Blog
             </h1>
             <p className="text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
-              Authoritative, practical answers to the real-world disputes parents and couples face regarding children, mortgages, home equity, and family court rules across Leicestershire, Rutland, Lincolnshire, and Nottinghamshire.
+              Clear legal context and practical options for parents and separating couples across Leicestershire, Rutland, Lincolnshire, and Nottinghamshire dealing with child arrangements, mortgages, home equity, and court applications.
             </p>
           </div>
         </div>
@@ -131,7 +131,7 @@ export default function BlogIndexPage() {
                   </p>
 
                   <div className="bg-slate-50 rounded-xl p-4 border-2 border-slate-200 mb-6 text-xs text-slate-800 font-medium">
-                    <strong className="text-slate-950 block mb-1 font-bold">Key Dilemma Addressed:</strong>
+                    <strong className="text-slate-950 block mb-1 font-bold">Common question:</strong>
                     {post.coreQuestion}
                   </div>
                 </div>
@@ -142,7 +142,7 @@ export default function BlogIndexPage() {
                     href={`/blog/${post.slug}/`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-900 transition group"
                   >
-                    <span>Read Practical Guide</span>
+                    <span>Read the full article</span>
                     <ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
@@ -160,10 +160,10 @@ export default function BlogIndexPage() {
               Statutory Resolution Services
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mb-2">
-              Explore Accredited Family Mediation Services
+              Mediation Services Covered in These Guides
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-medium">
-              Every guide relates to one of our core statutory mediation pathways. Discover procedures, fees, and FMC compliance.
+              Each topic connects to a core statutory mediation pathway handled by independent FMCA-accredited mediators.
             </p>
           </div>
 
@@ -186,7 +186,7 @@ export default function BlogIndexPage() {
                   </p>
                 </div>
                 <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-700 group-hover:text-amber-900">
-                  <span>Access {s.title} Practice Guide</span>
+                  <span>View {s.title}</span>
                   <ArrowRightIcon className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>

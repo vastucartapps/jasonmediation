@@ -71,14 +71,6 @@ export function generateLocalBusinessSchema(
       : `Accredited family mediation services in ${town.name}, ${town.county}. Rapid MIAM assessments and parenting plans. Designated court: ${town.designatedCourt.name}.`
     : brand.tagline;
 
-  const coordinates = town
-    ? {
-        '@type': 'GeoCoordinates',
-        latitude: town.coordinates.latitude,
-        longitude: town.coordinates.longitude,
-      }
-    : undefined;
-
   const postalAddress = town
     ? {
         '@type': 'PostalAddress',
@@ -106,7 +98,6 @@ export function generateLocalBusinessSchema(
     url: pageUrl,
     telephone: brand.phone,
     email: brand.contactEmail,
-    priceRange: '££',
     description,
     contactPoint: [
       {
@@ -155,7 +146,6 @@ export function generateLocalBusinessSchema(
         : undefined,
     }),
     address: postalAddress,
-    geo: coordinates,
     areaServed: town
       ? [
           {
@@ -196,20 +186,6 @@ export function generateLocalBusinessSchema(
         },
       ],
     },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '08:30',
-        closes: '18:00',
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Saturday'],
-        opens: '09:00',
-        closes: '13:00',
-      },
-    ],
     knowsAbout: [
       'Family Mediation Council (FMC) Accreditation Standards',
       'Mediation Information and Assessment Meeting (MIAM)',
@@ -339,7 +315,6 @@ export function generateServiceSchema(
       url: serviceUrl,
       telephone: brand.phone,
       email: brand.contactEmail,
-      priceRange: '££',
       image: imageUrl,
       address: postalAddress,
     },
@@ -488,23 +463,16 @@ export function generateWebApplicationSchema(
 ) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': 'Service',
     name: tool.name,
+    serviceType: 'Interactive Family Mediation Calculation Tool',
     url: tool.url,
     description: tool.description,
-    applicationCategory: tool.applicationCategory || 'BusinessApplication',
-    operatingSystem: 'All modern web browsers',
-    browserRequirements: 'Requires JavaScript. Requires HTML5.',
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'GBP',
       availability: 'https://schema.org/InStock',
-    },
-    author: {
-      '@type': 'Organization',
-      name: brand.brandName,
-      url: brand.siteUrl,
     },
     provider: {
       '@type': 'Organization',

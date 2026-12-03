@@ -11,16 +11,23 @@ const path = require('path');
 
 const INDEXNOW_KEY = 'e3f9a72b4c1d6805bf81e4c92a7d3f10';
 
+const phaseArgIndex = process.argv.indexOf('--phase');
+const phaseValue = phaseArgIndex !== -1 ? process.argv[phaseArgIndex + 1] : null;
+
 const SITES = [
   {
     host: 'www.aldertonfamilymediation.co.uk',
     keyLocation: 'https://www.aldertonfamilymediation.co.uk/e3f9a72b4c1d6805bf81e4c92a7d3f10.txt',
-    sitemapPath: path.resolve(__dirname, '../Sites/aldertonfamilymediation/out/sitemap.xml'),
+    sitemapPath: phaseValue
+      ? path.resolve(__dirname, `../staging/phase${phaseValue}/alderton/out/sitemap.xml`)
+      : path.resolve(__dirname, '../Sites/Jason/family-mediation/aldertonfamilymediation/out/sitemap.xml'),
   },
   {
     host: 'www.cavendishfamilymediation.co.uk',
     keyLocation: 'https://www.cavendishfamilymediation.co.uk/e3f9a72b4c1d6805bf81e4c92a7d3f10.txt',
-    sitemapPath: path.resolve(__dirname, '../Sites/cavendishfamilymediation/out/sitemap.xml'),
+    sitemapPath: phaseValue
+      ? path.resolve(__dirname, `../staging/phase${phaseValue}/cavendish/out/sitemap.xml`)
+      : path.resolve(__dirname, '../Sites/Jason/family-mediation/cavendishfamilymediation/out/sitemap.xml'),
   },
 ];
 
