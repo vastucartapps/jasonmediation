@@ -29,6 +29,9 @@ interface FormState {
   confirmAcademic: boolean;
 }
 
+const FLOWCMD_LEADS_ENDPOINT = 'https://swanmediation.online/api/public/leads/submit';
+const SITE_DOMAIN = 'trustlypharma.uk';
+
 const INQUIRY_TYPES = [
   { value: 'errata', label: 'Chemical Data / CAS / Sequence Errata' },
   { value: 'citation', label: 'Peer-Reviewed PubMed Citation Addition' },
@@ -55,7 +58,7 @@ export default function ContactPage() {
   const [error, setError] = useState<string | null>(null);
   const [ticketId, setTicketId] = useState<string>('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -76,13 +79,42 @@ export default function ContactPage() {
 
     setSubmitting(true);
 
-    // Simulate verified desk dispatch
-    setTimeout(() => {
+    const inquiryLabel = INQUIRY_TYPES.find((t) => t.value === form.inquiryType)?.label ?? form.inquiryType;
+    const composedMessage = [
+      `Subject: ${form.subject}`,
+      `Inquiry category: ${inquiryLabel}`,
+      `Institution: ${form.institution}`,
+      form.citationUrl ? `Supporting URL/DOI/PMID: ${form.citationUrl}` : null,
+      '',
+      form.message,
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
+
+    try {
+      const res = await fetch(FLOWCMD_LEADS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          domain: SITE_DOMAIN,
+          name: form.fullName.trim(),
+          email: form.email.trim(),
+          message: composedMessage,
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error(`Submission failed (${res.status})`);
+      }
+
       const generatedId = `TP-${Math.floor(100000 + Math.random() * 900000)}`;
       setTicketId(generatedId);
-      setSubmitting(false);
       setSubmitted(true);
-    }, 700);
+    } catch {
+      setError('Could not send your inquiry just now — please try again, or email us directly at curation@trustlypharma.uk.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetForm = () => {
