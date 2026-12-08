@@ -1,0 +1,86 @@
+name: Build & Archive Verified Static Release Bundles
+
+on:
+  push:
+    tags:
+      - 'prod-*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-bundles:
+    name: Build & Verify All 5 Client VPS Sites
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Monorepo
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Workspace Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build All 5 Static Sites
+        run: |
+          pnpm -C Sites/Jason/family-mediation/aldertonfamilymediation build
+          pnpm -C Sites/Jason/family-mediation/cavendishfamilymediation build
+          pnpm -C Sites/Jason/peptides/peptides-uk build
+          pnpm -C Sites/Jason/peptides/trustlypharma build
+          pnpm -C Sites/Jason/peptides/aminoacidsupplements build
+
+      - name: Run Mediation Gatekeeper Audits
+        run: |
+          python3 handoff/scripts/gatekeeper.py --dir Sites/Jason/family-mediation/aldertonfamilymediation/out
+          python3 handoff/scripts/gatekeeper.py --dir Sites/Jason/family-mediation/cavendishfamilymediation/out
+
+      - name: Verify CSS Bundles & Package Tarballs with SHA256
+        run: |
+          mkdir -p release-bundles
+          pack_site() {
+            local key="$1"
+            local out_dir="$2"
+            local css_size
+            css_size=$(wc -c < "$out_dir"/_next/static/css/*.css | sort -n | tail -n 1)
+            if [ "$css_size" -lt 40000 ]; then
+              echo "ERROR: CSS bundle for $key too small ($css_size bytes)"
+              exit 1
+            fi
+            (cd "$out_dir" && find . -type f ! -name '.htaccess' ! -name 'SHA256SUMS' | sort | xargs sha256sum > SHA256SUMS)
+            tar -C "$out_dir" --exclude='.htaccess' -czf "release-bundles/${key}.tar.gz" .
+            echo "Packed ${key}.tar.gz (CSS=${css_size}B)"
+          }
+          pack_site aldertonfamilymediation Sites/Jason/family-mediation/aldertonfamilymediation/out
+          pack_site cavendishfamilymediation Sites/Jason/family-mediation/cavendishfamilymediation/out
+          pack_site peptides-uk Sites/Jason/peptides/peptides-uk/out
+          pack_site trustlypharma Sites/Jason/peptides/trustlypharma/out
+          pack_site aminoacidsupplements Sites/Jason/peptides/aminoacidsupplements/out
+          sha256sum release-bundles/*.tar.gz > release-bundles/RELEASE-SHA256SUMS.txt
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-vps-static-bundles
+          path: release-bundles/*
+          retention-days: 90
+
+      - name: Attach Bundles to GitHub Release (Tagged Builds Only)
+        if: startsWith(github.ref, 'refs/tags/prod-')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-bundles/*

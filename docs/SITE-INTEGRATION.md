@@ -1,0 +1,267 @@
+# Binding a site to FlowCMD
+
+This is the reference for any agent or developer building a new site that should be
+controlled from FlowCMD (the `jasoncmdcms2026` dashboard, deployed at
+`swanmediation.online`). Read this before the site goes live, not after — some of it
+is cheapest to do once, at build time, and annoying to retrofit later.
+
+## The model: no persistent connection, no API key
+
+"Binding" a site to FlowCMD is nothing more than two things matching up:
+
+1. A `Site` record exists in FlowCMD's admin with `domain` set to the site's exact
+   hostname (e.g. `example.com`, lowercase, no `www.` unless that's the real hostname).
+2. The site's own HTML includes the one script tag below.
+
+There is no handshake, no registration call, no secret to configure. Every page view
+is an independent request: the browser asks FlowCMD "what's live for this domain?"
+and FlowCMD answers from its database. If the domain isn't registered, or nothing is
+enabled for it, the answer is simply "nothing" — the site is completely unaffected,
+by design (fail open, never fail broken).
+
+## What's live today: client-side widgets (banner / announcement bar)
+
+Add this once, right before `</body>`, on every page the widget should be able to
+appear on (in practice: the site's base layout/template, not per-page):
+
+```html
+<script src="https://swanmediation.online/cmd-banner.js" defer></script>
+```
+
+That is the entire integration. Nothing else is required. **Recommended (not yet
+required):** proxy this script through the site's own domain instead of linking to
+`swanmediation.online` directly, so unrelated brand sites don't visibly reference each
+other in page source / DevTools:
+
+```nginx
+location = /cmd-banner.js {
+    proxy_pass https://swanmediation.online/cmd-banner.js;
+}
+```
+
+Then point the `<script src>` above at `/cmd-banner.js` (same-origin) instead of the
+full `swanmediation.online` URL. From FlowCMD, a site owner
+can then create a Banner for that Site and choose a style:
+
+- `bar` — fixed bottom bar
+- `card` — popup card, bottom-right
+- `inline` — renders in normal page flow, wherever the site places a slot (see below)
+- `hero` — centered modal with a dimmed backdrop
+
+**If you want the `inline` style available, add one empty div where it should appear**,
+anywhere in the page (e.g. above a contact form, mid-article):
+
+```html
+<div id="cmd-banner-slot"></div>
+```
+
+This div has no visible footprint of its own. If `inline` is never used, or the banner
+is off, it stays empty and invisible — there is no placeholder box, broken image, or
+layout shift to worry about. It is safe (and recommended) to include this div on every
+new site by default, whether or not `inline` will be used immediately — it costs
+nothing to have it there unused.
+
+**CLS rule, non-negotiable: never place `#cmd-banner-slot` above the hero / above the
+fold.** `bar` and `card` styles are always safe (they're fixed/overlay positioned, no
+layout shift regardless of where the script tag sits). `inline`, by contrast, injects
+real content into normal page flow — placed high on the page, it can push everything
+below it down after the page has already painted, which is exactly what Core Web
+Vitals' CLS metric penalizes. Put the slot below the hero section only.
+
+Do not build anything else for the banner — no fetch logic, no polling, no error
+handling. The script handles all of that, including doing nothing at all if FlowCMD is
+unreachable.
+
+## Contact info single source of truth (phone / contact email)
+
+Any element with a `data-cmd-contact` attribute gets its text (and, for links with no
+`href` yet, its `tel:`/`mailto:` link) filled in automatically by the same
+`cmd-banner.js` script — no second script tag needed. Supported field names:
+
+```html
+<a data-cmd-contact="phone">01234 567890</a>
+<a data-cmd-contact="contactEmail">hello@example.com</a>
+```
+
+Put real, correct fallback text/links inside these elements as normal markup. If
+FlowCMD is unreachable, or this site has no phone/contact email set, the fallback you
+wrote stays exactly as-is (fail open) — so the fallback must always be a value you're
+comfortable shipping on its own.
+
+**Important limitation, by design:** this fill happens client-side, after the page's
+initial HTML loads. That's fine for text a visitor clicks (a phone link in a header,
+a footer contact line) but it is **not** a substitute for real server-rendered contact
+info where a search crawler or an above-the-fold LCP element needs the final value
+present in the initial HTML — using `data-cmd-contact` there would cause the no-JS/
+crawler-seen value to be whatever static fallback you wrote, not FlowCMD's live value,
+and could cause a layout shift if the fallback's length differs noticeably from the
+real value. For that heavier case, a real per-site server-side fetch against
+`/api/public/site-info` at render/build time is still the correct approach — this
+endpoint is public today (see below); only the *client-side convenience path* is new.
+
+**Lead-delivery email is never exposed here or anywhere public** — it is configured in
+FlowCMD only for the dashboard's own internal use (e.g. routing form submissions), and
+deliberately has no public read path.
+
+## Sitewide redirects
+
+FlowCMD can hold a site's redirect rules (old path → new path or URL, 301 or 302) so
+they can be added/edited without a code change or redeploy. The underlying contract is
+a public, no-auth, read-only lookup:
+
+```
+GET /api/public/redirect?domain=example.com&path=/old-page
+```
+
+Always returns `200` with one of:
+
+```json
+{"redirect": false}
+{"redirect": true, "to": "/new-page", "statusCode": 301}
+```
+
+`path` is matched exactly (lowercase, trailing slash ignored) against the site's
+configured redirects. A paused Site (`status` not Active), a disabled redirect, or no
+matching `fromPath` all return `{"redirect": false}` — same fail-open principle as
+everything else here.
+
+**If your site runs as a live Next.js server** (middleware/`proxy.ts` capable — this is
+*not* true for a statically-exported site, see caution below), copy this file verbatim
+as your `src/proxy.ts`, pointed at your own internal origin:
+
+```ts
+import { NextRequest, NextResponse } from 'next/server'
+
+const INTERNAL_APP_ORIGIN = process.env.INTERNAL_APP_URL ?? 'http://127.0.0.1:3000'
+
+function requestDomain(request: NextRequest): string {
+  // Do NOT use request.nextUrl.hostname here — it resolves to this app's own
+  // bind host ("localhost") unless your reverse proxy sets X-Forwarded-Host,
+  // which most Nginx/Caddy configs omit by default. The plain Host header is
+  // always present per HTTP/1.1 and is the reliable source. (This cost real
+  // debugging time on the FlowCMD pilot itself — redirects silently never
+  // matched until this fix, because every lookup queried domain=localhost.)
+  const host = request.headers.get('host') ?? request.nextUrl.hostname
+  return host.split(':')[0]
+}
+
+export async function proxy(request: NextRequest) {
+  try {
+    const lookupUrl = new URL('/api/public/redirect', INTERNAL_APP_ORIGIN)
+    lookupUrl.searchParams.set('domain', requestDomain(request))
+    lookupUrl.searchParams.set('path', request.nextUrl.pathname)
+
+    const res = await fetch(lookupUrl, { signal: AbortSignal.timeout(2000) })
+    if (!res.ok) return NextResponse.next()
+
+    const data = await res.json()
+    if (data?.redirect && typeof data.to === 'string') {
+      return NextResponse.redirect(new URL(data.to, request.url), data.statusCode || 301)
+    }
+  } catch {
+    // Fail open.
+  }
+
+  return NextResponse.next()
+}
+
+export const config = {
+  matcher: ['/((?!api|admin|_next/static|_next/image|favicon.ico|cmd-banner.js).*)'],
+}
+```
+
+Note this always fetches its **own** origin (`INTERNAL_APP_ORIGIN`), never one derived
+from the incoming request — deriving the fetch destination from the client's Host
+header is an SSRF hole (a spoofed Host could point your server at an internal address).
+The `domain` query param is still taken from the request on purpose; only the network
+destination of the fetch itself must stay pinned.
+
+**Caution if your site is statically exported (no live Next.js server, e.g. Nginx
+serving a build's `out/` directory directly):** the pattern above does not apply —
+there is no middleware layer to run it in. This covers the real portfolio sites
+(peptides-uk.org, trustlypharma.uk, and the staged alderton/cavendish copies), which
+all build via `output: 'export'` and are served as plain static files.
+
+For that case, the bulk-list endpoint below is what a build-time sync script consumes
+to regenerate an Nginx redirect-rules file (one `return <code> <toUrl>;` per entry):
+
+```
+GET /api/public/site-redirects?domain=example.com
+```
+
+Always returns `200` with the full set of currently-enabled redirects for that domain
+(empty array if the site is unknown, paused, or has none):
+
+```json
+{"redirects": [{"fromPath": "/old-page", "toUrl": "/new-page", "statusCode": 301}]}
+```
+
+**Security note:** `fromPath`/`toUrl` values ultimately get written verbatim into a
+live Nginx config file by the static-site sync script (see below). FlowCMD's
+`Redirects` collection rejects any character with special meaning in Nginx config at
+save time (`;`, `$`, quotes, braces, `#` — see `SAFE_VALUE_PATTERN` in
+`src/collections/Redirects.ts`), and the sync script independently re-checks the same
+rule plus a strict allow-list for `statusCode` right before writing — never trust a
+single upstream validation layer when the output lands in a live server config.
+
+**Current status, honestly: this is built and live**, for both static-site redirects
+and static-site contact-info sync. The actual script is `ops/vps-sync/flowcmd-sync.py`
+in this repo, deployed on the Client VPS at `/srv/cmd/sync/flowcmd-sync.py`, run by
+cron every 3 minutes (`/etc/cron.d/flowcmd-sync`, logs to
+`/var/log/flowcmd-sync.log`). It's idempotent and fail-open (a fetch error or build
+failure for one site just skips that site that run, logged to stderr, and never
+touches anything). Currently wired for `peptides-uk.org` (redirects + contact-info
+rebuild) and `trustlypharma.uk` (redirects only — it has no contact info field in its
+codebase). The staged `aldertonfamilymediation`/`cavendishfamilymediation` copies on
+the same VPS are deliberately **not** in this script yet — their production DNS still
+points at cPanel/FTPS shared hosting, not this VPS; wiring them in before the DNS
+cutover would sync a site nobody is actually looking at. See
+`ops/vps-sync/README.md` for the add-a-new-site steps and two real gotchas hit while
+building this: Certbot renewal silently restructuring an Nginx vhost file (always
+verify via `nginx -T`, not a plain `cat` of `sites-available/`), and Cloudflare's bot
+mitigation 403-ing the default Python `urllib` User-Agent on any server-side caller of
+these `/api/public/*` endpoints (send a real browser-like UA, not just for this
+script — the same 403 will hit **any** third-party server-side integration, not just
+this one).
+
+## Registering the site (one-time, per site)
+
+In FlowCMD admin → Sites → create a new Site with the site's real domain and
+`status: Active`. Saving it automatically creates a linked (initially disabled) Banner
+— open that Banner, fill it in, and flip it on when ready. Fill in Phone / Contact
+Email on the Site itself if this site will use the `data-cmd-contact` auto-fill above.
+The Site's edit screen shows the exact embed snippet, a "Check banner status" button,
+and a "Check site health" button (confirms the live site actually responds over HTTP,
+for whoever's on call). "Check banner status" reports, in plain language, whether the
+site is found, whether a banner is enabled, and whether the site's own status is
+Active or Paused (a Paused site shows nothing — no banner, no contact-info fill —
+regardless of what's configured; this is a second, independent kill switch, useful for
+"temporarily pull everything for this one site" without touching its content).
+
+## What is NOT live yet — do not build against these
+
+The items below are planned (Phase 1) but not implemented. Do not have a coding agent
+build a site that *assumes* these exist — nothing will respond yet, and because this
+system fails open, a missing integration will silently do nothing rather than error,
+which can hide a mistake. This file will be updated the day each ships; check for a
+newer version before relying on any of them.
+
+- **Analytics (traffic, leads, call-button clicks)** — not yet built.
+- **Static-site sync extended to alderton/cavendish** — the sync mechanism itself is
+  live (see above); these two sites are just not in its site list yet, deliberately,
+  pending their DNS cutover from cPanel/FTPS to this VPS.
+
+Both sitewide redirects and contact-info sync for statically-exported sites (the two
+items previously listed here) are now live — see the "Sitewide redirects" section
+above for current, accurate status.
+
+## Summary for a coding agent building a brand-new site today
+
+1. Add the `cmd-banner.js` script tag to the base layout, before `</body>`.
+2. Add the empty `#cmd-banner-slot` div somewhere sensible in the main layout, by
+   default, even if unused initially.
+3. If this site will show a phone number or contact email anywhere non-critical to SEO
+   (a header link, a footer line), add `data-cmd-contact="phone"` /
+   `data-cmd-contact="contactEmail"` to those elements, with real fallback content.
+4. Tell whoever owns FlowCMD the site's exact domain so a Site record can be created
+   for it. Until that Site record exists, the script is inert and harmless.
