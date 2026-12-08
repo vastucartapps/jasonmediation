@@ -224,6 +224,66 @@ these `/api/public/*` endpoints (send a real browser-like UA, not just for this
 script — the same 403 will hit **any** third-party server-side integration, not just
 this one).
 
+## Analytics (traffic tracking)
+
+Live today. One aggregated daily counter per site — no per-visitor tracking, no
+cookies, no IP storage. The `cmd-banner.js` script you already added for the banner
+does this automatically once loaded; there is nothing extra to wire up for a site
+already using that script tag. It fires two fail-open, no-auth beacons via
+`navigator.sendBeacon` (falling back to a plain `fetch` if unavailable):
+
+```
+POST /api/public/analytics/pageview   { "domain": "example.com" }
+POST /api/public/analytics/click      { "domain": "example.com", "type": "phone" }
+```
+
+Both always respond `{"ok": true}` regardless of whether the domain is known — this
+is a fire-and-forget beacon, never something a real visitor's page should wait on or
+be blocked by. The click endpoint only increments a counter for `type: "phone"`
+today; any other `type` value is accepted and silently ignored.
+
+If you're hand-rolling an integration without `cmd-banner.js` (not recommended —
+just use the script), call `trackPageview()` once per page load and wire a click
+listener on phone-number links yourself; see `public/cmd-banner.js` in this repo for
+the exact reference implementation (`trackPageview`/`trackPhoneClicks`).
+
+## Leads (contact-form submissions)
+
+Live today, wired on peptides-uk.org and trustlypharma.uk. **This is the one public
+endpoint in the whole system that deliberately does NOT fail open** — unlike every
+other integration documented above, a real visitor submitting a real enquiry deserves
+an honest success/failure response, not a silently-swallowed error.
+
+```
+POST /api/public/leads/submit
+{ "domain": "example.com", "name": "...", "email": "...", "message": "..." }
+```
+
+- `200 {"ok": true}` — the lead is safely stored. This is returned even if the
+  internal email notification to the site's Lead-delivery address fails; that failure
+  is an internal reliability concern (visible as `emailSent: false` in the FlowCMD
+  admin), never something that should make a real visitor's submission look like it
+  failed.
+- `400` — missing/invalid `domain`, `name`, `email`, or `message`. Show the visitor a
+  real error and let them retry.
+- `404` — unknown domain, or the Site's `status` is not Active. Same as above: a real
+  error, not a silent swallow, since an enquiry genuinely did not get delivered.
+
+Wiring a real contact form in to this is a straight swap of whatever fake
+"success" simulation (`setTimeout` + a fake ticket ID) a template may already have:
+call this endpoint for real, keep showing a ticket/confirmation UI only after a `200`
+comes back, and surface the actual error text on `400`/`404` instead of always
+pretending success.
+
+**Fold any extra form fields into `message` rather than dropping them** — the Leads
+collection only has `name`/`email`/`message`; a richer form (subject line, category,
+institution, etc.) should compose all of that into one well-labeled `message` string
+server-side so nothing the visitor typed is lost.
+
+Set the Site's **Lead email** field in FlowCMD admin to an address that should
+receive a notification for every new submission to that site; leave it blank and
+submissions are still safely stored, just never emailed anywhere.
+
 ## Registering the site (one-time, per site)
 
 In FlowCMD admin → Sites → create a new Site with the site's real domain and
@@ -246,14 +306,21 @@ system fails open, a missing integration will silently do nothing rather than er
 which can hide a mistake. This file will be updated the day each ships; check for a
 newer version before relying on any of them.
 
-- **Analytics (traffic, leads, call-button clicks)** — not yet built.
 - **Static-site sync extended to alderton/cavendish** — the sync mechanism itself is
   live (see above); these two sites are just not in its site list yet, deliberately,
   pending their DNS cutover from cPanel/FTPS to this VPS.
 
-Both sitewide redirects and contact-info sync for statically-exported sites (the two
-items previously listed here) are now live — see the "Sitewide redirects" section
-above for current, accurate status.
+Sitewide redirects, contact-info sync for statically-exported sites, Analytics, and
+Leads (all previously listed here as not-yet-built) are now all live — see their
+sections above for current, accurate status.
+
+**Known gap, as of 2026-12-08: the `cmd-banner.js` script tag itself is not actually
+installed on peptides-uk.org or trustlypharma.uk yet.** Both sites have working
+Redirects sync and a real, live Leads-wired contact form (that integration is a direct
+`fetch` call, independent of the embed script), but neither has the one script tag
+from "What's live today" above added to its page template — so Banners and Analytics
+are fully built and live-capable, but not yet switched on for either site. Adding that
+one line is all that remains.
 
 ## Summary for a coding agent building a brand-new site today
 
