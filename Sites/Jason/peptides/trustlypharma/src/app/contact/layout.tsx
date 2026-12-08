@@ -15,6 +15,21 @@ export const metadata: Metadata = {
     url: 'https://trustlypharma.uk/contact/',
     siteName: 'Trustly Pharma',
     type: 'website',
+    images: [
+      {
+        url: 'https://trustlypharma.uk/icon-512x512.png',
+        width: 512,
+        height: 512,
+        alt: 'Trustly Pharma Editorial and Academic Desk',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Editorial & Academic Contact | Trustly Pharma',
+    description:
+      'Contact the Trustly Pharma scientific curation team for CAS registry corrections, PubMed citations, or laboratory vendor inquiries.',
+    images: ['https://trustlypharma.uk/icon-512x512.png'],
   },
 };
 

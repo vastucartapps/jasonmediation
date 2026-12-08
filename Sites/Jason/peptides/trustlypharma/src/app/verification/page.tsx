@@ -65,6 +65,32 @@ export default function VerificationPage() {
         description:
           'Technical criteria and analytical testing standards for research peptides, including HPLC chromatography assay and electrospray mass spectrometry.',
       },
+      {
+        '@type': 'TechArticle',
+        '@id': `${pageUrl}#article`,
+        headline: 'Chemical Purity & Analytical Verification Standards',
+        description:
+          'Technical criteria and analytical testing standards for research peptides, including HPLC chromatography assay and electrospray mass spectrometry.',
+        url: pageUrl,
+        inLanguage: 'en-GB',
+        datePublished: '2026-01-15T08:00:00Z',
+        dateModified: '2026-11-20T10:30:00Z',
+        author: {
+          '@type': 'Organization',
+          name: 'Trustly Pharma Scientific Curation Team',
+          url: 'https://trustlypharma.uk/',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Trustly Pharma',
+          url: 'https://trustlypharma.uk/',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://trustlypharma.uk/icon-512x512.png',
+          },
+        },
+        mainEntityOfPage: pageUrl,
+      },
     ],
   };
 

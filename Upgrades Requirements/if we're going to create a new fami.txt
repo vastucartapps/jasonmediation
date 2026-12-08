@@ -1,0 +1,322 @@
+if we're going to create a new family mediation site, or, in fact, update an existing family mediation site, when we request AI sites like ChatGPT and Claude to go out and produce us content: how can we control what sites are cited? How can we ensure that the information provided is not the same as other family mediation sites (i.e., that we're taking sources and we're taking information from places that aren't widely used, therefore making our sites look, feel, and sound different to customers)?
+
+Yes. In fact, I think this is one of the most important changes you could make to how you create content across your family mediation websites.
+
+The problem with asking ChatGPT or Claude to simply "write a 1,000-word SEO-optimised page about family mediation" is that both systems tend to produce similar information, cover similar questions and use similar language.
+
+For example, if you ask AI to write about child arrangements mediation, you'll frequently get content discussing:
+
+    What family mediation is and how it works.
+
+    The benefits of mediation compared with court.
+
+    Mediation Information and Assessment Meetings (MIAMs).
+
+    Costs, timescales and legal requirements.
+
+    How parents can reach agreements about their children.
+
+All useful information, but much of it already appears on hundreds of UK mediation websites.
+
+What I would recommend is moving from AI-generated content to AI-assisted, source-controlled content.
+
+That means controlling what AI researches, which sources it is allowed to use, what questions it must answer, and how the finished content should be written.
+
+You can achieve this with a structured content production system that works across all your mediation websites, while allowing each brand to have its own identity.
+1. Control the sources AI is allowed to use
+
+Rather than letting ChatGPT or Claude freely search the internet, give them an approved research library.
+
+I would divide this into three levels.
+
+Source level
+	
+
+Examples
+	
+
+How AI should use them
+
+1. Essential authoritative sources
+	
+
+GOV.UK, legislation.gov.uk, Family Mediation Council, Ministry of Justice
+	
+
+Verify legal requirements, procedures and professional standards
+
+2. Specialist research sources
+	
+
+Nuffield Family Justice Observatory, Cafcass research, university studies, academic journals, ONS
+	
+
+Find less commonly discussed evidence, statistics and insights
+
+3. Original and local sources
+	
+
+Your mediators' expertise, anonymised client questions, local court information, original surveys
+	
+
+Produce distinctive explanations, examples and practical advice
+
+For instance, the Family Mediation Council publishes professional standards, including guidance relating to MIAMs and the use of AI in family mediation. This should be part of your mandatory verification library. 
+Family Mediation Council+1
+
+The critical distinction is that unusual sources are not automatically better sources. We want lesser-used credible research to generate new insights, while retaining authoritative references for legal accuracy.
+2. Give each mediation website a different editorial identity
+
+You have several family mediation brands. I would avoid making them all sound like the same organisation with different logos.
+
+For example, these are suggested editorial positions, not assessments of their current content.
+
+Website
+	
+
+Suggested editorial identity
+	
+
+Content emphasis
+
+abmediation.co.uk
+	
+
+Practical, approachable, reassuring
+	
+
+Straightforward answers and real-world scenarios
+
+ehmediation.com
+	
+
+Evidence-led and educational
+	
+
+Research, family psychology and conflict resolution
+
+barker-mediation.com
+	
+
+Professional and detailed
+	
+
+Financial mediation, process and complex arrangements
+
+familymediator.org.uk
+	
+
+Accessible consumer guidance
+	
+
+Questions, costs, decisions and next steps
+
+A page about divorce mediation could then have genuinely different value on each website.
+
+One might explain the process step by step, another examine communication challenges, and another explore financial preparation.
+
+The factual legal framework stays consistent. The perspective, supporting evidence, examples and reader experience change.
+
+This is considerably better than generating four versions of the same article and asking AI to paraphrase each one.
+3. Use a controlled research and writing workflow
+
+1. Content brief
+
+Topic, target audience, brand, location and search intent
+
+2. Source research
+
+Approved authoritative and specialist sources
+
+3. Competitor analysis
+
+Identify repetitive content and missing answers
+
+4. Original content creation
+
+Distinctive insights, verified facts and brand-specific voice
+
+5. Editorial and compliance review
+
+Check citations, legal accuracy, duplication and mediator approval
+
+6. Publish and monitor
+
+SEO, AI-search visibility, conversions and content maintenance
+
+This process can be standardised so that whoever produces your content follows exactly the same quality controls.
+4. Use a master prompt to enforce those rules
+
+Here is an example you could use immediately in ChatGPT or Claude.
+Family Mediation — Research and Content Production Instructions
+
+You are a UK family mediation researcher, editorial strategist and SEO content specialist.
+
+Your objective is to create genuinely original, evidence-led family mediation content that provides greater practical value than conventional UK mediation websites.
+Research requirements
+
+    Prioritise primary sources including legislation.gov.uk, GOV.UK, the Family Mediation Council and relevant official guidance for legal and procedural claims.
+
+    Supplement these with specialist academic research, Nuffield Family Justice Observatory publications, university research, Cafcass research and reputable peer-reviewed studies.
+
+    Search for credible, underused sources that offer useful insights beyond standard mediation explanations.
+
+    Do not use commercial family mediation competitor websites as the primary source of factual information.
+
+    Analyse competing websites separately to identify repetitive explanations, missing questions and opportunities to provide additional value.
+
+    Never invent statistics, studies, quotations, legal requirements or mediator experiences.
+
+    Provide the exact source URL, publication date where available, and supporting evidence for significant factual claims.
+
+Originality requirements
+
+    Do not imitate the structure or wording of competing mediation websites.
+
+    Do not simply paraphrase existing articles.
+
+    Find useful perspectives and practical questions that competitors have overlooked.
+
+    Incorporate verified research findings where relevant.
+
+    Use original, clearly labelled illustrative examples where they help readers understand a situation.
+
+    Do not present invented scenarios as genuine client cases.
+
+    Avoid generic AI phrases, repetitive introductions and unnecessary legal jargon.
+
+Writing requirements
+
+    Use natural, professional British English.
+
+    Write for people experiencing separation, divorce or family disputes.
+
+    Be empathetic without being patronising.
+
+    Provide direct answers before expanding into detailed explanations.
+
+    Distinguish legal requirements from recommendations and general information.
+
+    Use the brand's individual editorial voice and target audience.
+
+    Include useful questions and answers where appropriate.
+
+    Add meaningful internal links and cite external evidence where it benefits the reader.
+
+Quality control
+
+Before presenting the article:
+
+    Check every legal and statistical claim against the supplied evidence.
+
+    Identify any unsupported statements.
+
+    Explain what makes the article different from common competing content.
+
+    Identify any content that still sounds generic.
+
+    Flag any material requiring review by a qualified family mediator.
+
+    Provide a source register showing which sources support which sections.
+
+Do not begin writing the article until the research and proposed content outline have been completed.
+
+If browsing is unavailable, disclose this and request the necessary research materials rather than inventing citations.
+
+The important point is that a prompt can strongly direct source selection, but it cannot absolutely guarantee which sources an AI will retrieve. For tighter control, provide the actual approved documents or use a retrieval system restricted to your research library.
+5. Make content genuinely original using your own data
+
+This is where I believe you could achieve the greatest advantage.
+
+Imagine a page about child arrangements mediation.
+Conventional approach
+
+Child Arrangements Mediation: What You Need to Know
+
+Explains mediation, the process, the benefits and potential costs.
+
+Accurate and useful, but similar to many existing pages.
+Differentiated approach
+
+What Happens When Parents Agree on Schooling but Disagree About Weekends?
+
+Explores a specific situation, explains practical options, considers relevant child-development research and includes a mediator-reviewed illustrative example.
+
+More specific, more relatable and potentially useful for answering detailed search queries.
+
+Even better, you could ask your mediators to provide ten recurring questions they hear from clients every month.
+
+These might include disagreements about grandparents, holidays, new partners, school arrangements or one parent refusing mediation.
+
+Those questions, combined with verified research and genuine professional insight, can become material that competitors cannot easily replicate.
+
+Any client-derived information should be anonymised, used with appropriate permissions and handled in accordance with confidentiality and data-protection obligations.
+6. Measure uniqueness rather than just word count
+
+I would introduce a content quality scorecard before publishing.
+
+Content quality assessment
+
+Illustrative internal scoring framework
+60/100
+
+Needs refinement
+
+Reliable, verifiable sources
+
+3/5
+
+Original insights and practical value
+
+3/5
+
+Distinctive brand voice and angle
+
+3/5
+
+Answers real reader questions
+
+3/5
+
+SEO and AI-search readability
+
+3/5
+
+Clear citations and editorial review
+
+3/5
+
+Suggested publication threshold: 80/100, plus mandatory legal review
+
+This is a proposed internal quality measure, not a Google ranking score. A high score would not guarantee rankings or AI citations.
+
+Google explicitly encourages original research, meaningful analysis and demonstrable expertise. It also warns against producing large volumes of unoriginal pages primarily to manipulate rankings. 
+Google for Developers+1
+7. Separate content creation from getting cited by ChatGPT and Claude
+
+These are related but different objectives.
+
+For content creation: you can control the approved sources, editorial direction, research depth and verification process.
+
+For getting your own websites cited by AI search: you cannot force ChatGPT or Claude to cite your pages. However, you can improve the likelihood that your content is discoverable, useful and suitable as a reference.
+
+For your mediation sites, I would concentrate on clear answers to specific questions, crawlable pages, descriptive headings, visible mediator credentials, genuine expertise, relevant structured data and well-supported factual claims.
+
+Your llms.txt files can serve as useful supplementary site guides, but they should not be treated as a guaranteed citation or ranking mechanism.
+8. How I would implement this across your websites
+
+I would start with one brand, such as abmediation.co.uk, and build a reusable content production framework.
+
+The framework would contain a central verified legal-information library, a specialist research library, a separate brand-voice guide for each website, a competitor-content analysis process and a mandatory editorial review.
+
+Then I would test it on five important pages, comparing the results with your existing content and competing sites.
+
+For each page, I would measure whether it adds genuinely new information, answers questions more effectively and produces useful differences in organic search visibility, AI citations and enquiries.
+
+Once the process is proven, you can apply it to your other mediation brands without making them appear to be duplicates.
+
+My strongest recommendation: don't simply tell AI to use obscure sources. Give it a trusted evidence library, require it to discover information gaps, and combine that research with your mediators' original expertise. That is much harder for competitors to copy than AI-written text.
+
+One question that would determine how we build this: Do you want one master set of instructions that your team can paste into ChatGPT or Claude, or a more advanced system where AI is restricted to a pre-approved library of research websites and documents?
+
+The second option offers substantially greater control and consistency across your entire network.

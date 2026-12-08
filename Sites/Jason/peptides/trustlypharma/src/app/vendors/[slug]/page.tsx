@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${vendor.name} Analytical Profile | Trustly Pharma`,
-    description: `Analytical profile for ${vendor.name} (${vendor.domain}): quality standards, HPLC/MS verification, cold-chain packaging, and research peptide catalogue.`,
+    description: `Analytical profile for ${vendor.name}: quality standards, HPLC/MS verification, cold-chain packaging, and research peptide catalogue.`,
     alternates: {
       canonical: pageUrl,
     },

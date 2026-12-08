@@ -3,14 +3,14 @@ import type { Metadata } from 'next';
 import { ShieldCheck, Lock, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy & GDPR | Trustly Pharma',
+  title: 'Privacy Policy & GDPR Compliance | Trustly Pharma',
   description:
     'UK GDPR and Data Protection Act 2018 privacy policy for the Trustly Pharma scientific directory. Transparent data practices and researcher privacy.',
   alternates: {
     canonical: 'https://trustlypharma.uk/privacy/',
   },
   openGraph: {
-    title: 'Privacy Policy & GDPR | Trustly Pharma',
+    title: 'Privacy Policy & GDPR Compliance | Trustly Pharma',
     description:
       'UK GDPR and Data Protection Act 2018 privacy policy for the Trustly Pharma scientific directory. Transparent data practices and researcher privacy.',
     url: 'https://trustlypharma.uk/privacy/',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Privacy Policy & GDPR | Trustly Pharma',
+    title: 'Privacy Policy & GDPR Compliance | Trustly Pharma',
     description:
       'UK GDPR and Data Protection Act 2018 privacy policy for the Trustly Pharma scientific directory. Transparent data practices and researcher privacy.',
     images: ['https://trustlypharma.uk/icon-512x512.png'],

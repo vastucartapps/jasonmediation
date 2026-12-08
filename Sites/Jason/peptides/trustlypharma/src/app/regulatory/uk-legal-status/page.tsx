@@ -13,14 +13,14 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'UK Legal Status Matrix | Trustly Pharma',
+  title: 'UK Peptide Legal Status Matrix | Trustly Pharma',
   description:
     'Statutory classification matrix for 12 research peptides under UK Human Medicines Regulations 2012, Misuse of Drugs Act 1971, and WADA anti-doping codes.',
   alternates: {
     canonical: 'https://trustlypharma.uk/regulatory/uk-legal-status/',
   },
   openGraph: {
-    title: 'UK Legal Status Matrix | Trustly Pharma',
+    title: 'UK Peptide Legal Status Matrix | Trustly Pharma',
     description:
       'Statutory classification matrix for 12 research peptides under UK Human Medicines Regulations 2012, Misuse of Drugs Act 1971, and WADA anti-doping codes.',
     url: 'https://trustlypharma.uk/regulatory/uk-legal-status/',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'UK Legal Status Matrix | Trustly Pharma',
+    title: 'UK Peptide Legal Status Matrix | Trustly Pharma',
     description:
       'Statutory classification matrix for 12 research peptides under UK Human Medicines Regulations 2012, Misuse of Drugs Act 1971, and WADA anti-doping codes.',
     images: ['https://trustlypharma.uk/icon-512x512.png'],

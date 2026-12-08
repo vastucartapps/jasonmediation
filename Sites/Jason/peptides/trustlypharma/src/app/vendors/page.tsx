@@ -16,16 +16,16 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Commercial Chemical Vendors | Trustly Pharma',
+  title: 'Commercial Chemical Vendors Directory | Trustly Pharma',
   description:
-    'Directory of verified commercial chemical vendors and laboratory synthesis partners supplying research-grade peptides, solvents, and analytical accessories.',
+    'Verified commercial chemical vendors and synthesis partners supplying research-grade peptides, solvents, and analytical accessories in the UK.',
   alternates: {
     canonical: 'https://trustlypharma.uk/vendors/',
   },
   openGraph: {
-    title: 'Commercial Chemical Vendors | Trustly Pharma',
+    title: 'Commercial Chemical Vendors Directory | Trustly Pharma',
     description:
-      'Directory of verified commercial chemical vendors and laboratory synthesis partners supplying research-grade peptides, solvents, and analytical accessories.',
+      'Verified commercial chemical vendors and synthesis partners supplying research-grade peptides, solvents, and analytical accessories in the UK.',
     url: 'https://trustlypharma.uk/vendors/',
     siteName: 'Trustly Pharma',
     type: 'website',
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Commercial Chemical Vendors | Trustly Pharma',
+    title: 'Commercial Chemical Vendors Directory | Trustly Pharma',
     description:
-      'Directory of verified commercial chemical vendors and laboratory synthesis partners supplying research-grade peptides, solvents, and analytical accessories.',
+      'Verified commercial chemical vendors and synthesis partners supplying research-grade peptides, solvents, and analytical accessories in the UK.',
     images: ['https://trustlypharma.uk/icon-512x512.png'],
   },
 };

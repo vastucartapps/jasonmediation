@@ -28,7 +28,7 @@ import { constructMetadata } from '@/lib/metadata';
 export const metadata: Metadata = constructMetadata({
   title: 'UK Regulatory Hub & MHRA Compliance',
   description:
-    'Authoritative UK statutory intelligence on peptides: Human Medicines Regulations 2012 (SI 2012/1916), Misuse of Drugs Act 1971, and rolling MHRA directives.',
+    'Authoritative UK statutory intelligence on peptides: Human Medicines Regulations 2012, Misuse of Drugs Act 1971, and rolling MHRA directives.',
   path: '/regulatory/',
 });
 

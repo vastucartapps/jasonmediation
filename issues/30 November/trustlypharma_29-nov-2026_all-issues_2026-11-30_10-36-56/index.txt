@@ -1,0 +1,5 @@
+Notice-HTTP_to_HTTPS_redirect.csv
+Notice-indexable-Article_page_missing_Article_schema.csv
+Warning-3XX_redirect.csv
+Warning-Open_Graph_tags_incomplete.csv
+Warning-indexable-Title_too_long.csv

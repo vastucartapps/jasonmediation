@@ -96,6 +96,10 @@ const dirs = [
   path.join(targetDir, 'src', 'app', 'locations'),
   path.join(targetDir, 'src', 'app', 'locations', '[county]', '[town]'),
   path.join(targetDir, 'src', 'app', 'locations', '[county]', '[town]', '[service]'),
+  path.join(targetDir, 'src', 'app', 'tools'),
+  path.join(targetDir, 'src', 'app', 'tools', 'mediation-cost-calculator'),
+  path.join(targetDir, 'src', 'app', 'tools', 'home-equity-calculator'),
+  path.join(targetDir, 'src', 'app', 'tools', 'voucher-scheme-calculator'),
   path.join(targetDir, 'src', 'app', 'blog'),
   path.join(targetDir, 'src', 'app', 'blog', '[slug]'),
   path.join(targetDir, 'src', 'app', 'sitemap'),
@@ -195,7 +199,9 @@ const config: Config = {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    '../../../../packages/core/src/**/*.{js,ts,jsx,tsx}',
     '../../packages/core/src/**/*.{js,ts,jsx,tsx}',
+    './node_modules/@mediation/core/src/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
@@ -236,7 +242,7 @@ export const BRAND: BrandConfig = {
   formattedPhone: '${config.formattedPhone}',
   contactEmail: '${config.email}',
   primaryServiceArea: 'Regional Family Court Jurisdictions',
-  fmcAccreditationText: 'Family Mediation Council (FMC) Accredited Practice',
+  fmcAccreditationText: 'Mediations conducted by Family Mediation Council Accredited Mediators (FMCA)',
   leadWebhookUrl: 'https://formsubmit.co/ajax/abdf15fb72b87ae3039219a094638be0',
   counties: ${config.countyData},
   theme: {
@@ -341,11 +347,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-\`;
+`;
 fs.writeFileSync(path.join(targetDir, 'src', 'app', 'layout.tsx'), layoutTsx);
 
 // 10. src/app/contact/page.tsx
-const contactPageTsx = \`import React from 'react';
+const contactPageTsx = `import React from 'react';
 import { Metadata } from 'next';
 import { BRAND } from '../../config/brand';
 import {
@@ -435,7 +441,7 @@ export default function ContactPage() {
     </div>
   );
 }
-\`;
+`;
 fs.writeFileSync(path.join(targetDir, 'src', 'app', 'contact', 'page.tsx'), contactPageTsx);
 
 // 11. src/app/robots.txt/route.ts
@@ -483,7 +489,10 @@ export async function GET() {
     { loc: \`\${baseUrl}/contact/\`, lastmod, changefreq: 'weekly', priority: '0.9' },
     { loc: \`\${baseUrl}/privacy/\`, lastmod, changefreq: 'monthly', priority: '0.3' },
     { loc: \`\${baseUrl}/terms/\`, lastmod, changefreq: 'monthly', priority: '0.3' },
-    { loc: \`\${baseUrl}/sitemap/\`, lastmod, changefreq: 'weekly', priority: '0.5' }
+    { loc: \`\${baseUrl}/sitemap/\`, lastmod, changefreq: 'weekly', priority: '0.5' },
+    { loc: \`\${baseUrl}/tools/mediation-cost-calculator/\`, lastmod, changefreq: 'monthly', priority: '0.8' },
+    { loc: \`\${baseUrl}/tools/home-equity-calculator/\`, lastmod, changefreq: 'monthly', priority: '0.8' },
+    { loc: \`\${baseUrl}/tools/voucher-scheme-calculator/\`, lastmod, changefreq: 'monthly', priority: '0.8' }
   );
 
   CORE_SERVICES.forEach((service) => {
@@ -511,7 +520,7 @@ export async function GET() {
 
   return new NextResponse(xml, {
     headers: {
-      'Content-Type': 'application/xml',
+      'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'public, max-age=86400',
     },
   });
@@ -519,7 +528,7 @@ export async function GET() {
 `;
 fs.writeFileSync(path.join(targetDir, 'src', 'app', 'sitemap.xml', 'route.ts'), sitemapXmlTs);
 
-// 13. src/app/llms.txt/route.ts
+// 13. src/app/llms.txt/route.ts (V2 AI Search Optimized)
 const llmsTs = `import { NextResponse } from 'next/server';
 import { BRAND } from '../../config/brand';
 import { CORE_SERVICES } from '@mediation/core';
@@ -529,28 +538,64 @@ export const dynamic = 'force-static';
 export async function GET() {
   const content = \`# \${BRAND.brandName}
 > \${BRAND.tagline}
+> Last-Reviewed: 14-11-2026
 
 ## Overview & Regulatory Accreditation
 - Practice Name: \${BRAND.brandName} (\${BRAND.legalEntityName})
-- Primary URL: \${BRAND.siteUrl}/
-- Accreditation: Family Mediation Council (FMC)
-- Core Statutory Mandate: Section 10, Children and Families Act 2014 & Family Procedure Rules 2010 Part 3
-- Service Area: \${BRAND.region}
-- Telephone: \${BRAND.formattedPhone} (\${BRAND.phone})
-- Email: \${BRAND.contactEmail}
+- Primary Website: \${BRAND.siteUrl}/
+- Regulatory Standard: All mediations conducted by Family Mediation Council Accredited Mediators (FMCA). Operating strictly under the FMC Code of Conduct.
+- Statutory Framework: Family Procedure Rules 2010, Part 3 (as amended 29 April 2024) and Section 10, Children and Families Act 2014.
+- Service Area: \${BRAND.primaryServiceArea} (England & Wales jurisdiction).
+- Direct Contact Telephone: \${BRAND.formattedPhone} (\${BRAND.phone})
+- Direct Email: \${BRAND.contactEmail}
 
 ## Practice Directory & Key Portals
-- [Home](\${BRAND.siteUrl}/): FMC Accredited Family Mediation & Fast MIAM Assessments
-- [All Mediation Services](\${BRAND.siteUrl}/services/): Dispute resolution pathways
+- [Home Portal](\${BRAND.siteUrl}/): FMCA Accredited Family Mediation & Fast MIAM Assessments
+- [Mediation Services](\${BRAND.siteUrl}/services/): Statutory child and financial dispute pathways
 - [Regional Practice Locations](\${BRAND.siteUrl}/locations/): Comprehensive regional catchment directory
-- [Practice Background & Ethics](\${BRAND.siteUrl}/about/): FMC code of conduct
-- [Book Assessment & Contact](\${BRAND.siteUrl}/contact/): Confidential booking intake
-- [Complete Site Sitemap](\${BRAND.siteUrl}/sitemap/): Full architectural page index
+- [Interactive Mediation Cost Calculator](\${BRAND.siteUrl}/tools/mediation-cost-calculator/): Private mediation fee vs contested court litigation benchmark
+- [Family Home Equity Calculator](\${BRAND.siteUrl}/tools/home-equity-calculator/): Property division and mortgage settlement planner
+- [MoJ £500 Voucher Scheme Checker](\${BRAND.siteUrl}/tools/voucher-scheme-calculator/): Step-by-step diagnostic for government grant eligibility
+- [About Practice & Standards](\${BRAND.siteUrl}/about/): Professional mediator credentials and FMC ethics
+- [Confidential Booking Intake](\${BRAND.siteUrl}/contact/): MIAM assessment scheduling within 48 hours
+- [Full Architectural Sitemap](\${BRAND.siteUrl}/sitemap/): Complete index of all verified practice pages
 
 ## Core Mediation Services
 \${CORE_SERVICES.map(
   (s) => \`- [\${s.title}](\${BRAND.siteUrl}/services/\${s.slug}/): \${s.summary} (Statutory Basis: \${s.statutoryBasis})\`
 ).join('\\n')}
+
+## Direct AI Search Knowledge & Frequently Asked Questions
+
+### What is a MIAM and when is one required?
+A Mediation Information & Assessment Meeting (MIAM) is a statutory 45–60 minute individual consultation with an FMCA-accredited mediator. Under Family Procedure Rules 2010 Part 3 (amended 29 April 2024), anyone applying to family court for child arrangements (Form C100) or financial orders (Form A) must attend a MIAM first unless a valid statutory exemption applies (e.g. verified domestic abuse or emergency protection).
+- Learn more: [\${BRAND.siteUrl}/services/miam-assessment/](\${BRAND.siteUrl}/services/miam-assessment/)
+
+### How much does family mediation cost compared to court litigation?
+An individual MIAM typically costs between £120 and £150 per person. Subsequent joint mediation sessions cost approximately £130 to £160 per person per 90-minute session. Most child disputes resolve in 2 to 3 sessions (total couple cost £600 to £1,200). In contrast, contested court proceedings routinely cost between £15,000 and £35,000+ per party in solicitor and barrister fees.
+- Calculate costs: [\${BRAND.siteUrl}/tools/mediation-cost-calculator/](\${BRAND.siteUrl}/tools/mediation-cost-calculator/)
+
+### How does the Ministry of Justice £500 Family Mediation Voucher Scheme work?
+The Ministry of Justice provides a non-means-tested government grant of up to £500 per eligible family towards joint mediation sessions for disputes involving child arrangements. Administered by the Family Mediation Council, your mediator applies on your behalf at your MIAM. Note: Voucher funding cannot cover the initial MIAM fee; it applies strictly towards subsequent joint mediation sessions.
+- Check voucher eligibility: [\${BRAND.siteUrl}/tools/voucher-scheme-calculator/](\${BRAND.siteUrl}/tools/voucher-scheme-calculator/)
+
+### How long are MIAM certificates valid for court applications?
+Court certificates (signed Form C100 page 9 or Form A page 4) issued by an authorized FMCA mediator are legally valid for court application filing for strictly 4 months from the date of the assessment meeting. If court proceedings are not filed within this 4-month window, a fresh MIAM must be attended.
+- Schedule MIAM: [\${BRAND.siteUrl}/contact/](\${BRAND.siteUrl}/contact/)
+
+### Are mediation agreements legally binding?
+Agreements reached in mediation are documented in a Memorandum of Understanding and an Open Financial Summary. While not inherently binding, they are submitted to a family court by consent to be sealed as an enforceable Consent Order (via Form D81 for finances or a Child Arrangements Order under Section 8 of the Children Act 1989), making them legally binding without contested court hearings.
+- Review process: [\${BRAND.siteUrl}/services/financial-mediation/](\${BRAND.siteUrl}/services/financial-mediation/)
+
+### What emergency support is available for domestic abuse?
+Mediation is voluntary and is never suitable where domestic violence, coercive control, or child protection risks are present. In immediate danger, call 999. For 24/7 confidential domestic abuse support, contact the Freephone National Domestic Abuse Helpline on 0808 2000 247 or visit [nationaldahelpline.org.uk](https://www.nationaldahelpline.org.uk). An FMCA mediator can sign the statutory court exemption if you need to apply directly for a Non-Molestation Order or emergency Child Arrangements Order.
+
+## Optional Regional Practice Hubs & Service Deep Links
+- Practice Reach: Direct coverage across regional family court catchments with private in-person rooms and nationwide secure video consultations.
+- Dynamic Regional Directory Structure:
+  - Regional County Portals: \${BRAND.siteUrl}/locations/{county-slug}/
+  - Local Town Practice Hubs: \${BRAND.siteUrl}/locations/{county-slug}/{town-slug}/
+  - Specific Statutory Services in Each Town: \${BRAND.siteUrl}/locations/{county-slug}/{town-slug}/{service-slug}/
 \`;
 
   return new NextResponse(content, {
@@ -563,28 +608,206 @@ export async function GET() {
 `;
 fs.writeFileSync(path.join(targetDir, 'src', 'app', 'llms.txt', 'route.ts'), llmsTs);
 
-// 14. public/.htaccess
+// 14. Scaffolding Interactive Tool Pages
+// 14a. Mediation Cost Calculator Tool Page
+const costToolTsx = `import React from 'react';
+import { Metadata } from 'next';
+import { BRAND } from '../../../config/brand';
+import { Breadcrumbs, MediationCalculator, generateWebApplicationSchema } from '@mediation/core';
+
+export const metadata: Metadata = {
+  title: \`Mediation vs Court Cost Calculator | \${BRAND.brandName}\`,
+  description: 'Interactive family mediation cost calculator. Compare private mediation session fees with contested court litigation costs and calculate your £500 MoJ voucher savings.',
+  alternates: { canonical: \`\${BRAND.siteUrl}/tools/mediation-cost-calculator/\` },
+};
+
+export default function CostCalculatorPage() {
+  const breadcrumbs = [
+    { label: 'Tools & Resources', href: '/services/' },
+    { label: 'Mediation Cost Calculator', href: '/tools/mediation-cost-calculator/' },
+  ];
+
+  const appSchema = generateWebApplicationSchema(BRAND, {
+    name: 'Mediation vs Court Cost Calculator',
+    url: \`\${BRAND.siteUrl}/tools/mediation-cost-calculator/\`,
+    description: 'Calculate and compare family mediation costs against contested court litigation with MoJ voucher deductions.',
+  });
+
+  return (
+    <div className="w-full bg-white">
+      <Breadcrumbs items={breadcrumbs} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <section className="bg-slate-900 text-white py-14 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-400 block mb-2">
+              Interactive Dispute Budgeting
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">
+              Mediation vs Court Cost Calculator
+            </h1>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Model your family dispute resolution costs calmly and transparently. Compare private FMCA mediation session fees against contested court litigation, factoring in the Ministry of Justice £500 voucher grant.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <MediationCalculator brand={BRAND} brandVariant={BRAND.brandId === 'cavendish' ? 'cavendish' : 'alderton'} />
+      </section>
+    </div>
+  );
+}
+`;
+fs.writeFileSync(path.join(targetDir, 'src', 'app', 'tools', 'mediation-cost-calculator', 'page.tsx'), costToolTsx);
+
+// 14b. Home Equity Calculator Tool Page
+const equityToolTsx = `import React from 'react';
+import { Metadata } from 'next';
+import { BRAND } from '../../../config/brand';
+import { Breadcrumbs, HomeEquityCalculator, generateWebApplicationSchema } from '@mediation/core';
+
+export const metadata: Metadata = {
+  title: \`Family Home Equity Calculator | \${BRAND.brandName}\`,
+  description: 'Interactive family home equity split calculator. Calculate net property equity after mortgage redemption and selling fees, and explore separation split scenarios.',
+  alternates: { canonical: \`\${BRAND.siteUrl}/tools/home-equity-calculator/\` },
+};
+
+export default function HomeEquityPage() {
+  const breadcrumbs = [
+    { label: 'Tools & Resources', href: '/services/' },
+    { label: 'Home Equity Calculator', href: '/tools/home-equity-calculator/' },
+  ];
+
+  const appSchema = generateWebApplicationSchema(BRAND, {
+    name: 'Family Home Equity Calculator',
+    url: \`\${BRAND.siteUrl}/tools/home-equity-calculator/\`,
+    description: 'Calculate net property equity and explore division scenarios for divorce or separation financial settlements.',
+  });
+
+  return (
+    <div className="w-full bg-white">
+      <Breadcrumbs items={breadcrumbs} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <section className="bg-slate-900 text-white py-14 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-400 block mb-2">
+              Financial Separation Tool
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">
+              Family Home Equity Calculator
+            </h1>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Calculate the true net equity in your family home by deducting mortgage balances and estate agent / conveyancing costs. Explore illustrative division percentages to prepare for financial mediation.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <HomeEquityCalculator brand={BRAND} brandVariant={BRAND.brandId === 'cavendish' ? 'cavendish' : 'alderton'} />
+      </section>
+    </div>
+  );
+}
+`;
+fs.writeFileSync(path.join(targetDir, 'src', 'app', 'tools', 'home-equity-calculator', 'page.tsx'), equityToolTsx);
+
+// 14c. Voucher Scheme Diagnostic Tool Page
+const voucherToolTsx = `import React from 'react';
+import { Metadata } from 'next';
+import { BRAND } from '../../../config/brand';
+import { Breadcrumbs, VoucherEligibilityDiagnostic, generateWebApplicationSchema } from '@mediation/core';
+
+export const metadata: Metadata = {
+  title: \`£500 Family Mediation Voucher Scheme Checker | \${BRAND.brandName}\`,
+  description: 'Check if you qualify for the non-means-tested £500 Ministry of Justice Family Mediation Voucher Scheme with our instant 60-second diagnostic.',
+  alternates: { canonical: \`\${BRAND.siteUrl}/tools/voucher-scheme-calculator/\` },
+};
+
+export default function VoucherCheckerPage() {
+  const breadcrumbs = [
+    { label: 'Tools & Resources', href: '/services/' },
+    { label: 'Voucher Scheme Checker', href: '/tools/voucher-scheme-calculator/' },
+  ];
+
+  const appSchema = generateWebApplicationSchema(BRAND, {
+    name: '£500 Family Mediation Voucher Eligibility Diagnostic',
+    url: \`\${BRAND.siteUrl}/tools/voucher-scheme-calculator/\`,
+    description: 'Evaluate eligibility for the Ministry of Justice non-means-tested £500 mediation voucher grant.',
+  });
+
+  return (
+    <div className="w-full bg-white">
+      <Breadcrumbs items={breadcrumbs} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <section className="bg-slate-900 text-white py-14 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-400 block mb-2">
+              Government Grant Checker
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">
+              £500 Family Mediation Voucher Checker
+            </h1>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Find out in 60 seconds whether your family dispute qualifies for the non-means-tested £500 government contribution towards mediation costs under the Ministry of Justice scheme.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <VoucherEligibilityDiagnostic brand={BRAND} brandVariant={BRAND.brandId === 'cavendish' ? 'cavendish' : 'alderton'} />
+      </section>
+    </div>
+  );
+}
+`;
+fs.writeFileSync(path.join(targetDir, 'src', 'app', 'tools', 'voucher-scheme-calculator', 'page.tsx'), voucherToolTsx);
+
+// 15. public/.htaccess (Zero-Spam & Character Encoding Hardened)
 const htaccess = `# LiteSpeed / Apache Production Web Server Configuration
-Options -Indexes
+Options -MultiViews -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  DirectorySlash On
 
+  # 1. Block direct HTTP POST requests to static HTML endpoints (Anti-Spam Direct-POST Lock)
+  RewriteCond %{REQUEST_METHOD} POST
+  RewriteCond %{REQUEST_URI} !^/api/ [NC]
+  RewriteRule .* - [F,L]
+
+  # 2. Redirect raw RSC flight text files to canonical HTML directory
+  RewriteCond %{REQUEST_URI} !^/(robots|llms|llms-full|.*\\.well-known.*)\\.txt$ [NC]
+  RewriteCond %{REQUEST_URI} ^(.*)/index\\.txt$ [NC]
+  RewriteRule ^(.*)/index\\.txt$ $1/ [R=301,L]
+
+  # 3. Strip .html extension
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\\s([^.]+)\\.html [NC]
+  RewriteRule ^ %1 [R=301,L]
+
+  # 4. Redirect non-trailing-slash directories
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !(.[a-zA-Z0-9]{1,5}|/)$
+  RewriteRule ^(.*)$ $1/ [R=301,L]
+
+  # 5. Serve index.html for directories
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.*)$ $1/index.html [L]
-
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
-  RewriteRule ^(.*)/?$ $1/index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
-  <FilesMatch "\\.(html|txt)$">
+  <FilesMatch "\\.(html)$">
+    Header set Content-Type "text/html; charset=utf-8"
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\\.(txt)$">
+    Header set Content-Type "text/plain; charset=utf-8"
     Header set Cache-Control "no-cache, no-store, must-revalidate"
   </FilesMatch>
   <FilesMatch "\\.(js|css|webp|png|jpg|jpeg|svg|woff2)$">
@@ -593,6 +816,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 `;
 fs.writeFileSync(path.join(targetDir, 'public', '.htaccess'), htaccess);
+
 
 console.log(`[SUCCESS] Scaffolded new site: ${config.name}`);
 console.log(`Directory: ${targetDir}`);

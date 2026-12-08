@@ -1,0 +1,59 @@
+I've reviewed your uploaded llms.txt file for Cavendish Family Mediation, specifically for optimisation for ChatGPT, Claude, Perplexity, Gemini and other AI search engines.
+
+Overall, it's a strong starting point, but I would make several changes before publishing it.
+My assessment: 7.5/10
+Good foundation
+
+
+
+Editorial assessment of the file's structure and usefulness, not a measured AI visibility score.
+What you've done well
+- Clear business identity: The practice name, website, telephone number and email are provided.
+- Strong service descriptions: MIAMs, child arrangements, financial mediation and all-issues mediation are clearly identified.
+- Geographical targeting: You have 12 principal locations covering Suffolk, Essex, Kent and Sussex.
+- Deep links: The file includes 48 location-specific service URLs, helping AI systems discover relevant pages.
+- Knowledge content: Eight articles address specific questions people may ask AI assistants, particularly around divorce finances, pensions and child arrangements.
+What I would improve
+Priority	Issue	Recommendation
+High	Repetitive location descriptions	Replace generic descriptions with concise, genuinely useful local information
+High	Legal and accreditation claims	Verify FMC status, individual credentials and legal statements
+High	Character encoding errors	Correct Â£500, Â£120 and corrupted apostrophes
+Medium	No AI-friendly FAQ section	Add direct answers to common mediation questions
+Medium	No clear update date	Add a last-reviewed date and maintain it
+Medium	Excessive deep-link repetition	Group links by region and service, prioritising useful pages
+
+Three particularly important issues
+1. Legal accuracy and trust
+
+Your file describes MIAMs as mandatory assessments and makes statements about certificate validity, fees and turnaround times. These need careful checking. MIAM requirements have exemptions, and attending a MIAM is not the same as being required to mediate.
+
+Also, FMC accreditation should be attributed accurately to the individual mediators where applicable, rather than assuming the organisation itself holds that status.
+
+2. Repetition across 48 service URLs
+
+Nearly every local service description uses the same phrase, substituting the town and service name.
+
+This is understandable for a directory, but it adds little distinctive information. I would retain the links while making the descriptions more useful and avoiding claims that imply a physical office in every location unless one exists.
+
+3. Optimisation for AI answers, not just discovery
+
+I would add a concise section answering questions such as:
+- What is a MIAM and when is one required?
+- How much does family mediation cost?
+- Can mediation help with child arrangements?
+- Can unmarried couples use family mediation?
+- Is online mediation available?
+- How does the Family Mediation Voucher Scheme work?
+Each answer should be factual, approximately 40–70 words, and link to a relevant page on the website.
+Will this help you get cited by AI?
+Potentially, but there is an important distinction.
+
+An llms.txt file can make your website easier for systems that choose to read it to understand. However, there is no established evidence that publishing llms.txt alone improves rankings or citation frequency across ChatGPT, Claude, Gemini or Perplexity.
+
+Your strongest opportunities are the underlying website content, independently verifiable mediator credentials, clear service information, relevant local pages, structured data and useful answers to genuine user questions.
+My recommendation
+I would retain the overall structure but produce a version 2 with verified legal information, fewer repetitive descriptions, clearer geographical coverage and an FAQ section written specifically for AI answer retrieval.
+
+I would also check that every linked page exists, is indexable and provides meaningful content. That is particularly important given the number of location/service combinations in your file.
+
+One question: Are all 12 locations genuine physical mediation offices, or are they areas you cover through online mediation and appointments? This would materially change how I optimise the location descriptions and avoid misleading geographical claims.

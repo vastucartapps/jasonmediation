@@ -1,0 +1,15 @@
+Error-5XX_page-links.csv
+Error-5XX_page.csv
+Error-5XX_page_in_sitemap.csv
+Error-JavaScript_broken-links.csv
+Error-JavaScript_broken.csv
+Error-Page_has_broken_JavaScript-links.csv
+Error-Page_has_broken_JavaScript.csv
+Notice-Changed_pages_not_submitted_to_IndexNow.csv
+Notice-HTTP_to_HTTPS_redirect.csv
+Notice-Indexable_page_became_non-indexable.csv
+Notice-indexable-Page_has_only_one_dofollow_incoming_internal_link-links.csv
+Notice-indexable-Page_has_only_one_dofollow_incoming_internal_link.csv
+Warning-3XX_redirect.csv
+Warning-Slow_page.csv
+Warning-indexable-Slow_server_response_for_AI_crawlers.csv

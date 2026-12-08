@@ -1,3 +1,5 @@
+import { FLOWCMD_CONTACT } from './flowcmd-contact.generated'
+
 export interface NavItem {
   label: string;
   href: string;
@@ -15,7 +17,7 @@ export const SITE_METADATA = {
   region: 'United Kingdom',
   operatingHours: 'Monday – Friday, 08:30 – 17:30 GMT',
   laboratoryStandards: 'MHRA Compliance, Human Medicines Regulations 2012, Analytical Laboratory In Vitro Use Only',
-  contactEmail: 'enquiries@peptides-uk.org',
+  contactEmail: FLOWCMD_CONTACT.contactEmail,
   regulatoryBadge: 'UK Academic & Analytical Research Chemical Registry',
 };
 
@@ -27,6 +29,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Vial & Reagent Formats', href: '/formats/' },
   { label: 'Assay Standards', href: '/verification/' },
   { label: 'UK Regulatory Hub', href: '/regulatory/' },
+  { label: 'Contact Desk', href: '/contact/' },
 ];
 
 export const FOOTER_SECTIONS = [
@@ -73,6 +76,7 @@ export const FOOTER_SECTIONS = [
       { label: 'Misuse of Drugs Act 1971 Status', href: '/regulatory/uk-legal-status/' },
       { label: 'HPLC & MS Analytical Verification', href: '/verification/' },
       { label: 'Laboratory Safety Standards', href: '/safety/' },
+      { label: 'Contact Editorial Desk & Errata', href: '/contact/' },
       { label: 'Visual HTML Sitemap', href: '/sitemap/' },
       { label: 'LLMs Discovery Manifesto', href: '/llms.txt' },
     ],

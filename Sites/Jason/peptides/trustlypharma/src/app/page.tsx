@@ -12,7 +12,7 @@ import { FreshnessStamp } from '../components/FreshnessStamp';
 import { GovernanceBlock } from '../components/GovernanceBlock';
 
 export const metadata: Metadata = {
-  title: 'Trustly Pharma | UK & International Peptide Index & Chemical Encyclopedia',
+  title: 'Trustly Pharma | UK Peptide Index & Encyclopedia',
   description:
     'Curated PubChem molecular profiles, verified laboratory standards, and independent vendor directories for synthetic peptide research.',
   alternates: {
