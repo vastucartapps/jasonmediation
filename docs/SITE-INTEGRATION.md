@@ -224,6 +224,36 @@ these `/api/public/*` endpoints (send a real browser-like UA, not just for this
 script — the same 403 will hit **any** third-party server-side integration, not just
 this one).
 
+## robots.txt / llms.txt
+
+A Site's SEO tab in FlowCMD can hold custom `robotsTxt`/`llmsTxt` content, exposed on
+the same public endpoint contact info already uses:
+
+```
+GET /api/public/site-info?domain=example.com
+```
+
+```json
+{"found": true, "phone": "...", "contactEmail": "...", "robotsTxt": "...", "llmsTxt": "..."}
+```
+
+Both fields are blank by default, meaning "leave this site's own default file alone" —
+they're only present in the response when FlowCMD actually has content configured.
+
+**For a live Next.js server:** serve them from a route handler (`src/app/robots.txt/
+route.ts`, `src/app/llms.txt/route.ts`) that fetches `/api/public/site-info` and falls
+back to the site's own static default when the field is absent — same fail-open shape
+as the redirect proxy above.
+
+**For a statically-exported site already in `ops/vps-sync/flowcmd-sync.py`'s
+`BUILD_SITES` list** (currently only `peptides-uk.org`): already fully wired, no
+per-site code needed. The sync script writes `robots.txt`/`llms.txt` straight into the
+deployed static root whenever either field changes, and always reapplies them right
+after any contact-info-triggered rebuild (a plain `rsync --delete` would otherwise wipe
+them). A site that's only in `REDIRECT_ONLY_SITES` (currently `trustlypharma.uk`) has
+no known deploy path recorded in that script, so this isn't available for it yet —
+see `ops/vps-sync/README.md`.
+
 ## Analytics (traffic tracking)
 
 Live today. One aggregated daily counter per site — no per-visitor tracking, no
@@ -333,6 +363,45 @@ reference that everywhere the host is needed: the banner script `src`, the Leads
 `FLOWCMD_LEADS_ENDPOINT` as a literal string in their contact page source — this is a
 known, flagged violation of this rule, to fix the next time either site's contact page
 is touched, not urgent enough on its own to justify a standalone deploy.
+
+## Changing the FlowCMD host (domain swap plan)
+
+`swanmediation.online` is a **temporary testing domain only**. FlowCMD will move to a
+real production domain before full rollout, and may move again after that. This is the
+complete checklist for that swap — nothing above assumes the domain is permanent, but
+this section is where every place it's actually written down lives, so the swap is a
+known, bounded list rather than a search-and-hope.
+
+1. **`NEXT_PUBLIC_SERVER_URL`** in the VPS `.env` — used to build invite-email links.
+   Update to the new `https://` origin and redeploy (`docker compose up -d
+   --force-recreate app` is enough; no rebuild needed for an env-only change).
+2. **Nginx `server_name` + TLS cert** — the vhost currently matches
+   `swanmediation.online www.swanmediation.online *.swanmediation.online`. Add the new
+   domain's server block (or rename this one) and run Certbot for it before cutting
+   DNS over, so the cert is ready the moment traffic arrives.
+3. **DNS** — point the new domain's A/AAAA record at the Client VPS
+   (129.121.94.176). Do this last, after steps 1–2 are confirmed working by IP/Host
+   header, to avoid a window where the new domain resolves but nothing is configured
+   for it yet.
+4. **Every bound site's `cmd-banner.js` script tag** — each real site currently points
+   this at `https://swanmediation.online/cmd-banner.js` (or proxies it, per the
+   "recommended" pattern above). This is the one piece that lives outside this repo
+   entirely, on each site's own codebase — it must be updated per-site, it will not
+   follow automatically. This is exactly the scenario the "No hardcoding" rule below
+   exists for: a site built against an env var needs one value changed; a site that
+   hardcoded the literal needs a code change and redeploy.
+5. **`FLOWCMD_LEADS_ENDPOINT`** — already flagged below as hardcoded on
+   `peptides-uk.org`/`trustlypharma.uk` instead of env-var-driven. A domain swap is the
+   second reason (after the original rule violation) to fix this on both sites rather
+   than let it compound.
+6. **Error tracking (`GLITCHTIP_DSN`)** — currently ingests at
+   `errors.swanmediation.online`, a separate self-hosted service from FlowCMD itself.
+   Confirm whether this moves with FlowCMD's domain or stays independent before
+   assuming either way.
+
+**Until all of the above is intentionally done, keep building and testing against
+`swanmediation.online` as normal** — every doc section above is accurate for it today,
+and nothing about the eventual domain swap blocks binding real sites to it now.
 
 ## Outstanding work on existing sites (as of 2026-12-09)
 
