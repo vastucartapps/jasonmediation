@@ -141,9 +141,13 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col font-sans bg-[#FAF9F5] text-stone-900 antialiased selection:bg-emerald-100 selection:text-emerald-900 pb-16 md:pb-0">
         <Header brand={CAVENDISH_BRAND} brandVariant="cavendish" />
         <main className="flex-grow">{children}</main>
+        <div id="cmd-banner-slot" />
         <Footer brand={CAVENDISH_BRAND} brandVariant="cavendish" />
         <MobileStickyBar brand={CAVENDISH_BRAND} brandVariant="cavendish" />
         <CookieConsentBanner privacyHref="/privacy/" brandPrimaryColor={CAVENDISH_BRAND.theme.primaryHex} />
+        {process.env.NEXT_PUBLIC_FLOWCMD_HOST && (
+          <script src={`${process.env.NEXT_PUBLIC_FLOWCMD_HOST.replace(/\/$/, '')}/cmd-banner.js`} defer />
+        )}
       </body>
     </html>
   );

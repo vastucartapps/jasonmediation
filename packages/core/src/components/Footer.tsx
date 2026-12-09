@@ -106,13 +106,14 @@ export const Footer: React.FC<FooterProps> = ({ brand, brandVariant = 'alderton'
                   className="text-slate-300 hover:text-white transition select-all"
                   title="Contact our connecting desk"
                 >
-                  <span dangerouslySetInnerHTML={{ __html: `<!--email_off-->${brand.contactEmail}<!--/email_off-->` }} />
+                  <span data-cmd-contact="contactEmail" dangerouslySetInnerHTML={{ __html: `<!--email_off-->${brand.contactEmail}<!--/email_off-->` }} />
                 </Link>
               </div>
               <div className="flex items-center gap-2.5 pt-1">
                 <PhoneCallIcon className="w-4 h-4 text-amber-400 shrink-0" />
                 <a
                   href={`tel:${brand.phone}`}
+                  data-cmd-contact="phone"
                   className="text-sm font-bold text-amber-300 hover:text-amber-200 transition tracking-wide"
                 >
                   {brand.formattedPhone}

@@ -44,7 +44,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ brand, brandVa
           aria-label={`Call ${brand.brandName} Team`}
         >
           <PhoneCallIcon className="w-4 h-4 text-amber-400 flex-shrink-0" />
-          <span className="whitespace-nowrap font-bold tracking-tight">{brand.formattedPhone}</span>
+          <span data-cmd-contact="phone" className="whitespace-nowrap font-bold tracking-tight">{brand.formattedPhone}</span>
         </a>
 
         {/* Book Consultation Button */}

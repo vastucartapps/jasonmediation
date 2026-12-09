@@ -53,7 +53,14 @@ export function Footer() {
             </p>
             <div className="pt-2 text-xs font-mono text-zinc-300">
               Registered Laboratory Desk<br />
-              London &bull; Cambridge &bull; Oxford
+              London &bull; Cambridge &bull; Oxford<br />
+              <a
+                href={`mailto:${SITE_METADATA.contactEmail}`}
+                data-cmd-contact="contactEmail"
+                className="inline-block mt-1.5 text-orange-300 hover:text-orange-200 underline underline-offset-2 transition-colors"
+              >
+                {SITE_METADATA.contactEmail}
+              </a>
             </div>
           </div>
 

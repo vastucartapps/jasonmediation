@@ -157,6 +157,13 @@ export function Footer() {
             <Link href="/contact/" className="hover:text-slate-300 transition-colors">
               Institutional Contact
             </Link>
+            <a
+              href="mailto:curation@trustlypharma.uk"
+              data-cmd-contact="contactEmail"
+              className="hover:text-sky-300 transition-colors"
+            >
+              curation@trustlypharma.uk
+            </a>
             <Link href="/safety/" className="hover:text-slate-300 transition-colors">
               Research Safety
             </Link>

@@ -66,7 +66,14 @@ export function Footer() {
           <div>
             <span className="text-slate-200 font-bold">Verified UK Commercial Partners:</span> PharmaGrade Store &middot; Direct Peptides &middot; Direct Sarms &middot; Peptide Works &middot; PharmaLab Global
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={`mailto:${SITE_METADATA.contactEmail}`}
+              data-cmd-contact="contactEmail"
+              className="text-slate-200 hover:text-emerald-400 transition-colors"
+            >
+              {SITE_METADATA.contactEmail}
+            </a>
             <Link href="/vendors/" className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2">
               Compare All 5 Suppliers →
             </Link>

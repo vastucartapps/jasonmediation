@@ -32,6 +32,9 @@ interface FormState {
   confirmAcademic: boolean;
 }
 
+const FLOWCMD_HOST = (process.env.NEXT_PUBLIC_FLOWCMD_HOST ?? '').replace(/\/$/, '');
+const FLOWCMD_LEADS_ENDPOINT = FLOWCMD_HOST ? `${FLOWCMD_HOST}/api/public/leads/submit` : '';
+
 const INQUIRY_TYPES = [
   { value: 'errata', label: 'Chemical Data / CAS / Sequence Errata' },
   { value: 'citation', label: 'Peer-Reviewed PubMed Citation Addition' },
@@ -58,7 +61,7 @@ export default function ContactPage() {
   const [error, setError] = useState<string | null>(null);
   const [ticketId, setTicketId] = useState<string>('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -87,13 +90,45 @@ export default function ContactPage() {
 
     setSubmitting(true);
 
-    // Simulate instant ticket dispatch
-    setTimeout(() => {
-      const generatedId = `PUK-${Math.floor(100000 + Math.random() * 900000)}`;
+    const inquiryLabel = INQUIRY_TYPES.find((t) => t.value === form.inquiryType)?.label ?? form.inquiryType;
+    const composedMessage = [
+      `Subject: ${form.subject}`,
+      `Inquiry category: ${inquiryLabel}`,
+      `Institution: ${form.institution}`,
+      form.citationUrl ? `Supporting URL/DOI/PMID: ${form.citationUrl}` : null,
+      '',
+      form.message,
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
+
+    try {
+      if (!FLOWCMD_LEADS_ENDPOINT) {
+        throw new Error('Leads endpoint unconfigured');
+      }
+      const res = await fetch(FLOWCMD_LEADS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          domain: SITE_METADATA.domain,
+          name: form.fullName.trim(),
+          email: form.email.trim(),
+          message: composedMessage,
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error(`Submission failed (${res.status})`);
+      }
+
+      const generatedId = `AAS-${Math.floor(100000 + Math.random() * 900000)}`;
       setTicketId(generatedId);
-      setSubmitting(false);
       setSubmitted(true);
-    }, 600);
+    } catch {
+      setError(`Could not send your inquiry just now - please try again, or email us directly at ${SITE_METADATA.contactEmail}.`);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetForm = () => {

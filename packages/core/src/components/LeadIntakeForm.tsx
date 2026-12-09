@@ -142,6 +142,20 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
       _blacklist: 'http,https,www,.xyz,.ru,casino,crypto,bitcoin,旺商聊,guest post,backlink,seo,marketing proposal,leads,traffic,Soukup,Priscilla',
     };
 
+    const flowCmdHost = (process.env.NEXT_PUBLIC_FLOWCMD_HOST ?? '').replace(/\/$/, '');
+    const flowCmdDomain = typeof window !== 'undefined' ? window.location.hostname.replace(/^www\./, '') : '';
+    const flowCmdMessage = [
+      `Brand: ${brandName}`,
+      `Service: ${formData.service}`,
+      `Town / Catchment: ${formData.town || 'General Catchment'}`,
+      `Preferred Window: ${formData.preferredTime}`,
+      `Phone: ${formData.phone}`,
+      formData.notes ? `Notes: ${formData.notes}` : null,
+      typeof window !== 'undefined' ? `Page URL: ${window.location.href}` : null,
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
+
     try {
       // Dispatch custom events for Matomo and GA4 / GTM
       trackMatomoEvent('Leads', 'Lead Intake Form Submitted', formData.service);
@@ -157,14 +171,39 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
         });
       }
 
-      await fetch(targetUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify(payload),
-      });
+      let deliveredViaFlowCmd = false;
+      if (flowCmdHost && flowCmdDomain) {
+        try {
+          const flowRes = await fetch(`${flowCmdHost}/api/public/leads/submit`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: JSON.stringify({
+              domain: flowCmdDomain,
+              name: formData.fullName.trim(),
+              email: formData.email.trim(),
+              phone: formData.phone.trim(),
+              message: flowCmdMessage,
+            }),
+          });
+          deliveredViaFlowCmd = flowRes.ok;
+        } catch {
+          deliveredViaFlowCmd = false;
+        }
+      }
+
+      if (!deliveredViaFlowCmd) {
+        await fetch(targetUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+      }
 
       setSubmitted(true);
     } catch (err) {

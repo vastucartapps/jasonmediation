@@ -137,10 +137,14 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#02102b] text-slate-100 flex flex-col antialiased selection:bg-amber-400 selection:text-slate-950 pb-16 lg:pb-0">
         <Header />
         <main className="flex-1">{children}</main>
+        <div id="cmd-banner-slot" />
         <Footer />
         <CookieBanner />
         <MobileTrustBar />
         <MatomoTracker />
+        {process.env.NEXT_PUBLIC_FLOWCMD_HOST && (
+          <script src={`${process.env.NEXT_PUBLIC_FLOWCMD_HOST.replace(/\/$/, '')}/cmd-banner.js`} defer />
+        )}
       </body>
     </html>
   );

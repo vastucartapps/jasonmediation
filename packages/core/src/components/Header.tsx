@@ -149,7 +149,7 @@ export const Header: React.FC<HeaderProps> = ({ brand, brandVariant = 'alderton'
                 >
                   <PhoneCallIcon className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-xs sm:text-[13px] font-bold text-amber-300 tracking-wide">
+                <span data-cmd-contact="phone" className="text-xs sm:text-[13px] font-bold text-amber-300 tracking-wide">
                   {brand.formattedPhone}
                 </span>
               </a>
@@ -257,7 +257,7 @@ export const Header: React.FC<HeaderProps> = ({ brand, brandVariant = 'alderton'
               }`}
             >
               <PhoneCallIcon className="w-4 h-4 text-amber-400 shrink-0" />
-              <span className="whitespace-nowrap tracking-wide">{brand.formattedPhone}</span>
+              <span data-cmd-contact="phone" className="whitespace-nowrap tracking-wide">{brand.formattedPhone}</span>
             </a>
             <Link
               href="/contact/"

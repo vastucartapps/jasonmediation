@@ -6,7 +6,7 @@ Usage:
   python3 scripts/vps/rollback_site.py --site aldertonfamilymediation --verify-integrity
   python3 scripts/vps/rollback_site.py --site aldertonfamilymediation [--to <release_id>]
 """
-import argparse, json, ssl, urllib.error, urllib.request
+import argparse, json, os, ssl, urllib.error, urllib.request
 from pathlib import Path
 import paramiko
 
@@ -45,7 +45,16 @@ def main():
     creds = json.loads((ROOT / '.secrets/client_vps.json').read_text())
     ssh = paramiko.SSHClient()
     ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    ssh.connect(creds['host'], port=creds['port'], username=creds['user'], password=creds['pass'], timeout=15)
+    connect_kwargs = {
+        'port': creds['port'],
+        'username': creds['user'],
+        'timeout': 15,
+    }
+    if creds.get('keyFile'):
+        connect_kwargs['key_filename'] = os.path.expanduser(creds['keyFile'])
+    if creds.get('pass'):
+        connect_kwargs['password'] = creds['pass']
+    ssh.connect(creds['host'], **connect_kwargs)
 
     failures = 0
     for site in targets:

@@ -141,9 +141,13 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col font-sans bg-white text-slate-900 antialiased selection:bg-amber-100 selection:text-amber-900 pb-16 md:pb-0">
         <Header brand={ALDERTON_BRAND} brandVariant="alderton" />
         <main className="flex-grow">{children}</main>
+        <div id="cmd-banner-slot" />
         <Footer brand={ALDERTON_BRAND} brandVariant="alderton" />
         <MobileStickyBar brand={ALDERTON_BRAND} brandVariant="alderton" />
         <CookieConsentBanner privacyHref="/privacy/" brandPrimaryColor={ALDERTON_BRAND.theme.primaryHex} />
+        {process.env.NEXT_PUBLIC_FLOWCMD_HOST && (
+          <script src={`${process.env.NEXT_PUBLIC_FLOWCMD_HOST.replace(/\/$/, '')}/cmd-banner.js`} defer />
+        )}
       </body>
     </html>
   );

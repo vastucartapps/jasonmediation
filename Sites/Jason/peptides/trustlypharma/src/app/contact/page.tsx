@@ -29,7 +29,8 @@ interface FormState {
   confirmAcademic: boolean;
 }
 
-const FLOWCMD_LEADS_ENDPOINT = 'https://swanmediation.online/api/public/leads/submit';
+const FLOWCMD_HOST = (process.env.NEXT_PUBLIC_FLOWCMD_HOST ?? '').replace(/\/$/, '');
+const FLOWCMD_LEADS_ENDPOINT = FLOWCMD_HOST ? `${FLOWCMD_HOST}/api/public/leads/submit` : '';
 const SITE_DOMAIN = 'trustlypharma.uk';
 
 const INQUIRY_TYPES = [
@@ -92,6 +93,9 @@ export default function ContactPage() {
       .join('\n');
 
     try {
+      if (!FLOWCMD_LEADS_ENDPOINT) {
+        throw new Error('Leads endpoint unconfigured');
+      }
       const res = await fetch(FLOWCMD_LEADS_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
