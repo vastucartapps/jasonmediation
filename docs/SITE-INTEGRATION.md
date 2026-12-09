@@ -204,15 +204,31 @@ save time (`;`, `$`, quotes, braces, `#` — see `SAFE_VALUE_PATTERN` in
 rule plus a strict allow-list for `statusCode` right before writing — never trust a
 single upstream validation layer when the output lands in a live server config.
 
-**Current status, honestly: this is built and live**, for both static-site redirects
-and static-site contact-info sync. The actual script is `ops/vps-sync/flowcmd-sync.py`
-in this repo, deployed on the Client VPS at `/srv/cmd/sync/flowcmd-sync.py`, run by
-cron every 3 minutes (`/etc/cron.d/flowcmd-sync`, logs to
-`/var/log/flowcmd-sync.log`). It's idempotent and fail-open (a fetch error or build
-failure for one site just skips that site that run, logged to stderr, and never
-touches anything). Currently wired for `peptides-uk.org` (redirects + contact-info
-rebuild) and `trustlypharma.uk` (redirects only — it has no contact info field in its
-codebase). The staged `aldertonfamilymediation`/`cavendishfamilymediation` copies on
+**Current status, honestly: this is built and live**, for static-site redirects,
+static-site robots.txt/llms.txt, and the contact-info generated file. The actual
+script is `ops/vps-sync/flowcmd-sync.py` in this repo, deployed on the Client VPS at
+`/srv/cmd/sync/flowcmd-sync.py`, run by cron every 3 minutes (`/etc/cron.d/flowcmd-sync`,
+logs to `/var/log/flowcmd-sync.log`). It's idempotent and fail-open (a fetch error for
+one site just skips that site that run, logged to stderr, and never touches anything).
+Currently wired for `peptides-uk.org` (redirects + robots.txt/llms.txt + the contact-info
+generated file) and `trustlypharma.uk` (redirects only — it has no contact info field in
+its codebase).
+
+**2026-12-09 correction:** this script used to also run `npm run build` + `rsync -a
+--delete` straight into the live root after a contact-info change — removed once
+`peptides-uk.org`'s real deploy moved to a separate, external pipeline (timestamped
+releases under `/var/www/sites/peptides-uk/releases/`, `current/` symlink-swapped
+onto the live one) this script has no visibility into; running our own build in its
+source checkout, or `rsync --delete`-ing straight into whatever release `current`
+points at, would race that pipeline. The generated contact file is still written (to
+`src_dir`, for that pipeline's own next build to pick up), and robots.txt/llms.txt are
+still written straight into `deploy_dir` (the live root, reached through the `current`
+symlink) every run — those two never depended on `rebuild_and_deploy` conceptually,
+they just hadn't been separated from it yet. If a future `BUILD_SITES` entry is a site
+with no such external pipeline of its own, it would need an explicit rebuild+deploy
+step again — don't assume this script still has one.
+
+The staged `aldertonfamilymediation`/`cavendishfamilymediation` copies on
 the same VPS are deliberately **not** in this script yet — their production DNS still
 points at cPanel/FTPS shared hosting, not this VPS; wiring them in before the DNS
 cutover would sync a site nobody is actually looking at. See
@@ -246,11 +262,13 @@ back to the site's own static default when the field is absent — same fail-ope
 as the redirect proxy above.
 
 **For a statically-exported site already in `ops/vps-sync/flowcmd-sync.py`'s
-`BUILD_SITES` list** (currently only `peptides-uk.org`): already fully wired, no
-per-site code needed. The sync script writes `robots.txt`/`llms.txt` straight into the
-deployed static root whenever either field changes, and always reapplies them right
-after any contact-info-triggered rebuild (a plain `rsync --delete` would otherwise wipe
-them). A site that's only in `REDIRECT_ONLY_SITES` (currently `trustlypharma.uk`) has
+`BUILD_SITES` list** (currently only `peptides-uk.org`): already fully wired and
+confirmed live (2026-12-09), no per-site code needed. The sync script writes
+`robots.txt`/`llms.txt` straight into the deployed static root (`deploy_dir`) on
+every run, unconditionally — not gated on a changed-since-last-sync check, since
+nothing left in this script rebuilds the site afterward to reapply them; each write
+is skipped (and logged nowhere) when the file already matches, so a no-op run stays
+quiet. A site that's only in `REDIRECT_ONLY_SITES` (currently `trustlypharma.uk`) has
 no known deploy path recorded in that script, so this isn't available for it yet —
 see `ops/vps-sync/README.md`.
 
