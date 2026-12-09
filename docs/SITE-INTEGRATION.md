@@ -322,6 +322,36 @@ from "What's live today" above added to its page template — so Banners and Ana
 are fully built and live-capable, but not yet switched on for either site. Adding that
 one line is all that remains.
 
+## No hardcoding: use an env var, not a literal, for the FlowCMD host
+
+Every example above shows `https://swanmediation.online` as a literal for clarity, but
+a real site's own source should never bake that string in directly — if FlowCMD ever
+moves host, every site needs a code change and redeploy instead of one config update.
+Define it once per site as a build-time env var (e.g. `NEXT_PUBLIC_FLOWCMD_HOST`) and
+reference that everywhere the host is needed: the banner script `src`, the Leads
+`fetch` URL, anything else. `peptides-uk.org` and `trustlypharma.uk` currently hardcode
+`FLOWCMD_LEADS_ENDPOINT` as a literal string in their contact page source — this is a
+known, flagged violation of this rule, to fix the next time either site's contact page
+is touched, not urgent enough on its own to justify a standalone deploy.
+
+## Outstanding work on existing sites (as of 2026-12-09)
+
+For whoever is picking up `peptides-uk.org` / `trustlypharma.uk` next, in priority
+order:
+
+1. **Add the `cmd-banner.js` script tag** (see "What's live today" above) to both
+   sites' base layout. This alone turns on Banners and Analytics for both — nothing
+   else is required for either feature.
+2. **Add `data-cmd-contact="phone"` / `data-cmd-contact="contactEmail"`** to real
+   elements on both sites, with real fallback content, if/where a phone number or
+   contact email should appear. Neither site has any of these yet, so even once the
+   script is installed, there is nothing yet for it to fill in.
+3. **Replace the hardcoded `FLOWCMD_LEADS_ENDPOINT` literal** in both sites' contact
+   page with an env-var-driven value, per the rule above.
+
+None of this is being done from the FlowCMD side — this file is the complete, current
+spec for it, kept in sync here specifically so it can be picked up independently.
+
 ## Summary for a coding agent building a brand-new site today
 
 1. Add the `cmd-banner.js` script tag to the base layout, before `</body>`.
@@ -332,3 +362,8 @@ one line is all that remains.
    `data-cmd-contact="contactEmail"` to those elements, with real fallback content.
 4. Tell whoever owns FlowCMD the site's exact domain so a Site record can be created
    for it. Until that Site record exists, the script is inert and harmless.
+5. Analytics requires no extra work beyond step 1 — the same script tag reports page
+   views and phone-link clicks automatically.
+6. If this site has a real contact form, wire its submit handler to
+   `POST /api/public/leads/submit` (see "Leads" above) instead of any placeholder
+   success simulation, and ask FlowCMD's owner to set a Lead email on the Site.
