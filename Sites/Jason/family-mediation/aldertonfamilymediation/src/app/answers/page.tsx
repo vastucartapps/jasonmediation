@@ -17,7 +17,10 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESC,
     url: `${ALDERTON_BRAND.siteUrl}/answers/`,
-    type: 'website',
+    type: 'article',
+    publishedTime: '2026-12-07T09:00:00+00:00',
+    modifiedTime: '2026-12-11T09:00:00+00:00',
+    authors: [ALDERTON_BRAND.brandName],
     images: [
       {
         url: `${ALDERTON_BRAND.siteUrl}/images/hero-mediation.webp`,

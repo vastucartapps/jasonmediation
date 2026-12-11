@@ -113,7 +113,7 @@ export default function HomePage() {
                   className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 text-amber-300 font-bold text-sm transition shadow-sm whitespace-nowrap"
                 >
                   <PhoneCallIcon className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span className="whitespace-nowrap tracking-wide">{ALDERTON_BRAND.formattedPhone}</span>
+                  <span data-cmd-contact="phone" className="whitespace-nowrap tracking-wide">{ALDERTON_BRAND.formattedPhone}</span>
                 </a>
               </div>
             </div>
@@ -421,7 +421,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-sm border-2 border-slate-700 transition shadow-sm whitespace-nowrap"
             >
               <PhoneCallIcon className="w-4 h-4 text-amber-400 flex-shrink-0" />
-              <span className="whitespace-nowrap tracking-wide">{ALDERTON_BRAND.formattedPhone}</span>
+              <span data-cmd-contact="phone" className="whitespace-nowrap tracking-wide">{ALDERTON_BRAND.formattedPhone}</span>
             </a>
           </div>
         </div>

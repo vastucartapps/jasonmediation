@@ -194,7 +194,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                 className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs border border-slate-300 transition whitespace-nowrap text-center w-full sm:w-auto"
               >
                 <PhoneCallIcon className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                <span>{brand.formattedPhone}</span>
+                <span data-cmd-contact="phone">{brand.formattedPhone}</span>
               </a>
             </div>
           </div>
@@ -370,7 +370,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-amber-300 font-bold text-xs border border-white/20 transition whitespace-nowrap text-center w-full sm:w-auto"
               >
                 <PhoneCallIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>{brand.formattedPhone}</span>
+                <span data-cmd-contact="phone">{brand.formattedPhone}</span>
               </a>
             </div>
           </div>
@@ -577,7 +577,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-center px-5 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs border-2 border-slate-700 transition whitespace-nowrap shadow-xs"
             >
               <PhoneCallIcon className="w-4 h-4 text-amber-400 shrink-0" />
-              <span className="whitespace-nowrap tracking-wide">{brand.formattedPhone}</span>
+              <span data-cmd-contact="phone" className="whitespace-nowrap tracking-wide">{brand.formattedPhone}</span>
             </a>
           </div>
         </div>

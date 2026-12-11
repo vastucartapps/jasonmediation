@@ -5,7 +5,7 @@ Deploys static builds into read-only `/var/www/sites/<site>/releases/<timestamp>
 records SHA-256 tamper-check manifests, flips `current` symlink atomically, reloads Nginx,
 verifies live HTTP routes, and prunes older releases.
 """
-import argparse, gzip, hashlib, json, os, shutil, ssl, subprocess, sys, tarfile, tempfile, urllib.error, urllib.request
+import argparse, gzip, hashlib, json, os, re, shutil, ssl, subprocess, sys, tarfile, tempfile, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 import paramiko
@@ -76,6 +76,24 @@ def verify_local_export(key, out_dir: Path, run_gatekeeper: bool):
     css_files = list((out_dir / '_next/static/css').glob('*.css')) if (out_dir / '_next/static/css').exists() else []
     if not css_files or max(f.stat().st_size for f in css_files) < 40000:
         raise RuntimeError(f'[{key}] CSS bundle missing or < 40 KB (Tailwind purge failure guard)')
+
+    html_files = [
+        p for p in sorted(out_dir.rglob('*.html'))
+        if p.name not in ('404.html', '_not-found.html') and '/404/' not in p.as_posix()
+    ]
+    for hp in html_files:
+        txt = hp.read_text('utf-8', 'replace')
+        rel = hp.relative_to(out_dir).as_posix()
+        if 'cmd-banner.js' not in txt or 'id="cmd-banner-slot"' not in txt:
+            raise RuntimeError(f'[{key}] {rel}: Missing FlowCMD cmd-banner.js or #cmd-banner-slot')
+        for hidden_name in ('_template', '_captcha', '_blacklist'):
+            if re.search(rf'<input[^>]+type=["\']hidden["\'][^>]+name=["\']{hidden_name}["\']', txt, re.I):
+                raise RuntimeError(f'[{key}] {rel}: Legacy FormSubmit hidden input {hidden_name} detected')
+        if re.search(r'<meta[^>]+property=["\']og:type["\'][^>]+content=["\']article["\']', txt, re.I):
+            if '"@type":"Article"' not in txt and '"@type": "Article"' not in txt:
+                raise RuntimeError(f'[{key}] {rel}: og:type=article missing Article JSON-LD schema')
+            if '"datePublished"' not in txt or '"dateModified"' not in txt:
+                raise RuntimeError(f'[{key}] {rel}: Article JSON-LD missing datePublished or dateModified')
 
     if run_gatekeeper:
         gk = ROOT / 'handoff/scripts/gatekeeper.py'

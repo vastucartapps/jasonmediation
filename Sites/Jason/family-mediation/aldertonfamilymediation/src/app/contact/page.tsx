@@ -102,6 +102,7 @@ export default function ContactPage() {
                     </span>
                     <a
                       href={`tel:${ALDERTON_BRAND.phone}`}
+                      data-cmd-contact="phone"
                       className="text-xl sm:text-2xl font-bold text-slate-950 hover:text-amber-600 transition block mt-0.5 tracking-tight"
                     >
                       {ALDERTON_BRAND.formattedPhone}

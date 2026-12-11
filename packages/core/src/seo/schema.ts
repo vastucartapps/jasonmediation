@@ -410,13 +410,78 @@ export function generateGeoImageSchema(
   };
 }
 
+export function toIsoDateString(dateStr?: string, fallbackIso = '2026-10-15T09:00:00+00:00'): string {
+  if (!dateStr) return fallbackIso;
+  const parsed = new Date(dateStr);
+  if (Number.isNaN(parsed.getTime())) return fallbackIso;
+  const yyyy = parsed.getUTCFullYear();
+  const mm = String(parsed.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(parsed.getUTCDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}T09:00:00+00:00`;
+}
+
+export interface AnswerHubArticleSchemaOptions {
+  title: string;
+  description: string;
+  url: string;
+  section?: string;
+  datePublished?: string;
+  dateModified?: string;
+  inGraph?: boolean;
+}
+
+export function generateAnswerHubArticleSchema(
+  brand: BrandConfig,
+  options: AnswerHubArticleSchemaOptions
+) {
+  const imageUrl = `${brand.siteUrl}/images/hero-mediation.webp`;
+
+  return {
+    ...(options.inGraph ? {} : { '@context': 'https://schema.org' }),
+    '@type': 'Article',
+    '@id': `${options.url}#article`,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': options.url,
+    },
+    headline: options.title,
+    description: options.description,
+    articleSection: options.section || 'UK Family Mediation Q&A',
+    image: createStandardImageObject(brand, {
+      url: '/images/hero-mediation.webp',
+      width: 1200,
+      height: 630,
+      caption: `${options.title} - ${brand.brandName}`,
+    }),
+    thumbnailUrl: imageUrl,
+    author: {
+      '@type': 'Organization',
+      name: brand.brandName,
+      url: brand.siteUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: brand.brandName,
+      logo: createStandardImageObject(brand, {
+        url: '/icon.svg',
+        width: 512,
+        height: 512,
+        caption: `${brand.brandName} Crest`,
+      }),
+    },
+    datePublished: options.datePublished || '2026-12-07T09:00:00+00:00',
+    dateModified: options.dateModified || '2026-12-11T09:00:00+00:00',
+  };
+}
+
 export function generateArticleSchema(brand: BrandConfig, article: GuideArticle) {
-  const articleUrl = `${brand.siteUrl}/blog/${article.slug}`;
+  const articleUrl = `${brand.siteUrl}/blog/${article.slug}/`;
   const imageUrl = `${brand.siteUrl}${article.image || '/images/sincere-mediation-session.webp'}`;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${articleUrl}#article`,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': articleUrl,
@@ -445,8 +510,8 @@ export function generateArticleSchema(brand: BrandConfig, article: GuideArticle)
         caption: `${brand.brandName} Crest`,
       }),
     },
-    datePublished: '2026-09-15T09:00:00+01:00',
-    dateModified: '2026-09-21T10:00:00+01:00',
+    datePublished: toIsoDateString(article.publishedDate, '2026-10-15T09:00:00+00:00'),
+    dateModified: '2026-12-11T09:00:00+00:00',
   };
 }
 

@@ -91,7 +91,7 @@ export default function PrivacyPage() {
               <Link href="/contact/" className="text-blue-600 hover:underline">
                 <span dangerouslySetInnerHTML={{ __html: `<!--email_off-->${ALDERTON_BRAND.contactEmail}<!--/email_off-->` }} />
               </Link>{' '}
-              or by telephone on {ALDERTON_BRAND.formattedPhone}.
+              or by telephone on <span data-cmd-contact="phone">{ALDERTON_BRAND.formattedPhone}</span>.
             </p>
           </div>
         </div>

@@ -109,7 +109,7 @@ export default function CavendishHomePage() {
                   className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-emerald-900 hover:bg-emerald-850 border-2 border-emerald-700 text-amber-300 font-bold text-sm transition shadow-sm whitespace-nowrap"
                 >
                   <PhoneCallIcon className="w-4 h-4 text-amber-300 shrink-0" />
-                  <span className="whitespace-nowrap tracking-wide">{CAVENDISH_BRAND.formattedPhone}</span>
+                  <span data-cmd-contact="phone" className="whitespace-nowrap tracking-wide">{CAVENDISH_BRAND.formattedPhone}</span>
                 </a>
               </div>
             </div>
@@ -587,7 +587,7 @@ export default function CavendishHomePage() {
               className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-bold text-sm border-2 border-emerald-600 shadow-sm transition whitespace-nowrap"
             >
               <PhoneCallIcon className="w-4 h-4 text-amber-300 flex-shrink-0" />
-              <span className="whitespace-nowrap tracking-wide">{CAVENDISH_BRAND.formattedPhone}</span>
+              <span data-cmd-contact="phone" className="whitespace-nowrap tracking-wide">{CAVENDISH_BRAND.formattedPhone}</span>
             </a>
           </div>
         </div>

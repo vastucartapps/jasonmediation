@@ -294,7 +294,7 @@ export const PreparationChecklistGenerator: React.FC<PreparationChecklistGenerat
               className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition"
             >
               <PhoneCallIcon className="w-3.5 h-3.5 text-amber-400" />
-              <span>{brand.formattedPhone}</span>
+              <span data-cmd-contact="phone">{brand.formattedPhone}</span>
             </a>
           </div>
         </div>

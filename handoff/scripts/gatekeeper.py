@@ -280,6 +280,11 @@ def audit_site(site_dir):
             href = a["href"].strip()
             if href.startswith("tel:"):
                 has_tel_link = True
+                if a.get("data-cmd-contact") != "phone" and not a.find(attrs={"data-cmd-contact": "phone"}):
+                    gates["Gate 10: CRO & Lead Monetization (Sticky Call / Funnel / Numbers)"]["pass"] = False
+                    gates["Gate 10: CRO & Lead Monetization (Sticky Call / Funnel / Numbers)"]["issues"].append(
+                        f"{rel_path}: tel: link missing data-cmd-contact='phone' attribute on link or child span."
+                    )
                 continue
             
             if href.startswith(("http://", "https://")):
@@ -348,6 +353,7 @@ def audit_site(site_dir):
             has_graph = False
             has_org = False
             has_bare_web_app = False
+            has_article_with_dates = False
             for s in schemas:
                 try:
                     data = json.loads(s.string)
@@ -360,8 +366,17 @@ def audit_site(site_dir):
                             has_org = True
                         if ntype == "WebApplication" and "aggregateRating" not in node and "review" not in node:
                             has_bare_web_app = True
+                        if ntype in ("Article", "BlogPosting", "NewsArticle") and node.get("datePublished") and node.get("dateModified"):
+                            has_article_with_dates = True
                 except Exception:
                     pass
+
+            og_type = soup.find("meta", property="og:type")
+            if og_type and og_type.get("content", "").strip().lower() == "article" and not has_article_with_dates:
+                gates["Gate 9: GEO/AEO/BLUF & Schema Validation (Rich Results / Org / Article)"]["pass"] = False
+                gates["Gate 9: GEO/AEO/BLUF & Schema Validation (Rich Results / Org / Article)"]["issues"].append(
+                    f"{rel_path}: og:type='article' missing Article JSON-LD with datePublished and dateModified (Ahrefs Article check)."
+                )
 
             if is_homepage and not has_org:
                 gates["Gate 9: GEO/AEO/BLUF & Schema Validation (Rich Results / Org / Article)"]["issues"].append(
@@ -379,11 +394,23 @@ def audit_site(site_dir):
                 f"{rel_path}: Missing structured HTML <table> for pricing, permits, or technical specifications."
             )
 
-        # Gate 10: CRO
+        # Gate 10: CRO & FlowCMD Compliance
         if not has_tel_link and not soup.find("form") and not soup.find(attrs={"data-cta": True}):
             if not rel_path.startswith(("privacy", "terms", "sitemap", "about")):
                 gates["Gate 10: CRO & Lead Monetization (Sticky Call / Funnel / Numbers)"]["issues"].append(
                     f"{rel_path}: Missing direct phone CTA (tel:) or lead capture funnel."
+                )
+        for hidden_inp in soup.find_all("input", attrs={"type": "hidden"}):
+            if hidden_inp.get("name") in ("_template", "_captcha", "_blacklist"):
+                gates["Gate 10: CRO & Lead Monetization (Sticky Call / Funnel / Numbers)"]["pass"] = False
+                gates["Gate 10: CRO & Lead Monetization (Sticky Call / Funnel / Numbers)"]["issues"].append(
+                    f"{rel_path}: Legacy FormSubmit hidden input '{hidden_inp.get('name')}' detected in <form>."
+                )
+        if not rel_path.startswith(("404", "_not-found")):
+            if not soup.find("script", src=re.compile(r"cmd-banner\.js")) or not soup.find(id="cmd-banner-slot"):
+                gates["Gate 10: CRO & Lead Monetization (Sticky Call / Funnel / Numbers)"]["pass"] = False
+                gates["Gate 10: CRO & Lead Monetization (Sticky Call / Funnel / Numbers)"]["issues"].append(
+                    f"{rel_path}: Missing FlowCMD cmd-banner.js script or #cmd-banner-slot container."
                 )
 
         sh = get_word_shingles(body_text)

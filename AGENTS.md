@@ -163,3 +163,19 @@ When assigned to build, edit, or audit any mediation site:
    - Must return **100% PASS (Exit Code 0)** across all 10 Gates.
 6. **Stop & Present**: Present proof of pass and verification logs to the user.
 7. **Await Clearance**: Await explicit human command (*"Deploy now"*) before attempting any server upload.
+
+---
+
+## 🔒 PORTFOLIO AHREFS, FLOWCMD & VPS SPEED GUARDRAILS (MANDATORY FOR ALL SITES)
+
+These recurring rules apply to **every existing and future site** across the portfolio (`aldertonfamilymediation`, `cavendishfamilymediation`, `peptides-uk`, `trustlypharma`, `aminoacidsupplements`, and any new additions):
+
+1. **Article Schema + Dates on Every `og:type="article"` Page (Ahrefs)**:
+   - Any route setting OpenGraph `type: 'article'` (including `/answers/`, `/answers/[slug]/`, `/blog/[slug]/`, and guide pages) MUST emit a Schema.org `Article` JSON-LD node with `headline`, `description`, `image`, `mainEntityOfPage`, `author`, `publisher`, ISO `datePublished`, and `dateModified`, plus `publishedTime` & `modifiedTime` in `openGraph`, and matching visible dates on the page.
+2. **FlowCMD Contact Attributes & Zero Legacy Form Hidden Inputs (`SITE-01`, `SITE-02`)**:
+   - Every `<a href="tel:...">` and visible contact email MUST carry `data-cmd-contact="phone"` or `data-cmd-contact="contactEmail"` directly on the leaf text `<span>` (or icon-free `<a>`) so `cmd-banner.js`'s `textContent` update never wipes SVG icons, while `href` updates cleanly.
+   - All lead/contact forms MUST submit via `NEXT_PUBLIC_FLOWCMD_HOST` -> `POST /api/public/leads/submit` with `{ domain, name, email, phone?, message, source }`, zero FormSubmit `<input type="hidden">` elements in JSX DOM, and `<script src=".../cmd-banner.js" defer />` + `<div id="cmd-banner-slot" />` strictly below `</main>` + `<link rel="preconnect">` in `<head>`.
+3. **VPS-Only Hosting, Sync & Speed Standards (`SITE-04`, Non-Negotiable Performance)**:
+   - Deploy ONLY via `scripts/vps/deploy_site.py` to Client VPS (`129.121.94.176`), never cPanel FTP.
+   - All VPS Nginx vhosts MUST include `/etc/nginx/flowcmd-redirects/<site>/*.conf` and register the domain in `/srv/cmd/sync/flowcmd-sync.py` (1-minute cron for redirects & `robotsTxt`/`llmsTxt` overrides).
+   - **Never** add `rewrite ^/(.*)/index\.txt$ /$1/ permanent;` (breaks Next.js RSC prefetches with a `301` redirect storm to full HTML) and **never** set `Cache-Control: no-store` on static HTML (`public, max-age=60, s-maxage=300, stale-while-revalidate=600` preserves `bfcache` and edge cacheability while `/etc/nginx/snippets/security-headers.conf` retains HSTS/security headers). Keep HTTP/3 (`quic`), TCP `bbr`, `gzip_static on` pre-compressed `.gz` assets (excluding `robots.txt`/`llms*.txt`), and `preconnect` hints enabled.

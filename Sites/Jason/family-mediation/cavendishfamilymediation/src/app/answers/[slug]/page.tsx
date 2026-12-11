@@ -34,6 +34,9 @@ export async function generateMetadata({ params }: AnswerHubPageProps): Promise<
       description: hub.metaDescription,
       url: canonicalUrl,
       type: 'article',
+      publishedTime: '2026-12-07T09:00:00+00:00',
+      modifiedTime: '2026-12-11T09:00:00+00:00',
+      authors: [CAVENDISH_BRAND.brandName],
       images: [
         {
           url: ogImageUrl,

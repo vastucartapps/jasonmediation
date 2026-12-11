@@ -4,7 +4,7 @@ import { BrandConfig } from '../types';
 import { AnswerHub } from '../data/answer-hubs';
 import { Breadcrumbs } from './Breadcrumbs';
 import { FAQSection } from './FAQSection';
-import { generateFAQSchema } from '../seo/schema';
+import { generateFAQSchema, generateAnswerHubArticleSchema } from '../seo/schema';
 import {
   ArrowRightIcon,
   ShieldCheckIcon,
@@ -27,21 +27,29 @@ export const AnswerHubView: React.FC<AnswerHubViewProps> = ({
   allHubs,
 }) => {
   const isAlderton = brandVariant === 'alderton';
-  const faqSchema = generateFAQSchema(
-    hub.faqs,
-    `${brand.siteUrl}/answers/${hub.slug}/`,
-    false
-  );
+  const pageUrl = `${brand.siteUrl}/answers/${hub.slug}/`;
+  const articleSchema = generateAnswerHubArticleSchema(brand, {
+    title: hub.title,
+    description: hub.metaDescription,
+    url: pageUrl,
+    section: hub.categoryName,
+    datePublished: '2026-12-07T09:00:00+00:00',
+    dateModified: '2026-12-11T09:00:00+00:00',
+    inGraph: true,
+  });
+  const faqSchema = generateFAQSchema(hub.faqs, pageUrl, true);
+  const schemaGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [articleSchema, ...(faqSchema ? [faqSchema] : [])],
+  };
   const siblingHubs = allHubs.filter((h) => h.slug !== hub.slug).slice(0, 3);
 
   return (
     <div className="w-full bg-white">
-      {faqSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
+      />
       <Breadcrumbs
         items={[
           { label: 'Q&A Answer Hubs', href: '/answers/' },
@@ -52,10 +60,15 @@ export const AnswerHubView: React.FC<AnswerHubViewProps> = ({
       {/* Hero */}
       <section className={`${isAlderton ? 'bg-slate-950' : 'bg-emerald-950'} text-white py-14 lg:py-20`}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">
-            <ScalesOfJusticeIcon className="w-3.5 h-3.5 text-amber-400" />
-            <span>{hub.categoryName} - Knowledge Hub</span>
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">
+              <ScalesOfJusticeIcon className="w-3.5 h-3.5 text-amber-400" />
+              <span>{hub.categoryName} - Knowledge Hub</span>
+            </span>
+            <span className="text-xs font-medium text-slate-300">
+              Published 7 December 2026 · Updated 11 December 2026
+            </span>
+          </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight">
             {hub.title}
           </h1>
@@ -189,7 +202,7 @@ export const AnswerHubView: React.FC<AnswerHubViewProps> = ({
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition"
               >
                 <PhoneCallIcon className="w-3.5 h-3.5 text-amber-400" />
-                <span>{brand.formattedPhone}</span>
+                <span data-cmd-contact="phone">{brand.formattedPhone}</span>
               </a>
             </div>
           </div>
@@ -211,17 +224,41 @@ export const AnswerIndexContent: React.FC<AnswerIndexContentProps> = ({
   hubs,
 }) => {
   const isAlderton = brandVariant === 'alderton';
+  const indexUrl = `${brand.siteUrl}/answers/`;
+  const indexArticleSchema = generateAnswerHubArticleSchema(brand, {
+    title: 'Thematic Q&A Hubs & Statutory Answers',
+    description: `Clear, structured answers to practical separation questions across ${brand.primaryServiceArea}, consolidated into 6 comprehensive hubs with verified England & Wales statutory benchmarks.`,
+    url: indexUrl,
+    section: 'Family Mediation Knowledge Library',
+    datePublished: '2026-12-07T09:00:00+00:00',
+    dateModified: '2026-12-11T09:00:00+00:00',
+    inGraph: true,
+  });
 
   return (
     <div className="w-full bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [indexArticleSchema],
+          }),
+        }}
+      />
       <Breadcrumbs items={[{ label: 'Q&A Answer Hubs', href: '/answers/' }]} />
 
       <section className={`${isAlderton ? 'bg-slate-950' : 'bg-emerald-950'} text-white py-14 lg:py-20`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="text-xs font-semibold uppercase tracking-wider text-amber-400 block mb-2">
-              Family Mediation Knowledge Library
-            </span>
+            <div className="flex flex-wrap items-center gap-3 mb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-amber-400">
+                Family Mediation Knowledge Library
+              </span>
+              <span className="text-xs text-slate-300">
+                · Published 7 December 2026 · Updated 11 December 2026
+              </span>
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">
               Thematic Q&amp;A Hubs &amp; Statutory Answers
             </h1>

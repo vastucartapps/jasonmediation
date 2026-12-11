@@ -99,6 +99,7 @@ export default function ContactPage() {
                     </span>
                     <a
                       href={`tel:${CAVENDISH_BRAND.phone}`}
+                      data-cmd-contact="phone"
                       className="text-xl sm:text-2xl font-bold text-stone-950 hover:text-emerald-700 transition block mt-0.5 tracking-tight"
                     >
                       {CAVENDISH_BRAND.formattedPhone}

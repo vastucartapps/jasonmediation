@@ -10,6 +10,7 @@ import {
   generateArticleSchema,
   generateFAQSchema,
   generateDefinedTermSetSchema,
+  toIsoDateString,
 } from '@mediation/core';
 
 interface BlogPostProps {
@@ -52,6 +53,9 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
       description: pageDesc,
       url: canonicalUrl,
       type: 'article',
+      publishedTime: toIsoDateString(post.publishedDate),
+      modifiedTime: '2026-12-11T09:00:00+00:00',
+      authors: [CAVENDISH_BRAND.brandName],
       images: [
         {
           url: fullImageUrl,

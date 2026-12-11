@@ -216,7 +216,7 @@ export default async function LocationServicePage({ params }: LocationServicePag
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-sm border-2 border-slate-600 transition whitespace-nowrap shadow-xs"
                 >
                   <PhoneCallIcon className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span className="whitespace-nowrap tracking-wide">{ALDERTON_BRAND.formattedPhone}</span>
+                  <span data-cmd-contact="phone" className="whitespace-nowrap tracking-wide">{ALDERTON_BRAND.formattedPhone}</span>
                 </a>
               </div>
             </div>

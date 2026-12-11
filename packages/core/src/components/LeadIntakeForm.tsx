@@ -186,6 +186,7 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
               email: formData.email.trim(),
               phone: formData.phone.trim(),
               message: flowCmdMessage,
+              source: typeof window !== 'undefined' ? window.location.pathname : '/',
             }),
           });
           deliveredViaFlowCmd = flowRes.ok;
@@ -234,6 +235,7 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
           <div className="mt-2 text-base font-bold text-slate-950">
             <a
               href={`tel:${phone}`}
+              data-cmd-contact="phone"
               onClick={() => typeof window !== 'undefined' && ((window as unknown as { dataLayer: unknown[] }).dataLayer = (window as unknown as { dataLayer: unknown[] }).dataLayer || []).push({ event: 'phone_call_click', phone_number: phone, placement: 'form_success_screen' })}
               className="hover:underline text-slate-950 break-words"
             >
@@ -275,16 +277,7 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
         onSubmit={handleSubmit}
         className="space-y-4"
       >
-        <input type="hidden" name="_template" value="box" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="Originating Brand" value={brandName} />
-        <input
-          type="hidden"
-          name="_blacklist"
-          value="http,https,www,.xyz,.ru,casino,crypto,bitcoin,旺商聊,guest post,backlink,seo,marketing proposal,leads,traffic,Soukup,Priscilla"
-        />
-
-        {/* Server-Side Native Honeypot for Direct POST Bots (FormSubmit drops silently if filled) */}
+        {/* Honeypot for spam bots */}
         <input
           type="text"
           name="_honey"
@@ -475,7 +468,7 @@ export const LeadIntakeForm: React.FC<LeadIntakeFormProps> = ({
               className="inline-flex items-center gap-1.5 font-bold text-slate-950 hover:text-amber-700 transition whitespace-nowrap"
             >
               <PhoneCallIcon className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <span className="whitespace-nowrap">{formattedPhone}</span>
+              <span data-cmd-contact="phone" className="whitespace-nowrap">{formattedPhone}</span>
             </a>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-1.5 text-slate-700 font-medium text-[11px] text-center leading-normal">

@@ -148,7 +148,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-bold text-sm border-2 border-emerald-700 transition whitespace-nowrap shadow-xs"
                 >
                   <PhoneCallIcon className="w-4 h-4 text-amber-300 shrink-0" />
-                  <span className="whitespace-nowrap tracking-wide">{CAVENDISH_BRAND.formattedPhone}</span>
+                  <span data-cmd-contact="phone" className="whitespace-nowrap tracking-wide">{CAVENDISH_BRAND.formattedPhone}</span>
                 </a>
               </div>
             </div>
