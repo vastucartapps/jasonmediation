@@ -5,7 +5,7 @@ Deploys static builds into read-only `/var/www/sites/<site>/releases/<timestamp>
 records SHA-256 tamper-check manifests, flips `current` symlink atomically, reloads Nginx,
 verifies live HTTP routes, and prunes older releases.
 """
-import argparse, hashlib, json, os, ssl, subprocess, sys, tarfile, tempfile, urllib.error, urllib.request
+import argparse, gzip, hashlib, json, os, shutil, ssl, subprocess, sys, tarfile, tempfile, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 import paramiko
@@ -115,25 +115,48 @@ def smoke_test_live(url: str, expect_post_403: bool):
                 raise RuntimeError(f'POST {url}/ returned {e.code}, expected 403')
 
 
+PRECOMPRESS_EXTS = {'.html', '.css', '.js', '.svg', '.json', '.xml'}
+PRECOMPRESS_NAMES = {'index.txt'}
+PRECOMPRESS_SKIP = {'robots.txt', 'llms.txt', 'llms-full.txt'}
+
+
+def populate_precompressed_gz(stage_dir: Path):
+    for p in list(stage_dir.rglob('*')):
+        if not p.is_file() or p.name in PRECOMPRESS_SKIP or p.suffix == '.gz':
+            continue
+        if p.suffix not in PRECOMPRESS_EXTS and p.name not in PRECOMPRESS_NAMES:
+            continue
+        raw = p.read_bytes()
+        if len(raw) <= 256:
+            continue
+        gz_path = Path(str(p) + '.gz')
+        gz_bytes = gzip.compress(raw, compresslevel=9)
+        if len(gz_bytes) < len(raw):
+            gz_path.write_bytes(gz_bytes)
+            st = p.stat()
+            os.utime(gz_path, (st.st_atime, st.st_mtime))
+
+
 def deploy_one(ssh, sftp, key: str, source_override: Path | None, release_id: str, keep: int, skip_smoke: bool):
     cfg = SITES[key]
     out_dir = source_override or cfg['out_dir']
     print(f'\n=== [{key}] Verifying export at {out_dir} ===', flush=True)
     verify_local_export(key, out_dir, cfg['gatekeeper'])
 
-    manifest_txt = build_manifest(out_dir)
     base_dir = f'/var/www/sites/{key}'
     rel_dir = f'{base_dir}/releases/{release_id}'
     man_file = f'{base_dir}/manifests/{release_id}.sha256'
     current_link = f'{base_dir}/current'
 
     with tempfile.TemporaryDirectory() as td:
+        stage_dir = Path(td) / 'stage'
+        shutil.copytree(out_dir, stage_dir, ignore=shutil.ignore_patterns('.htaccess'))
+        populate_precompressed_gz(stage_dir)
+        manifest_txt = build_manifest(stage_dir)
         tgz_path = Path(td) / f'{key}.tar.gz'
         with tarfile.open(tgz_path, 'w:gz') as tf:
-            for p in sorted(out_dir.rglob('*')):
-                if p.name == '.htaccess':
-                    continue
-                tf.add(p, arcname=p.relative_to(out_dir).as_posix(), recursive=False)
+            for p in sorted(stage_dir.rglob('*')):
+                tf.add(p, arcname=p.relative_to(stage_dir).as_posix(), recursive=False)
         size_mb = tgz_path.stat().st_size / (1024 * 1024)
         remote_tgz = f'/tmp/{key}-{release_id}.tar.gz'
         print(f'[{key}] Uploading {size_mb:.2f} MB -> {rel_dir}...', flush=True)

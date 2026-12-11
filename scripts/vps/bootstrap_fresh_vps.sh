@@ -38,7 +38,18 @@ ufw default allow outgoing
 ufw allow 22/tcp comment 'SSH'
 ufw allow 80/tcp comment 'HTTP'
 ufw allow 443/tcp comment 'HTTPS'
+ufw allow 443/udp comment 'HTTP3-QUIC'
 ufw --force enable
+
+cat <<'EOF' > /etc/sysctl.d/99-vps-performance.conf
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr
+net.ipv4.tcp_slow_start_after_idle = 0
+net.core.somaxconn = 8192
+net.ipv4.tcp_max_syn_backlog = 8192
+net.ipv4.tcp_fastopen = 3
+EOF
+sysctl --system >/dev/null 2>&1 || true
 
 cat <<'EOF' > /etc/fail2ban/jail.d/sshd-hardening.conf
 [sshd]
@@ -102,6 +113,8 @@ if [ -n "$BUNDLE_DIR" ]; then
 fi
 
 echo "=== 6. Installing Versioned Nginx Configurations ==="
+mkdir -p /etc/nginx/snippets
+cp -f "${REPO_ROOT}/scripts/nginx/snippets/security-headers.conf" /etc/nginx/snippets/security-headers.conf
 cp -f "${REPO_ROOT}/scripts/nginx/tuning.conf" /etc/nginx/conf.d/tuning.conf
 rm -f /etc/nginx/sites-enabled/default
 

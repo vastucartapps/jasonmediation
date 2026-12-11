@@ -80,6 +80,16 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className="scroll-smooth">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://analytics.1str.co.uk" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://analytics.1str.co.uk" />
+        {process.env.NEXT_PUBLIC_FLOWCMD_HOST && (
+          <>
+            <link rel="preconnect" href={process.env.NEXT_PUBLIC_FLOWCMD_HOST.replace(/\/$/, '')} crossOrigin="anonymous" />
+            <link rel="dns-prefetch" href={process.env.NEXT_PUBLIC_FLOWCMD_HOST.replace(/\/$/, '')} />
+          </>
+        )}
         <link
           rel="preload"
           as="style"

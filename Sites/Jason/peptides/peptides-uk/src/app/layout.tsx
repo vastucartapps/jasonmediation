@@ -145,6 +145,12 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://analytics.1str.co.uk" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://analytics.1str.co.uk" />
+        {process.env.NEXT_PUBLIC_FLOWCMD_HOST && (
+          <>
+            <link rel="preconnect" href={process.env.NEXT_PUBLIC_FLOWCMD_HOST.replace(/\/$/, '')} crossOrigin="anonymous" />
+            <link rel="dns-prefetch" href={process.env.NEXT_PUBLIC_FLOWCMD_HOST.replace(/\/$/, '')} />
+          </>
+        )}
         <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full Technical Compendium (LLMs)" />
         <script
           type="application/ld+json"

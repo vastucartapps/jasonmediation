@@ -127,6 +127,14 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        <link rel="preconnect" href="https://analytics.1str.co.uk" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://analytics.1str.co.uk" />
+        {process.env.NEXT_PUBLIC_FLOWCMD_HOST && (
+          <>
+            <link rel="preconnect" href={process.env.NEXT_PUBLIC_FLOWCMD_HOST.replace(/\/$/, '')} crossOrigin="anonymous" />
+            <link rel="dns-prefetch" href={process.env.NEXT_PUBLIC_FLOWCMD_HOST.replace(/\/$/, '')} />
+          </>
+        )}
         <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
         <link rel="alternate" type="text/markdown" title="LLMs.txt" href="/llms.txt" />
         <script
