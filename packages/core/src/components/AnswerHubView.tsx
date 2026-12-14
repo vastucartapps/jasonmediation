@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { BrandConfig } from '../types';
+import { SITE_LAST_MODIFIED_ISO, SITE_LAST_MODIFIED_DISPLAY } from '../config/freshness';
 import { AnswerHub } from '../data/answer-hubs';
 import { Breadcrumbs } from './Breadcrumbs';
 import { FAQSection } from './FAQSection';
@@ -34,7 +35,7 @@ export const AnswerHubView: React.FC<AnswerHubViewProps> = ({
     url: pageUrl,
     section: hub.categoryName,
     datePublished: '2026-12-07T09:00:00+00:00',
-    dateModified: '2026-12-11T09:00:00+00:00',
+    dateModified: SITE_LAST_MODIFIED_ISO,
     inGraph: true,
   });
   const faqSchema = generateFAQSchema(hub.faqs, pageUrl, true);
@@ -66,7 +67,8 @@ export const AnswerHubView: React.FC<AnswerHubViewProps> = ({
               <span>{hub.categoryName} - Knowledge Hub</span>
             </span>
             <span className="text-xs font-medium text-slate-300">
-              Published 7 December 2026 · Updated 11 December 2026
+              Published <time dateTime="2026-12-07T09:00:00+00:00">7 December 2026</time> · Updated{' '}
+              <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight">
@@ -231,7 +233,7 @@ export const AnswerIndexContent: React.FC<AnswerIndexContentProps> = ({
     url: indexUrl,
     section: 'Family Mediation Knowledge Library',
     datePublished: '2026-12-07T09:00:00+00:00',
-    dateModified: '2026-12-11T09:00:00+00:00',
+    dateModified: SITE_LAST_MODIFIED_ISO,
     inGraph: true,
   });
 
@@ -256,7 +258,8 @@ export const AnswerIndexContent: React.FC<AnswerIndexContentProps> = ({
                 Family Mediation Knowledge Library
               </span>
               <span className="text-xs text-slate-300">
-                · Published 7 December 2026 · Updated 11 December 2026
+                · Published <time dateTime="2026-12-07T09:00:00+00:00">7 December 2026</time> · Updated{' '}
+                <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
               </span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-4">

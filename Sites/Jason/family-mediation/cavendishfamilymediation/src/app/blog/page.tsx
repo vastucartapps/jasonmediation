@@ -10,6 +10,7 @@ import {
   Breadcrumbs,
   ArrowRightIcon,
   ShieldCheckIcon,
+  toIsoDateString,
 } from '@mediation/core';
 
 export const metadata: Metadata = {
@@ -136,7 +137,9 @@ export default function BlogIndexPage() {
                 </div>
 
                 <div className="pt-4 border-t border-stone-200 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-stone-700">Published {post.publishedDate}</span>
+                  <span className="text-xs font-semibold text-stone-700">
+                    Published <time dateTime={toIsoDateString(post.publishedDate)}>{post.publishedDate}</time>
+                  </span>
                   <Link
                     href={`/blog/${post.slug}/`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-emerald-950 transition group"

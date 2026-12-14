@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { getAllBlogPosts } from '@/lib/blog';
 import { constructMetadata } from '@/lib/metadata';
+import { SITE_LAST_MODIFIED_ISO } from '@/data/freshness';
 import { BookOpen, Calendar, Clock, ArrowRight, Dna, ShieldAlert } from 'lucide-react';
 
 export const metadata = constructMetadata({
@@ -30,7 +31,13 @@ export default function BlogIndexPage() {
       '@type': 'Article',
       headline: post.title,
       url: `https://aminoacidsupplements.co/blog/${post.slug}/`,
+      image: post.heroImage?.url ? `https://aminoacidsupplements.co${post.heroImage.url}` : 'https://aminoacidsupplements.co/icon-512x512.png',
+      author: {
+        '@type': 'Organization',
+        name: 'AminoAcidSupplements.co Academic Editorial Desk',
+      },
       datePublished: post.isoDate,
+      dateModified: SITE_LAST_MODIFIED_ISO,
     })),
   };
 
@@ -153,7 +160,9 @@ export default function BlogIndexPage() {
                     <span>&bull;</span>
                     <span>{post.readingTime}</span>
                     <span>&bull;</span>
-                    <span>{post.publishedDate}</span>
+                    <span>
+                      <time dateTime={post.isoDate}>{post.publishedDate}</time>
+                    </span>
                   </div>
                   <h3 className="text-lg font-bold text-zinc-950 group-hover:text-indigo-800 transition-colors leading-snug">
                     <Link href={`/blog/${post.slug}/`}>{post.title}</Link>

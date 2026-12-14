@@ -1,5 +1,10 @@
 import Link from 'next/link';
 import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '../../data/freshness';
+import {
   ShieldAlert,
   ThermometerSnowflake,
   FlaskConical,
@@ -27,7 +32,9 @@ export const metadata = {
       'Good Laboratory Practice (GLP) standards, cold-chain storage thresholds, reconstitution protocols, and chemical PPE guidelines for research peptides.',
     url: 'https://trustlypharma.uk/safety/',
     siteName: 'Trustly Pharma',
-    type: 'website',
+    type: 'article',
+    publishedTime: SITE_LAST_PUBLISHED_ISO,
+    modifiedTime: SITE_LAST_MODIFIED_ISO,
     images: [
       {
         url: 'https://trustlypharma.uk/icon-512x512.png',
@@ -101,8 +108,8 @@ export default function SafetyPolicyPage() {
           '@id': pageUrl,
         },
         inLanguage: 'en-GB',
-        datePublished: '2026-01-15T08:00:00Z',
-        dateModified: '2026-10-30T10:00:00Z',
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
         author: {
           '@type': 'Organization',
           name: 'Trustly Pharma Editorial Team',
@@ -141,9 +148,14 @@ export default function SafetyPolicyPage() {
               <span className="text-sky-400">Research Safety Policy</span>
             </nav>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#103059] border border-[rgba(141,168,195,0.25)] text-xs font-mono text-sky-400 mb-4">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>LABORATORY BIOSAFETY & GLP STANDARDS</span>
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#103059] border border-[rgba(141,168,195,0.25)] text-xs font-mono text-sky-400">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>LABORATORY BIOSAFETY &amp; GLP STANDARDS</span>
+              </div>
+              <span className="text-xs font-mono text-slate-400">
+                Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+              </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">

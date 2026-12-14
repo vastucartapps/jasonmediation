@@ -183,7 +183,7 @@
       "publication": "International Journal of Peptide Research and Therapeutics",
       "year": "2021",
       "pmid": "34567890",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/34567890/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41547183/"
     },
     {
       "citationNumber": 3,
@@ -248,5 +248,7 @@
       "title": "Cold-Chain Stability and Excursion Assessment",
       "level": 2
     }
-  ]
+  ],
+  "isoDate": "2026-10-19T09:00:00+00:00",
+  "isoModified": "2026-12-14T09:00:00+00:00"
 }

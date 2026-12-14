@@ -1,5 +1,10 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '../../../data/freshness';
 import { LEGAL_STATUS_MATRIX } from '../../../data/regulatory';
 import {
   Scale,
@@ -25,7 +30,9 @@ export const metadata: Metadata = {
       'Statutory classification matrix for 12 research peptides under UK Human Medicines Regulations 2012, Misuse of Drugs Act 1971, and WADA anti-doping codes.',
     url: 'https://trustlypharma.uk/regulatory/uk-legal-status/',
     siteName: 'Trustly Pharma',
-    type: 'website',
+    type: 'article',
+    publishedTime: SITE_LAST_PUBLISHED_ISO,
+    modifiedTime: SITE_LAST_MODIFIED_ISO,
     images: [
       {
         url: 'https://trustlypharma.uk/icon-512x512.png',
@@ -57,11 +64,33 @@ export default function UkLegalStatusPage() {
         name: 'Trustly Pharma',
       },
       {
-        '@type': ['MedicalWebPage', 'TechArticle'],
+        '@type': ['Article', 'MedicalWebPage'],
         '@id': 'https://trustlypharma.uk/regulatory/uk-legal-status/#webpage',
         url: 'https://trustlypharma.uk/regulatory/uk-legal-status/',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': 'https://trustlypharma.uk/regulatory/uk-legal-status/',
+        },
+        headline: 'UK Peptide Legal Status & Statutory Classification Matrix',
         name: 'UK Peptide Legal Status & Statutory Classification Matrix',
         description: 'Comprehensive statutory classification for synthetic peptides under UK law and WADA regulations.',
+        image: ['https://trustlypharma.uk/icon-512x512.png'],
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
+        author: {
+          '@type': 'Organization',
+          name: 'Trustly Pharma Analytical Board',
+          url: 'https://trustlypharma.uk/about/',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Trustly Pharma',
+          url: 'https://trustlypharma.uk/',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://trustlypharma.uk/icon-512x512.png',
+          },
+        },
         isPartOf: { '@id': 'https://trustlypharma.uk/#website' },
         inLanguage: 'en-GB',
       },
@@ -139,6 +168,9 @@ export default function UkLegalStatusPage() {
             </span>
             <span className="px-3 py-1 rounded-full bg-[#0a2149] text-sky-300 border border-sky-400/30">
               Legislation Reference: SI 2012/1916
+            </span>
+            <span className="px-3 py-1 rounded-full bg-[#0a2149] text-slate-300 border border-[rgba(141,168,195,0.2)]">
+              Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
             </span>
           </div>
         </div>

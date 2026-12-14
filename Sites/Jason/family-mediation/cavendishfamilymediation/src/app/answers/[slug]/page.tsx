@@ -2,7 +2,7 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { CAVENDISH_BRAND } from '../../../config/brand';
-import { SITE2_ANSWER_HUBS, AnswerHubView } from '@mediation/core';
+import { SITE2_ANSWER_HUBS, AnswerHubView, SITE_LAST_MODIFIED_ISO } from '@mediation/core';
 
 interface AnswerHubPageProps {
   params: Promise<{ slug: string }>;
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: AnswerHubPageProps): Promise<
       url: canonicalUrl,
       type: 'article',
       publishedTime: '2026-12-07T09:00:00+00:00',
-      modifiedTime: '2026-12-11T09:00:00+00:00',
+      modifiedTime: SITE_LAST_MODIFIED_ISO,
       authors: [CAVENDISH_BRAND.brandName],
       images: [
         {

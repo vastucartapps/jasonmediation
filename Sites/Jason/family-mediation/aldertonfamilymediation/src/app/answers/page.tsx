@@ -1,7 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { ALDERTON_BRAND } from '../../config/brand';
-import { SITE1_ANSWER_HUBS, AnswerIndexContent } from '@mediation/core';
+import { SITE1_ANSWER_HUBS, AnswerIndexContent, SITE_LAST_MODIFIED_ISO } from '@mediation/core';
 
 const PAGE_TITLE = 'UK Family Mediation Q&A Hubs | Alderton Mediation';
 const PAGE_DESC =
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: `${ALDERTON_BRAND.siteUrl}/answers/`,
     type: 'article',
     publishedTime: '2026-12-07T09:00:00+00:00',
-    modifiedTime: '2026-12-11T09:00:00+00:00',
+    modifiedTime: SITE_LAST_MODIFIED_ISO,
     authors: [ALDERTON_BRAND.brandName],
     images: [
       {

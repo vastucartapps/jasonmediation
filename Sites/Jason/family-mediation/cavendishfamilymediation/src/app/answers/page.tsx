@@ -1,7 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { CAVENDISH_BRAND } from '../../config/brand';
-import { SITE2_ANSWER_HUBS, AnswerIndexContent } from '@mediation/core';
+import { SITE2_ANSWER_HUBS, AnswerIndexContent, SITE_LAST_MODIFIED_ISO } from '@mediation/core';
 
 const PAGE_TITLE = 'UK Family Mediation Q&A Hubs | Cavendish Mediation';
 const PAGE_DESC =
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: `${CAVENDISH_BRAND.siteUrl}/answers/`,
     type: 'article',
     publishedTime: '2026-12-07T09:00:00+00:00',
-    modifiedTime: '2026-12-11T09:00:00+00:00',
+    modifiedTime: SITE_LAST_MODIFIED_ISO,
     authors: [CAVENDISH_BRAND.brandName],
     images: [
       {

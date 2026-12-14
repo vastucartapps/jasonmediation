@@ -2,6 +2,11 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SITE_METADATA } from '@/data/site';
+import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '@/data/freshness';
 import { LEGAL_STATUS_MATRIX } from '@/data/regulatory';
 import {
   Scale,
@@ -25,6 +30,9 @@ export const metadata: Metadata = constructMetadata({
   description:
     'Statutory classification matrix for 12 research peptides under UK SI 2012/1916, Misuse of Drugs Act 1971, and WADA anti-doping regulations.',
   path: '/regulatory/uk-legal-status/',
+  type: 'article',
+  publishedTime: SITE_LAST_PUBLISHED_ISO,
+  modifiedTime: SITE_LAST_MODIFIED_ISO,
 });
 
 export default function UkLegalStatusPage() {
@@ -38,11 +46,33 @@ export default function UkLegalStatusPage() {
         name: SITE_METADATA.name,
       },
       {
-        '@type': 'MedicalWebPage',
+        '@type': ['Article', 'MedicalWebPage'],
         '@id': `${SITE_METADATA.url}/regulatory/uk-legal-status/#webpage`,
         url: `${SITE_METADATA.url}/regulatory/uk-legal-status/`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `${SITE_METADATA.url}/regulatory/uk-legal-status/`,
+        },
+        headline: 'UK Peptide Legal Status & Statutory Classification Matrix',
         name: 'UK Peptide Legal Status & Statutory Classification Matrix',
         description: 'Comprehensive statutory classification for synthetic peptides under UK law and WADA regulations.',
+        image: [`${SITE_METADATA.url}/icon-512x512.png`],
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
+        author: {
+          '@type': 'Organization',
+          name: 'AminoAcidSupplements.co Academic Editorial Desk',
+          url: `${SITE_METADATA.url}/about/`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_METADATA.name,
+          url: `${SITE_METADATA.url}/`,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_METADATA.url}/icon-512x512.png`,
+          },
+        },
         isPartOf: { '@id': `${SITE_METADATA.url}/#website` },
       },
       {
@@ -112,9 +142,14 @@ export default function UkLegalStatusPage() {
 
       {/* Hero Header */}
       <div className="bg-white rounded-3xl border border-zinc-200/90 p-6 sm:p-10 shadow-sm space-y-4 relative overflow-hidden bg-amino-backbone bg-washout-formula">
-        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">
-          <Scale className="w-3.5 h-3.5" />
-          <span>Statutory Classification &amp; Judicial Precedent</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">
+            <Scale className="w-3.5 h-3.5" />
+            <span>Statutory Classification &amp; Judicial Precedent</span>
+          </div>
+          <span className="text-xs font-mono text-zinc-600">
+            Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+          </span>
         </div>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-zinc-950 tracking-tight">
           UK Legal Status &amp; Schedules Matrix

@@ -102,7 +102,9 @@ export default function RootLayout({
         '@type': 'ResearchOrganization',
         '@id': 'https://trustlypharma.uk/#organization',
         name: 'Trustly Pharma',
+        legalName: 'Trustly Pharma Analytical Reference Directory',
         url: 'https://trustlypharma.uk/',
+        foundingDate: '2024-01-15',
         logo: {
           '@type': 'ImageObject',
           url: 'https://trustlypharma.uk/icon-512x512.png',
@@ -111,11 +113,24 @@ export default function RootLayout({
         },
         description:
           'Curated molecular profiles, CAS registry numbers, amino acid sequence structures, and peer-reviewed PubMed citations for synthetic research peptides.',
+        publishingPrinciples: 'https://trustlypharma.uk/verification/',
         sameAs: [
           'https://pubchem.ncbi.nlm.nih.gov/',
           'https://www.uniprot.org/',
           'https://pubmed.ncbi.nlm.nih.gov/',
         ],
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'London',
+          addressCountry: 'GB',
+        },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'laboratory inquiries',
+          email: 'curation@trustlypharma.uk',
+          url: 'https://trustlypharma.uk/contact/',
+          availableLanguage: 'English',
+        },
         areaServed: {
           '@type': 'AdministrativeArea',
           name: 'United Kingdom',

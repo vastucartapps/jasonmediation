@@ -9,6 +9,11 @@ import {
 } from '@/data/compounds';
 import { SITE_METADATA } from '@/data/site';
 import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '@/data/freshness';
+import {
   ShieldCheck,
   FlaskConical,
   Activity,
@@ -53,6 +58,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     path: `/peptides/${compound.slug}/`,
     type: 'article',
+    publishedTime: SITE_LAST_PUBLISHED_ISO,
+    modifiedTime: SITE_LAST_MODIFIED_ISO,
     imageAlt: `${compound.name} Chemical Monograph`,
   });
 }
@@ -165,8 +172,8 @@ export default async function CompoundPage({ params }: PageProps) {
         headline: `${compound.name}: Biochemical Mechanism of Action and Preclinical Evaluation`,
         description: compound.shortOverview,
         image: [`${SITE_METADATA.url}/icon-512x512.png`],
-        datePublished: '2025-01-15T08:00:00+00:00',
-        dateModified: '2026-10-12T00:00:00+00:00',
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
         author: {
           '@type': 'Organization',
           name: 'Peptides-UK Laboratory Editorial Board',
@@ -279,6 +286,9 @@ export default async function CompoundPage({ params }: PageProps) {
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-50 text-amber-900 border border-amber-300 shadow-2xs">
                 In Vitro Laboratory Only
+              </span>
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                Reviewed <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
               </span>
             </div>
 

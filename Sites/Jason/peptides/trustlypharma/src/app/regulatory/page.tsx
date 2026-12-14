@@ -1,6 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '../../data/freshness';
+import {
   REGULATORS,
   UK_REGULATOR_STATEMENTS_2026,
   OFFICIAL_REGULATORY_SOURCES,
@@ -32,7 +37,9 @@ export const metadata: Metadata = {
       'Official UK regulatory framework for research peptides and GLP-1 medicines: MHRA, WADA, FDA, EMA, and ASA statutory policies and primary citations.',
     url: 'https://trustlypharma.uk/regulatory/',
     siteName: 'Trustly Pharma',
-    type: 'website',
+    type: 'article',
+    publishedTime: SITE_LAST_PUBLISHED_ISO,
+    modifiedTime: SITE_LAST_MODIFIED_ISO,
     images: [
       {
         url: 'https://trustlypharma.uk/icon-512x512.png',
@@ -75,6 +82,37 @@ export default function RegulatoryHubPage() {
         '@id': 'https://trustlypharma.uk/#website',
         url: 'https://trustlypharma.uk',
         name: 'Trustly Pharma',
+      },
+      {
+        '@type': ['Article', 'MedicalWebPage'],
+        '@id': 'https://trustlypharma.uk/regulatory/#webpage',
+        url: 'https://trustlypharma.uk/regulatory/',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': 'https://trustlypharma.uk/regulatory/',
+        },
+        headline: 'UK Regulatory Framework for Peptides',
+        name: 'UK Regulatory Framework for Peptides',
+        description:
+          'Official UK regulatory framework for research peptides and GLP-1 medicines: MHRA, WADA, FDA, EMA, and ASA statutory policies and primary citations.',
+        image: ['https://trustlypharma.uk/icon-512x512.png'],
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
+        author: {
+          '@type': 'Organization',
+          name: 'Trustly Pharma Analytical Board',
+          url: 'https://trustlypharma.uk/about/',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Trustly Pharma',
+          url: 'https://trustlypharma.uk/',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://trustlypharma.uk/icon-512x512.png',
+          },
+        },
+        isPartOf: { '@id': 'https://trustlypharma.uk/#website' },
       },
       {
         '@type': 'GovernmentService',
@@ -145,7 +183,7 @@ export default function RegulatoryHubPage() {
               Five regulators set the rules for peptides, collagen and GLP-1 medicines in the UK. We track what they are saying, in plain English, and link to the primary sources.
             </p>
             <p className="text-xs font-mono text-slate-400 pt-1">
-              Last updated: 06 October 2026. Editorial commentary, not legal advice.
+              Last updated: <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>. Editorial commentary, not legal advice.
             </p>
           </div>
 

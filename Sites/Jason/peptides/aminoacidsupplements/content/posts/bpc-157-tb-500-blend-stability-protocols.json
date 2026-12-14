@@ -238,8 +238,10 @@
       "publication": "UK Statutory Instruments",
       "year": "2012",
       "pmid": "Schedule 1",
-      "url": "https://www.legislation.gov.uk/uksi/2012/1916/contents/made"
+      "url": "https://www.legislation.gov.uk/uksi/2012/1916/contents"
     }
   ],
-  "statutoryDisclaimer": "This technical monograph is published strictly for in vitro laboratory research, analytical reference calibration, and chemical characterization in accordance with the UK Human Medicines Regulations 2012."
+  "statutoryDisclaimer": "This technical monograph is published strictly for in vitro laboratory research, analytical reference calibration, and chemical characterization in accordance with the UK Human Medicines Regulations 2012.",
+  "isoDate": "2026-10-19T09:00:00+00:00",
+  "isoModified": "2026-12-14T09:00:00+00:00"
 }

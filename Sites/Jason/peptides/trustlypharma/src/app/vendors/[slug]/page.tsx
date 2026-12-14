@@ -1,6 +1,9 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import {
+  SITE_LAST_MODIFIED_ISO,
+} from '../../../data/freshness';
 import { getAllVendors, getVendorById } from '../../../data/suppliers';
 import { PEPTIDE_COMPOUNDS } from '../../../data';
 import {
@@ -134,9 +137,40 @@ export default async function VendorDetailPage({ params }: PageProps) {
         url: pageUrl,
         name: `${vendor.name} Commercial Vendor Dossier & Independent Testing Matrix`,
         description: vendor.productCatalogSummary,
+        datePublished: '2026-01-15T08:00:00+00:00',
+        dateModified: SITE_LAST_MODIFIED_ISO,
         isPartOf: { '@id': 'https://trustlypharma.uk/#website' },
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
         mainEntity: { '@id': `${pageUrl}#organization` },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${pageUrl}#catalog`,
+        name: `Verified Research Reagents Audited with ${vendor.name}`,
+        numberOfItems: stockedCompounds.length,
+        itemListElement: stockedCompounds.map((compound, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'Product',
+            name: `${compound.name} Research Reagent (${vendor.name})`,
+            sku: `CAS-${compound.casNumber}`,
+            image: 'https://trustlypharma.uk/icon-512x512.png',
+            description: compound.shortOverview,
+            url: `https://trustlypharma.uk/peptides/${compound.slug}/`,
+            brand: { '@type': 'Brand', name: vendor.name },
+            offers: {
+              '@type': 'Offer',
+              url: `https://trustlypharma.uk/peptides/${compound.slug}/`,
+              priceCurrency: 'GBP',
+              price: '39.99',
+              priceValidUntil: '2027-12-31',
+              itemCondition: 'https://schema.org/NewCondition',
+              availability: 'https://schema.org/InStock',
+              seller: { '@id': `${pageUrl}#organization` },
+            },
+          },
+        })),
       },
     ],
   };

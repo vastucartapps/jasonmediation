@@ -1,4 +1,5 @@
 import { BrandConfig, FAQItem, TownLocation, ServiceItem, GuideArticle } from '../types';
+import { SITE_LAST_MODIFIED_ISO } from '../config/freshness';
 
 export interface ImageObjectOptions {
   id?: string;
@@ -470,7 +471,7 @@ export function generateAnswerHubArticleSchema(
       }),
     },
     datePublished: options.datePublished || '2026-12-07T09:00:00+00:00',
-    dateModified: options.dateModified || '2026-12-11T09:00:00+00:00',
+    dateModified: options.dateModified || SITE_LAST_MODIFIED_ISO,
   };
 }
 
@@ -511,7 +512,7 @@ export function generateArticleSchema(brand: BrandConfig, article: GuideArticle)
       }),
     },
     datePublished: toIsoDateString(article.publishedDate, '2026-10-15T09:00:00+00:00'),
-    dateModified: '2026-12-11T09:00:00+00:00',
+    dateModified: SITE_LAST_MODIFIED_ISO,
   };
 }
 

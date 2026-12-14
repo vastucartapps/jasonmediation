@@ -362,11 +362,12 @@ def audit_site(site_dir):
                         has_graph = True
                     for node in nodes:
                         ntype = node.get("@type", "")
-                        if "Organization" in ntype or ntype == "Organization":
+                        ntypes = ntype if isinstance(ntype, list) else [ntype]
+                        if any(t in ("Organization",) for t in ntypes):
                             has_org = True
-                        if ntype == "WebApplication" and "aggregateRating" not in node and "review" not in node:
+                        if "WebApplication" in ntypes and "aggregateRating" not in node and "review" not in node:
                             has_bare_web_app = True
-                        if ntype in ("Article", "BlogPosting", "NewsArticle") and node.get("datePublished") and node.get("dateModified"):
+                        if any(t in ("Article", "BlogPosting", "NewsArticle", "ScholarlyArticle", "TechArticle") for t in ntypes) and node.get("datePublished") and node.get("dateModified"):
                             has_article_with_dates = True
                 except Exception:
                     pass

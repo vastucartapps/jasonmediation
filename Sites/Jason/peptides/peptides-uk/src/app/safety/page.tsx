@@ -3,6 +3,11 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SITE_METADATA } from '@/data/site';
 import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '@/data/freshness';
+import {
   ShieldAlert,
   AlertTriangle,
   FlaskConical,
@@ -29,6 +34,9 @@ export const metadata: Metadata = constructMetadata({
   description:
     'UK laboratory chemical safety protocols under COSHH 2002: PPE specifications, spill response, exposure protocols, and hazardous waste disposal.',
   path: '/safety/',
+  type: 'article',
+  publishedTime: SITE_LAST_PUBLISHED_ISO,
+  modifiedTime: SITE_LAST_MODIFIED_ISO,
 });
 
 export default function SafetyPage() {
@@ -42,12 +50,34 @@ export default function SafetyPage() {
         name: SITE_METADATA.name,
       },
       {
-        '@type': 'MedicalWebPage',
+        '@type': ['Article', 'MedicalWebPage'],
         '@id': `${SITE_METADATA.url}/safety/#webpage`,
         url: `${SITE_METADATA.url}/safety/`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `${SITE_METADATA.url}/safety/`,
+        },
+        headline: 'COSHH Chemical Safety & Laboratory Handling Protocols',
         name: 'COSHH Chemical Safety & Laboratory Handling Protocols',
         description:
           'Standard operating procedures for chemical hazard containment, personal protective equipment, and emergency response in UK research facilities.',
+        image: [`${SITE_METADATA.url}/icon-512x512.png`],
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
+        author: {
+          '@type': 'Organization',
+          name: 'Peptides-UK.org Academic Editorial Desk',
+          url: `${SITE_METADATA.url}/about/`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_METADATA.name,
+          url: `${SITE_METADATA.url}/`,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_METADATA.url}/icon-512x512.png`,
+          },
+        },
         isPartOf: { '@id': `${SITE_METADATA.url}/#website` },
       },
       {
@@ -87,9 +117,14 @@ export default function SafetyPage() {
 
       {/* Hero Header */}
       <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm space-y-4 relative overflow-hidden bg-benzene-washout">
-        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200/80">
-          <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
-          <span>Statutory Health &amp; Safety Executive (HSE) Compliance</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200/80">
+            <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
+            <span>Statutory Health &amp; Safety Executive (HSE) Compliance</span>
+          </div>
+          <span className="text-xs font-mono text-slate-600">
+            Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+          </span>
         </div>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
           COSHH Laboratory Safety &amp; Handling Standards

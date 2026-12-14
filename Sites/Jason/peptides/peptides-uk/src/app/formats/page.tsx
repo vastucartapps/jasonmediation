@@ -2,6 +2,11 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SITE_METADATA } from '@/data/site';
+import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '@/data/freshness';
 import { FORMAT_PROFILES } from '@/data/formats';
 import {
   Package,
@@ -24,6 +29,9 @@ export const metadata: Metadata = constructMetadata({
   description:
     'Technical guide to peptide physical formats: lyophilized vials, pre-metered pen cartridges, and research stacks with cold-chain stability metrics.',
   path: '/formats/',
+  type: 'article',
+  publishedTime: SITE_LAST_PUBLISHED_ISO,
+  modifiedTime: SITE_LAST_MODIFIED_ISO,
 });
 
 export default function FormatsPage() {
@@ -37,12 +45,34 @@ export default function FormatsPage() {
         name: SITE_METADATA.name,
       },
       {
-        '@type': 'MedicalWebPage',
+        '@type': ['Article', 'MedicalWebPage'],
         '@id': `${SITE_METADATA.url}/formats/#webpage`,
         url: `${SITE_METADATA.url}/formats/`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `${SITE_METADATA.url}/formats/`,
+        },
+        headline: 'Peptide Formats & Laboratory Vial Specifications',
         name: 'Peptide Formats & Laboratory Vial Specifications',
         description:
           'Comprehensive technical dossier on physical peptide delivery formats, glass vial types, cold-chain storage parameters, and reconstitution requirements.',
+        image: [`${SITE_METADATA.url}/icon-512x512.png`],
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
+        author: {
+          '@type': 'Organization',
+          name: 'Peptides-UK.org Academic Editorial Desk',
+          url: `${SITE_METADATA.url}/about/`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_METADATA.name,
+          url: `${SITE_METADATA.url}/`,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_METADATA.url}/icon-512x512.png`,
+          },
+        },
         isPartOf: { '@id': `${SITE_METADATA.url}/#website` },
       },
       {
@@ -82,9 +112,14 @@ export default function FormatsPage() {
 
       {/* Hero Header */}
       <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm space-y-4 relative overflow-hidden bg-chem-lattice">
-        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/80">
-          <Package className="w-3.5 h-3.5" />
-          <span>Vial &amp; Cartridge Physical Formats</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/80">
+            <Package className="w-3.5 h-3.5" />
+            <span>Vial &amp; Cartridge Physical Formats</span>
+          </div>
+          <span className="text-xs font-mono text-slate-600">
+            Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+          </span>
         </div>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
           Peptide Delivery Formats &amp; Specifications

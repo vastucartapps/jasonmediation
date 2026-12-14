@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getBlogPostBySlug, getAllBlogSlugs, getAllBlogPosts } from '@/lib/blog';
 import { constructMetadata } from '@/lib/metadata';
+import { SITE_METADATA } from '@/data/site';
+import { SITE_LAST_MODIFIED_ISO, SITE_LAST_MODIFIED_DISPLAY } from '@/data/freshness';
 import {
   Calendar,
   Clock,
@@ -25,16 +27,31 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+function toIsoPublishDate(post: { isoDate?: string; publishedDate?: string }): string {
+  if (post.isoDate) return post.isoDate;
+  if (post.publishedDate) {
+    const parsed = new Date(post.publishedDate);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString().split('.')[0] + '+00:00';
+    }
+  }
+  return '2026-10-19T09:00:00+00:00';
+}
+
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
   if (!post) return {};
+
+  const pubIso = toIsoPublishDate(post);
 
   return constructMetadata({
     title: post.metaTitle || post.title,
     description: post.metaDescription || post.tldr,
     path: `/blog/${slug}/`,
     type: 'article',
+    publishedTime: pubIso,
+    modifiedTime: SITE_LAST_MODIFIED_ISO,
     image: post.heroImage?.url,
     imageAlt: post.heroImage?.alt,
   });
@@ -49,25 +66,41 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   const allPosts = getAllBlogPosts().filter((p) => p.slug !== slug);
+  const pubIso = toIsoPublishDate(post);
+  const heroImageUrl = post.heroImage?.url
+    ? `${SITE_METADATA.url}${post.heroImage.url.startsWith('/') ? post.heroImage.url : `/${post.heroImage.url}`}`
+    : `${SITE_METADATA.url}/icon-512x512.png`;
 
   const postJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'MedicalWebPage',
+        '@type': ['Article', 'MedicalWebPage'],
         '@id': `https://aminoacidsupplements.co/blog/${post.slug}/#webpage`,
         url: `https://aminoacidsupplements.co/blog/${post.slug}/`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `https://aminoacidsupplements.co/blog/${post.slug}/`,
+        },
+        headline: post.title,
         name: post.title,
         description: post.metaDescription,
-        datePublished: post.isoDate,
-        dateModified: post.isoDate,
+        image: [heroImageUrl],
+        datePublished: pubIso,
+        dateModified: SITE_LAST_MODIFIED_ISO,
         author: {
           '@type': 'Organization',
           name: 'AminoAcidSupplements.co Academic Editorial Desk',
+          url: `${SITE_METADATA.url}/about/`,
         },
         publisher: {
           '@type': 'Organization',
           name: 'AminoAcidSupplements.co',
+          url: `${SITE_METADATA.url}/`,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_METADATA.url}/icon-512x512.png`,
+          },
         },
         about: {
           '@type': 'ChemicalSubstance',
@@ -149,15 +182,20 @@ export default async function BlogPostPage({ params }: Props) {
             </ol>
           </nav>
 
-          <div className="flex items-center gap-2.5 text-xs font-mono">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
             <span className="badge-amino-indigo text-[11px] py-0.5 px-2.5">{post.clusterName}</span>
             <span className="text-zinc-500 font-semibold flex items-center gap-1">
               <Clock className="w-3 h-3 text-indigo-700" />
               {post.readingTime}
             </span>
-            <span className="text-zinc-500 font-semibold hidden md:flex items-center gap-1">
+            <span className="text-zinc-500 font-semibold flex items-center gap-1">
               <Calendar className="w-3 h-3 text-orange-700" />
-              {post.publishedDate}
+              <span>
+                Published <time dateTime={pubIso}>{post.publishedDate}</time>
+              </span>
+            </span>
+            <span className="text-zinc-500 font-semibold hidden md:flex items-center gap-1">
+              &bull; Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
             </span>
           </div>
         </div>

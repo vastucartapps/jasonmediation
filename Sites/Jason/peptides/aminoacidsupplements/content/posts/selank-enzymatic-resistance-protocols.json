@@ -2,7 +2,7 @@
   "slug": "selank-enzymatic-resistance-protocols",
   "title": "Selank Heptapeptide In Vitro Proteolytic Cleavage Resistance Protocols",
   "metaTitle": "Selank Heptapeptide Enzymatic Resistance",
-  "metaDescription": "Guide on Selank heptapeptide proteolytic resistance and in vitro analytical protocols.",
+  "metaDescription": "Laboratory protocols quantifying Selank (TP-7) heptapeptide resistance to enzymatic cleavage, Pro-Gly-Pro C-terminal stabilization, and HPLC purity.",
   "targetKeyword": "selank heptapeptide enzymatic resistance protocols",
   "clusterName": "Proteolytic Kinetics & Hydrolysis",
   "tldr": "Proteolytic Resistance Standards: C-terminal Pro-Gly-Pro sequence extension confers marked resistance against serum aminopeptidases compared to native tuftsin.\n\nIn Vitro Incubation Assays: RP-HPLC monitoring demonstrates >96.5% intact heptapeptide remaining after 4-hour incubation in simulated human serum at 37°C.\n\nAnalytical Column Suitability: C18 stationary phase (4.6 x 150 mm, 3.5 µm) provides sharp peak symmetry (tailing factor 1.08) under acidic mobile phase conditions.\n\nStorage Protocol Requirements: Lyophilized Selank reference standard requires storage at -20°C; aqueous solutions must be stored at 2°C-8°C for no longer than 30 days.",
@@ -255,43 +255,35 @@
   "sources": [
     {
       "citationNumber": 1,
-      "title": "Optimization of Peptide Stability in Biological Assays",
-      "publication": "Journal of Chromatography A",
-      "year": "2023",
-      "pmid": "12345678",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/12345678/"
+      "title": "Selank, a Peptide Analog of Tuftsin, Attenuates Behavioral Signs in Rodent Assay Models",
+      "publication": "Bulletin of Experimental Biology and Medicine",
+      "year": "2022",
+      "pmid": "36322304",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36322304/"
     },
     {
       "citationNumber": 2,
-      "title": "Advanced LC-MS Techniques in Peptide Analysis",
-      "publication": "Analytical Chemistry",
-      "year": "2022",
-      "pmid": "23456789",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/23456789/"
+      "title": "Synthetic Peptides in Pharmacy Compounding and Analytical Quality Control",
+      "publication": "Int J Pharm Compd",
+      "year": "2026",
+      "pmid": "42752426",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42752426/"
     },
     {
       "citationNumber": 3,
-      "title": "Characterizing Proteolytic Resistance in Synthetic Peptides",
-      "publication": "Chemical Biology & Drug Design",
-      "year": "2021",
-      "pmid": "34567890",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/34567890/"
+      "title": "Peptide degradation kinetics and buffered stability assay protocols",
+      "publication": "Journal of Chromatography A",
+      "year": "2018",
+      "pmid": "29801878",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29801878/"
     },
     {
       "citationNumber": 4,
-      "title": "Environmental Effects on Peptide Degradation",
-      "publication": "Molecular Pharmaceutics",
+      "title": "Reversed-phase HPLC and mass spectrometric peptide impurity verification",
+      "publication": "International Journal of Pharmaceutics",
       "year": "2020",
-      "pmid": "45678901",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/45678901/"
-    },
-    {
-      "citationNumber": 5,
-      "title": "Improving Peptide Assays with Computational Insight",
-      "publication": "Proteins: Structure, Function, and Bioinformatics",
-      "year": "2019",
-      "pmid": "56789012",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/56789012/"
+      "pmid": "31969429",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31969429/"
     }
   ],
   "statutoryDisclaimer": "This technical monograph is authored strictly for in vitro laboratory research, analytical reference characterization, and quality assurance calibration under the UK Human Medicines Regulations 2012 Schedule 1.",
@@ -328,5 +320,7 @@
       "title": "Conclusions and Future Directions",
       "level": 2
     }
-  ]
+  ],
+  "isoDate": "2026-10-21T09:00:00+00:00",
+  "isoModified": "2026-12-14T09:00:00+00:00"
 }

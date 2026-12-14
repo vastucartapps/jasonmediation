@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrandConfig } from '../../types';
+import { SITE_LAST_MODIFIED_ISO, SITE_LAST_MODIFIED_DISPLAY } from '../../config/freshness';
 import { Breadcrumbs } from '../Breadcrumbs';
 import { generateWebApplicationSchema } from '../../seo/schema';
 import { TOOL_GUIDES } from '../../data/tool-guides';
@@ -60,6 +61,9 @@ export const ToolPageShell: React.FC<ToolPageShellProps> = ({
             </h1>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
               {heroIntro}
+            </p>
+            <p className="mt-3 text-xs font-medium text-slate-400">
+              Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
             </p>
           </div>
         </div>

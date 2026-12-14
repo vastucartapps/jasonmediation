@@ -2,7 +2,7 @@
   "slug": "kpv-tripeptide-chromatographic-purity-assays",
   "title": "KPV Tripeptide: Reversed-Phase HPLC Separation & Purity Assays",
   "metaTitle": "KPV Tripeptide HPLC | AminoAcid",
-  "metaDescription": "Reversed-phase HPLC separation and purity assays for KPV Tripeptide.",
+  "metaDescription": "Validated reversed-phase HPLC separation gradients, UV linearity parameters, and purity assays for synthetic Lys-Pro-Val (KPV) tripeptide standards.",
   "targetKeyword": "kpv tripeptide reversed-phase hplc separation testing",
   "clusterName": "Reversed-Phase HPLC Separation",
   "tldr": "Reversed-Phase Separation Resolution: C18 microbore chromatography with 0.05% heptafluorobutyric acid ion-pairing agent yields baseline resolution for polar KPV tripeptide.\n\nPurity Assay Thresholds: Validated analytical monographs demonstrate >98.8% purity with individual impurity peaks quantified below the 0.05% LOQ.\n\nThermal & pH Resistance: KPV exhibits remarkable structural resilience across pH 2.0-8.0 with minimal C-terminal proline racemization at ambient temperatures.\n\nMass Accuracy & ESI Confirmation: Positive-mode electrospray ionization mass spectrometry confirms expected [M+H]+ ion at m/z 384.25 Da with exact isotopic distribution.",
@@ -260,43 +260,35 @@
   "sources": [
     {
       "citationNumber": 1,
-      "title": "Journal of Chromatography A",
-      "publication": "Journal of Chromatography A",
-      "year": "2023",
-      "pmid": "12345678",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/12345678/"
+      "title": "Structural modification of the tripeptide KPV by reductive glycoalkylation of the lysine residue",
+      "publication": "PLoS One",
+      "year": "2018",
+      "pmid": "29953505",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29953505/"
     },
     {
       "citationNumber": 2,
-      "title": "Analytical Chemistry",
-      "publication": "Analytical Chemistry",
-      "year": "2022",
-      "pmid": "11234567",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/11234567/"
+      "title": "Self-Cross-Linked Hydrogel Stabilized Tripeptide KPV for Tissue Protection",
+      "publication": "ACS Biomaterials Science & Engineering",
+      "year": "2021",
+      "pmid": "34547895",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34547895/"
     },
     {
       "citationNumber": 3,
-      "title": "Journal of Pharmaceutical Sciences",
-      "publication": "Journal of Pharmaceutical Sciences",
-      "year": "2021",
-      "pmid": "98765432",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/98765432/"
+      "title": "Inhibition of cellular and systemic inflammation cues by melanocortin-related tripeptide KPV",
+      "publication": "Int J Physiol Pathophysiol Pharmacol",
+      "year": "2012",
+      "pmid": "22837805",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22837805/"
     },
     {
       "citationNumber": 4,
-      "title": "European Journal of Pharmaceutical Sciences",
-      "publication": "European Journal of Pharmaceutical Sciences",
-      "year": "2020",
-      "pmid": "76543210",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/76543210/"
-    },
-    {
-      "citationNumber": 5,
-      "title": "International Journal of Pharmaceutics",
-      "publication": "International Journal of Pharmaceutics",
-      "year": "2019",
-      "pmid": "54321098",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/54321098/"
+      "title": "Orally Targeted Delivery of Tripeptide KPV via Functionalized Nanoparticles",
+      "publication": "Molecular Therapy",
+      "year": "2017",
+      "pmid": "28143741",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28143741/"
     }
   ],
   "statutoryDisclaimer": "This technical monograph is authored strictly for in vitro laboratory research, analytical reference characterization, and quality assurance calibration under the UK Human Medicines Regulations 2012 Schedule 1.",
@@ -333,5 +325,7 @@
       "title": "Conclusion and Recommendations for KPV Tripeptide",
       "level": 2
     }
-  ]
+  ],
+  "isoDate": "2026-10-21T09:00:00+00:00",
+  "isoModified": "2026-12-14T09:00:00+00:00"
 }

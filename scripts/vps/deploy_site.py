@@ -90,7 +90,11 @@ def verify_local_export(key, out_dir: Path, run_gatekeeper: bool):
             if re.search(rf'<input[^>]+type=["\']hidden["\'][^>]+name=["\']{hidden_name}["\']', txt, re.I):
                 raise RuntimeError(f'[{key}] {rel}: Legacy FormSubmit hidden input {hidden_name} detected')
         if re.search(r'<meta[^>]+property=["\']og:type["\'][^>]+content=["\']article["\']', txt, re.I):
-            if '"@type":"Article"' not in txt and '"@type": "Article"' not in txt:
+            has_article_type = re.search(
+                r'"@type"\s*:\s*(?:\[[^\]]*"(?:Article|ScholarlyArticle|TechArticle|BlogPosting|NewsArticle)"|"(?:Article|ScholarlyArticle|TechArticle|BlogPosting|NewsArticle)")',
+                txt,
+            )
+            if not has_article_type:
                 raise RuntimeError(f'[{key}] {rel}: og:type=article missing Article JSON-LD schema')
             if '"datePublished"' not in txt or '"dateModified"' not in txt:
                 raise RuntimeError(f'[{key}] {rel}: Article JSON-LD missing datePublished or dateModified')

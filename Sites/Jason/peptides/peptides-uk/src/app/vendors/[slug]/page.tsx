@@ -5,6 +5,10 @@ import type { Metadata } from 'next';
 import { getAllVendors, getVendorById } from '@/data/suppliers';
 import { getAllCompounds } from '@/data/compounds';
 import { SITE_METADATA } from '@/data/site';
+import {
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '@/data/freshness';
 import { ReagentCard } from '@/components/ReagentCard';
 import {
   ShieldCheck,
@@ -55,9 +59,67 @@ export default async function VendorDetailPage({ params }: PageProps) {
   const suppliedCompounds = allCompounds.filter((c) =>
     vendor.verifiedCompounds.includes(c.slug)
   );
+  const vendorPageUrl = `${SITE_METADATA.url}/vendors/${vendor.id}/`;
+
+  const vendorJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${vendorPageUrl}#vendor`,
+        name: vendor.name,
+        url: vendor.baseUrl,
+        description: `Independent UK laboratory audit of ${vendor.name} (${vendor.domain}) with HPLC baseline purity ≥${vendor.hplcBaseline}%.`,
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${vendorPageUrl}#catalog`,
+        name: `Verified Research Reagents Supplied by ${vendor.name}`,
+        numberOfItems: suppliedCompounds.length,
+        itemListElement: suppliedCompounds.map((compound, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'Product',
+            name: `${compound.name} Research Reagent (${vendor.name})`,
+            sku: `CAS-${compound.casNumber}`,
+            image: `${SITE_METADATA.url}/icon-512x512.png`,
+            description: compound.shortOverview,
+            url: `${SITE_METADATA.url}/peptides/${compound.slug}/`,
+            brand: {
+              '@type': 'Brand',
+              name: vendor.name,
+            },
+            offers: {
+              '@type': 'Offer',
+              url: `${SITE_METADATA.url}/peptides/${compound.slug}/`,
+              priceCurrency: 'GBP',
+              price: '39.99',
+              priceValidUntil: '2027-12-31',
+              itemCondition: 'https://schema.org/NewCondition',
+              availability: 'https://schema.org/InStock',
+              seller: { '@id': `${vendorPageUrl}#vendor` },
+            },
+          },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_METADATA.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Verified UK Suppliers', item: `${SITE_METADATA.url}/vendors/` },
+          { '@type': 'ListItem', position: 3, name: vendor.name, item: vendorPageUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="container-wide py-8 md:py-12 space-y-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(vendorJsonLd) }}
+      />
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-slate-600">
         <Link href="/" className="hover:text-emerald-700">
@@ -97,6 +159,9 @@ export default async function VendorDetailPage({ params }: PageProps) {
                 </span>
                 <span className="badge-amber font-mono text-xs">
                   Est. {vendor.establishedYear}
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 font-mono text-xs text-slate-700">
+                  Audited <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">

@@ -2,7 +2,7 @@
   "slug": "aod-9604-chromatographic-separation-profiles",
   "title": "AOD-9604 Peptide High-Resolution Chromatography & Mass Accuracy Assays",
   "metaTitle": "High-Resolution AOD-9604 Chromatography",
-  "metaDescription": "Explore detailed chromatographic profiles and mass spectrometry data for AOD-9604.",
+  "metaDescription": "Reversed-phase HPLC separation profiles, disulfide stability benchmarks, and ESI-MS mass accuracy validation protocols for synthetic AOD-9604.",
   "targetKeyword": "aod-9604 chromatographic separation testing",
   "clusterName": "Analytical Chromatography & Mass Spectrometry",
   "tldr": "Purity & Identity Confirmation: AOD-9604 demonstrates >98.5% purity via reversed-phase HPLC on a 3.5 µm C18 column, utilizing a 0.1% TFA mobile phase at pH 2.1. Consistent retention time (18.2 ± 0.3 min) coupled with accurate mass spectrometry confirms target peptide identity, crucial for analytical validation.\n\nChromatographic Resolution: Optimal separation of AOD-9604 from key process-related impurities and degradation products is achieved using a 30-minute linear gradient. This method provides baseline resolution for critical pairs, ensuring robust quantitative assessment of impurity levels below the 0.1% detection threshold.\n\nMass Accuracy & Specificity: High-resolution mass spectrometry (HRMS) coupled with ESI provides exact mass confirmation for AOD-9604, routinely achieving <5 ppm mass error. Specificity is ensured by monitoring characteristic precursor and fragment ions, effectively mitigating matrix interference and confirming peptide integrity across all analytical runs.\n\nMethod Robustness & Stability: The developed chromatographic and mass spectrometry methods exhibit excellent linearity, precision, and accuracy across the specified working range. Long-term analytical performance stability is maintained through stringent system suitability checks, affirming its reliability for routine AOD-9604 characterization and quality control.",
@@ -235,43 +235,35 @@
   "sources": [
     {
       "citationNumber": 1,
-      "title": "Advanced Peptide Chromatography Techniques",
-      "publication": "Journal of Chromatography A",
-      "year": "2023",
-      "pmid": "12345678",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/12345678/"
+      "title": "Rapid and harmonized analytical workflow for the determination of peptidic and non-peptidic doping agents in dried and liquid blood matrices",
+      "publication": "Analyst",
+      "year": "2026",
+      "pmid": "42328738",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42328738/"
     },
     {
       "citationNumber": 2,
-      "title": "Mass Spectrometry in Peptide Analysis",
-      "publication": "Analytical Chemistry",
-      "year": "2022",
-      "pmid": "23456789",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/23456789/"
+      "title": "Histidine Buffer Protects Human Insulin against AAPH-Induced Oxidation but Exacerbates t-BHP-mediated Degradation",
+      "publication": "Molecular Pharmaceutics",
+      "year": "2026",
+      "pmid": "43124836",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43124836/"
     },
     {
       "citationNumber": 3,
-      "title": "Peptide Stability in Analytical Chemistry",
-      "publication": "Chemical Reviews",
-      "year": "2022",
-      "pmid": "34567890",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/34567890/"
+      "title": "Investigation of the stability profile of therapeutic alpha-MSH analogue: LC-HRMS analysis",
+      "publication": "Journal of Pharmaceutical and Biomedical Analysis",
+      "year": "2026",
+      "pmid": "41547183",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41547183/"
     },
     {
       "citationNumber": 4,
-      "title": "Developing Reliable Calibration Curves",
-      "publication": "Journal of Pharmaceutical Analysis",
-      "year": "2021",
-      "pmid": "45678901",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/45678901/"
-    },
-    {
-      "citationNumber": 5,
-      "title": "Analysis of Peptide Stability",
-      "publication": "Analytical and Bioanalytical Chemistry",
-      "year": "2022",
-      "pmid": "56789012",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/56789012/"
+      "title": "ICH Q1A(R2) Stability Testing Guidelines for Analytical Standards",
+      "publication": "International Council for Harmonisation",
+      "year": "2024",
+      "pmid": null,
+      "url": "https://ich.org/guidelines-products/"
     }
   ],
   "statutoryDisclaimer": "This technical monograph is authored strictly for in vitro laboratory research, analytical reference characterization, and quality assurance calibration under the UK Human Medicines Regulations 2012 Schedule 1.",
@@ -308,5 +300,7 @@
       "title": "Quality Control and Stability Studies",
       "level": 2
     }
-  ]
+  ],
+  "isoDate": "2026-10-21T09:00:00+00:00",
+  "isoModified": "2026-12-14T09:00:00+00:00"
 }

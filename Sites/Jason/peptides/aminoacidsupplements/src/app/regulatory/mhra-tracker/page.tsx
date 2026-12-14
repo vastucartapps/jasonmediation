@@ -3,6 +3,11 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SITE_METADATA } from '@/data/site';
 import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '@/data/freshness';
+import {
   MHRA_TRACKER_STATS,
   MHRA_FULL_90DAY_RECORDS,
   MHRA_TRACKER_EVENTS,
@@ -32,6 +37,9 @@ export const metadata: Metadata = constructMetadata({
   description:
     'Rolling 90-day archive of MHRA drug safety updates, warning letters, and border enforcement notices concerning research peptides in the United Kingdom.',
   path: '/regulatory/mhra-tracker/',
+  type: 'article',
+  publishedTime: SITE_LAST_PUBLISHED_ISO,
+  modifiedTime: SITE_LAST_MODIFIED_ISO,
 });
 
 export default function MhraTrackerPage() {
@@ -49,12 +57,34 @@ export default function MhraTrackerPage() {
         name: SITE_METADATA.name,
       },
       {
-        '@type': 'MedicalWebPage',
+        '@type': ['Article', 'MedicalWebPage'],
         '@id': `${SITE_METADATA.url}/regulatory/mhra-tracker/#webpage`,
         url: `${SITE_METADATA.url}/regulatory/mhra-tracker/`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `${SITE_METADATA.url}/regulatory/mhra-tracker/`,
+        },
+        headline: 'MHRA Enforcement and Safety Tracker',
         name: 'MHRA Enforcement and Safety Tracker',
         description:
           'Rolling 90-day archive of MHRA drug safety updates and enforcement actions regarding synthetic peptide compounds.',
+        image: [`${SITE_METADATA.url}/icon-512x512.png`],
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
+        author: {
+          '@type': 'Organization',
+          name: 'AminoAcidSupplements.co Academic Editorial Desk',
+          url: `${SITE_METADATA.url}/about/`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_METADATA.name,
+          url: `${SITE_METADATA.url}/`,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_METADATA.url}/icon-512x512.png`,
+          },
+        },
         isPartOf: { '@id': `${SITE_METADATA.url}/#website` },
       },
       {
@@ -102,9 +132,14 @@ export default function MhraTrackerPage() {
 
       {/* Hero Header */}
       <div className="bg-white rounded-3xl border border-zinc-200/90 p-6 sm:p-10 shadow-sm space-y-4 relative overflow-hidden bg-amino-backbone bg-washout-formula">
-        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-red-700 bg-red-50 px-3 py-1 rounded-full border border-red-200/80">
-          <ShieldAlert className="w-3.5 h-3.5 text-red-600" />
-          <span>UK Enforcement Intelligence Feed</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-red-700 bg-red-50 px-3 py-1 rounded-full border border-red-200/80">
+            <ShieldAlert className="w-3.5 h-3.5 text-red-600" />
+            <span>UK Enforcement Intelligence Feed</span>
+          </div>
+          <span className="text-xs font-mono text-zinc-600">
+            Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+          </span>
         </div>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-zinc-950 tracking-tight">
           MHRA Peptide Regulatory Tracker

@@ -11,6 +11,7 @@ import {
   generateFAQSchema,
   generateDefinedTermSetSchema,
   toIsoDateString,
+  SITE_LAST_MODIFIED_ISO,
 } from '@mediation/core';
 
 interface BlogPostProps {
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
       url: canonicalUrl,
       type: 'article',
       publishedTime: toIsoDateString(post.publishedDate),
-      modifiedTime: '2026-12-11T09:00:00+00:00',
+      modifiedTime: SITE_LAST_MODIFIED_ISO,
       authors: [ALDERTON_BRAND.brandName],
       images: [
         {

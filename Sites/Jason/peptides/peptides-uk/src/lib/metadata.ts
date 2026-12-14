@@ -9,6 +9,8 @@ export interface ConstructMetadataParams {
   image?: string;
   imageAlt?: string;
   noIndex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 /**
@@ -27,6 +29,8 @@ export function constructMetadata({
   image = '/icon-512x512.png',
   imageAlt = 'Peptides UK British Laboratory Chemical Registry',
   noIndex = false,
+  publishedTime,
+  modifiedTime,
 }: ConstructMetadataParams): Metadata {
   const cleanPath = path ? (path.startsWith('/') ? path : `/${path}`) : '';
   const canonicalUrl = cleanPath
@@ -70,6 +74,8 @@ export function constructMetadata({
       siteName: SITE_METADATA.name,
       locale: SITE_METADATA.locale,
       type,
+      ...(type === 'article' && publishedTime ? { publishedTime } : {}),
+      ...(type === 'article' && modifiedTime ? { modifiedTime } : {}),
       images: [
         {
           url: fullImageUrl,

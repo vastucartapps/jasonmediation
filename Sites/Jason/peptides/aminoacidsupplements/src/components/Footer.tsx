@@ -54,13 +54,11 @@ export function Footer() {
             <div className="pt-2 text-xs font-mono text-zinc-300">
               Registered Laboratory Desk<br />
               London &bull; Cambridge &bull; Oxford<br />
-              <a
-                href={`mailto:${SITE_METADATA.contactEmail}`}
-                data-cmd-contact="contactEmail"
-                className="inline-block mt-1.5 text-orange-300 hover:text-orange-200 underline underline-offset-2 transition-colors"
-              >
-                {SITE_METADATA.contactEmail}
-              </a>
+              <span
+                dangerouslySetInnerHTML={{
+                  __html: `<!--email_off--><a href="mailto:${SITE_METADATA.contactEmail}" data-cmd-contact="contactEmail" class="inline-block mt-1.5 text-orange-300 hover:text-orange-200 underline underline-offset-2 transition-colors">${SITE_METADATA.contactEmail}</a><!--/email_off-->`,
+                }}
+              />
             </div>
           </div>
 
@@ -91,7 +89,9 @@ export function Footer() {
           <div>
             &copy; {new Date().getFullYear()} AminoAcidSupplements.co &bull; All Rights Reserved.
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
+            <Link href="/about/" className="hover:text-zinc-200 transition-colors">About &amp; Methodology</Link>
+            <Link href="/contact/" className="hover:text-zinc-200 transition-colors">Contact Desk</Link>
             <Link href="/privacy/" className="hover:text-zinc-200 transition-colors">Privacy Policy</Link>
             <Link href="/terms/" className="hover:text-zinc-200 transition-colors">Terms of Service</Link>
             <Link href="/safety/" className="hover:text-zinc-200 transition-colors">COSHH Safety</Link>

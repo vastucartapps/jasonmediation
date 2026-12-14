@@ -1,6 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '../../../data/freshness';
+import {
   MHRA_TRACKER_STATS,
   MHRA_FULL_90DAY_RECORDS,
   MHRA_TRACKER_EVENTS,
@@ -33,7 +38,9 @@ export const metadata: Metadata = {
       'Rolling 90-day archive of MHRA drug safety updates, warning letters, and enforcement actions touching synthetic research peptides in the UK.',
     url: 'https://trustlypharma.uk/regulatory/mhra-tracker/',
     siteName: 'Trustly Pharma',
-    type: 'website',
+    type: 'article',
+    publishedTime: SITE_LAST_PUBLISHED_ISO,
+    modifiedTime: SITE_LAST_MODIFIED_ISO,
     images: [
       {
         url: 'https://trustlypharma.uk/icon-512x512.png',
@@ -67,12 +74,34 @@ export default function MhraTrackerPage() {
         name: 'Trustly Pharma',
       },
       {
-        '@type': ['MedicalWebPage', 'TechArticle'],
+        '@type': ['Article', 'MedicalWebPage'],
         '@id': 'https://trustlypharma.uk/regulatory/mhra-tracker/#webpage',
         url: 'https://trustlypharma.uk/regulatory/mhra-tracker/',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': 'https://trustlypharma.uk/regulatory/mhra-tracker/',
+        },
+        headline: 'MHRA Enforcement and Safety Tracker',
         name: 'MHRA Enforcement and Safety Tracker',
         description:
           'Rolling 90-day archive of MHRA drug safety updates and enforcement actions regarding synthetic peptide compounds.',
+        image: ['https://trustlypharma.uk/icon-512x512.png'],
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
+        author: {
+          '@type': 'Organization',
+          name: 'Trustly Pharma Analytical Board',
+          url: 'https://trustlypharma.uk/about/',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Trustly Pharma',
+          url: 'https://trustlypharma.uk/',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://trustlypharma.uk/icon-512x512.png',
+          },
+        },
         isPartOf: { '@id': 'https://trustlypharma.uk/#website' },
         inLanguage: 'en-GB',
       },
@@ -146,7 +175,9 @@ export default function MhraTrackerPage() {
               </div>
               <div className="text-xs font-mono text-slate-300">
                 <span className="font-semibold text-white">Trustly Pharma Analytical Board</span> · Regulatory Intelligence Desk
-                <span className="block text-slate-400 text-[11px]">Last updated: 06 October 2026</span>
+                <span className="block text-slate-400 text-[11px]">
+                  Last updated: <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+                </span>
               </div>
             </div>
           </div>

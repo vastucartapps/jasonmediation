@@ -2,6 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { BlogPost, BrandConfig, CountyRegion, ServiceItem } from '../types';
+import { SITE_LAST_MODIFIED_ISO, SITE_LAST_MODIFIED_DISPLAY } from '../config/freshness';
+import { toIsoDateString } from '../seo/schema';
 import { Breadcrumbs } from './Breadcrumbs';
 import { FAQSection } from './FAQSection';
 import {
@@ -84,11 +86,17 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
             <span className={`px-3 py-1 rounded-full text-xs font-bold ${isAlderton ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/40'}`}>
               {post.clusterName}
             </span>
-            <span className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+            <span className="text-xs font-semibold text-slate-200 flex flex-wrap items-center gap-1.5">
               <ClockIcon className="w-3.5 h-3.5" />
               <span>{post.readingTime}</span>
               <span>•</span>
-              <span>Published {post.publishedDate}</span>
+              <span>
+                Published <time dateTime={toIsoDateString(post.publishedDate)}>{post.publishedDate}</time>
+              </span>
+              <span>•</span>
+              <span>
+                Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+              </span>
             </span>
           </div>
 

@@ -3,6 +3,11 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { PEPTIDE_COMPOUNDS, getCompoundBySlug } from '../../../data';
 import { evidenceLevels } from '../../../data/site';
+import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '../../../data/freshness';
 import { ChemicalIdentityCard } from '../../../components/ChemicalIdentityCard';
 import { SequenceStrip } from '../../../components/SequenceStrip';
 import { TopSuppliersMatrix } from '../../../components/TopSuppliersMatrix';
@@ -56,6 +61,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: compound.shortOverview,
       url: pageUrl,
       type: 'article',
+      publishedTime: SITE_LAST_PUBLISHED_ISO,
+      modifiedTime: SITE_LAST_MODIFIED_ISO,
       siteName: 'Trustly Pharma',
       images: [
         {
@@ -291,8 +298,8 @@ export default async function PeptideDetailPage({ params }: PageProps) {
         headline: `${compound.name} (${compound.systematicName}) Chemical Reference & Evidence Analysis`,
         description: compound.shortOverview,
         image: ['https://trustlypharma.uk/icon-512x512.png'],
-        datePublished: '2025-01-15T08:00:00+00:00',
-        dateModified: '2026-10-08T12:00:00+00:00',
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
         mainEntityOfPage: pageUrl,
         about: { '@id': `${pageUrl}#chemical` },
         author: {
@@ -384,6 +391,9 @@ export default async function PeptideDetailPage({ params }: PageProps) {
                   </span>
                   <span>{lvl.label}</span>
                 </div>
+                <span className="px-3 py-1 rounded-full text-xs font-mono bg-[#0a2149] text-slate-300 border border-[rgba(141,168,195,0.2)]">
+                  Reviewed <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+                </span>
               </div>
 
               <div className="space-y-2">

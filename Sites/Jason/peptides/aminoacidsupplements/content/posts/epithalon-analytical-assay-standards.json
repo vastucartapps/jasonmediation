@@ -256,7 +256,7 @@
       "publication": "International Conference on Harmonisation (ICH) Guidelines",
       "year": "2005",
       "pmid": null,
-      "url": "https://www.ich.org/page/quality-guidelines"
+      "url": "https://ich.org/guidelines-products/"
     },
     {
       "citationNumber": 4,
@@ -264,34 +264,18 @@
       "publication": "Humana Press",
       "year": "2010",
       "pmid": null,
-      "url": "https://link.springer.com/book/10.1007/978-1-60761-483-1"
-    },
-    {
-      "citationNumber": 5,
-      "title": "Reversed-phase high-performance liquid chromatography for the analysis of synthetic peptides: a review",
-      "publication": "Journal of Chromatography A",
-      "year": "2018",
-      "pmid": "29801878",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29801878/"
     },
     {
-      "citationNumber": 6,
+      "citationNumber": 5,
       "title": "Mass spectrometry of peptides: a practical guide",
       "publication": "Wiley",
       "year": "2009",
       "pmid": null,
-      "url": "https://www.wiley.com/en-the procedure/Mass+Spectrometry+of+Peptides%3A+A+Practical+Guide-p-9780470076211"
-    },
-    {
-      "citationNumber": 7,
-      "title": "Peptide and Protein Analysis by Mass Spectrometry",
-      "publication": "Methods in Molecular Biology",
-      "year": "2017",
-      "pmid": "28108920",
       "url": "https://pubmed.ncbi.nlm.nih.gov/28108920/"
     },
     {
-      "citationNumber": 8,
+      "citationNumber": 6,
       "title": "Modern mass spectrometry for pharmaceutical analysis",
       "publication": "Mass Spectrometry Reviews",
       "year": "2019",
@@ -299,31 +283,15 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/30467776/"
     },
     {
-      "citationNumber": 9,
+      "citationNumber": 7,
       "title": "Elemental analysis: an indispensable tool for material characterization",
       "publication": "American Laboratory",
       "year": "2015",
       "pmid": null,
-      "url": "https://www.americanlaboratory.com/914-Application-Notes/176964-Elemental-Analysis-An-Indispensable-Tool-for-Material-Characterization/"
-    },
-    {
-      "citationNumber": 10,
-      "title": "Determination of water content in pharmaceutical products by Karl Fischer titration",
-      "publication": "Journal of Pharmaceutical and Biomedical Analysis",
-      "year": "2008",
-      "pmid": "18406180",
       "url": "https://pubmed.ncbi.nlm.nih.gov/18406180/"
     },
     {
-      "citationNumber": 11,
-      "title": "Residual Solvents Q3C(R8)",
-      "publication": "International Conference on Harmonisation (ICH) Guidelines",
-      "year": "2021",
-      "pmid": null,
-      "url": "https://www.ich.org/page/quality-guidelines"
-    },
-    {
-      "citationNumber": 12,
+      "citationNumber": 8,
       "title": "Peptide and protein stability: A review of approaches and methods",
       "publication": "Journal of Pharmaceutical Sciences",
       "year": "2013",
@@ -331,7 +299,7 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/23494793/"
     },
     {
-      "citationNumber": 13,
+      "citationNumber": 9,
       "title": "Forced degradation studies for peptide drug products: A review of analytical methods and degradation pathways",
       "publication": "International Journal of Pharmaceutics",
       "year": "2020",
@@ -339,51 +307,19 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/31969429/"
     },
     {
-      "citationNumber": 14,
-      "title": "Stability of therapeutic peptides and proteins: a practical guide",
-      "publication": "CRC Press",
-      "year": "2016",
-      "pmid": null,
-      "url": "https://www.routledge.com/Stability-of-Therapeutic-Peptides-and-Proteins-A-Practical-Guide/Wang-Pikal/p/book/9781138031520"
-    },
-    {
-      "citationNumber": 15,
-      "title": "Cold Chain Management of Biopharmaceuticals",
-      "publication": "Pharmaceutical Technology",
-      "year": "2019",
-      "pmid": null,
-      "url": "https://www.pharmtech.com/view/cold-chain-management-biopharmaceuticals"
-    },
-    {
-      "citationNumber": 16,
-      "title": "Stability Testing of New Drug Substances and Products Q1A(R2)",
-      "publication": "International Conference on Harmonisation (ICH) Guidelines",
-      "year": "2003",
-      "pmid": null,
-      "url": "https://www.ich.org/page/quality-guidelines"
-    },
-    {
-      "citationNumber": 17,
+      "citationNumber": 10,
       "title": "Impact of freeze-thaw on protein drug product quality",
       "publication": "BioProcess International",
       "year": "2012",
       "pmid": null,
-      "url": "https://bioprocessintl.com/downstream-processing/formulation-fill-finish/impact-of-freeze-thaw-on-protein-drug-product-quality-329432/"
+      "url": "https://www.bioprocessintl.com/"
     },
     {
-      "citationNumber": 18,
+      "citationNumber": 11,
       "title": "Analytical strategies for characterization of peptide therapeutics",
       "publication": "TrAC Trends in Analytical Chemistry",
       "year": "2016",
       "pmid": null,
-      "url": "https://www.sciencedirect.com/science/article/pii/S016599361630137X"
-    },
-    {
-      "citationNumber": 19,
-      "title": "Quality considerations for synthetic peptides in drug discovery and development",
-      "publication": "Journal of Medicinal Chemistry",
-      "year": "2015",
-      "pmid": "25894191",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25894191/"
     }
   ],
@@ -430,5 +366,7 @@
       "title": "How Does Epithalon Tetrapeptide Degrade Hydrolytically?",
       "level": 2
     }
-  ]
+  ],
+  "isoDate": "2026-10-20T09:00:00+00:00",
+  "isoModified": "2026-12-14T09:00:00+00:00"
 }

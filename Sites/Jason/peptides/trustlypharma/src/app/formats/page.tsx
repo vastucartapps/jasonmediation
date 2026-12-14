@@ -1,5 +1,10 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '../../data/freshness';
 import { FormatsLabExplorer } from '../../components/FormatsLabExplorer';
 import {
   Layers,
@@ -23,7 +28,9 @@ export const metadata: Metadata = {
       'Laboratory guide to synthetic peptide physical delivery states: lyophilized powder vials, pen systems, nasal atomizers, and research reagent stacks.',
     url: 'https://trustlypharma.uk/formats/',
     siteName: 'Trustly Pharma',
-    type: 'website',
+    type: 'article',
+    publishedTime: SITE_LAST_PUBLISHED_ISO,
+    modifiedTime: SITE_LAST_MODIFIED_ISO,
     images: [
       {
         url: 'https://trustlypharma.uk/icon-512x512.png',
@@ -63,8 +70,8 @@ export default function FormatsPage() {
           '@id': 'https://trustlypharma.uk/formats/',
         },
         inLanguage: 'en-GB',
-        datePublished: '2026-01-15T08:00:00Z',
-        dateModified: '2026-10-30T10:00:00Z',
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
         author: {
           '@type': 'Organization',
           name: 'Trustly Pharma Editorial Team',
@@ -125,9 +132,14 @@ export default function FormatsPage() {
       {/* Hero Header */}
       <section className="py-14 sm:py-16 border-b border-[rgba(141,168,195,0.18)] bg-gradient-to-b from-[#02102b] to-[#041638]">
         <div className="container-wide space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-[#103059] text-sky-400 border border-sky-500/30">
-            <Layers className="w-3.5 h-3.5" />
-            <span>Analytical Physical State Specifications</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-[#103059] text-sky-400 border border-sky-500/30">
+              <Layers className="w-3.5 h-3.5" />
+              <span>Analytical Physical State Specifications</span>
+            </div>
+            <span className="text-xs font-mono text-slate-400">
+              Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+            </span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">

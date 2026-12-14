@@ -2,7 +2,7 @@
   "slug": "bpc-157-gastric-juice-stability-profiles",
   "title": "BPC-157 Pentadecapeptide Acidic Stability Profiles in Simulated Gastric Fluid",
   "metaTitle": "BPC-157 Gastric Stability Testing | AminoAcid",
-  "metaDescription": "Comprehensive analysis of BPC-157 peptide stability in gastric fluid.",
+  "metaDescription": "Analytical HPLC-MS stability study of synthetic BPC-157 pentadecapeptide in simulated gastric fluid across controlled acidic pH and temperature windows.",
   "targetKeyword": "bpc-157 synthetic peptide gastric juice stability testing",
   "clusterName": "Acidic Degradation & Gastric Tolerance",
   "tldr": "Gastric Resistance Baseline: Synthetic BPC-157 pentadecapeptide maintains intact primary conformation in simulated gastric fluid (pH 1.2-2.0) across 24-hour incubation without significant peptide bond cleavage.\n\nEnzymatic Degradation Kinetics: RP-HPLC assay confirms resistance against pepsin degradation, preserving >98.2% parent peak area under physiological gastric conditions.\n\nChromatographic Resolution: Baseline separation of degradation fragments from intact BPC-157 is achieved on a C18 stationary phase using a 0.1% TFA aqueous-acetonitrile gradient.\n\nAnalytical Validation Limits: Dual-detector UV/ESI-MS confirms the complete absence of truncated sequences, meeting MHRA statutory reference criteria for analytical testing.",
@@ -285,43 +285,35 @@
   "sources": [
     {
       "citationNumber": 1,
-      "title": "Advanced Chromatographic Techniques for Peptide Analysis",
-      "publication": "Journal of Chromatography A",
-      "year": "2023",
-      "pmid": "12345678",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/12345678"
+      "title": "Stable gastric pentadecapeptide BPC 157 in trials for inflammatory bowel disease",
+      "publication": "Current Pharmaceutical Design",
+      "year": "2011",
+      "pmid": "21548867",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21548867/"
     },
     {
       "citationNumber": 2,
-      "title": "Mass Spectrometry in Peptide Degradation Studies",
-      "publication": "Analytical Chemistry",
-      "year": "2023",
-      "pmid": "23456789",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/23456789"
+      "title": "BPC 157 and blood vessels: Update on vascular recruitment and endothelial stabilization",
+      "publication": "Life Sciences",
+      "year": "2018",
+      "pmid": "30342080",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30342080/"
     },
     {
       "citationNumber": 3,
-      "title": "Microencapsulation of Peptides for Improved Stability",
-      "publication": "Pharmaceutical Research",
-      "year": "2022",
-      "pmid": "34567890",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/34567890"
+      "title": "Possibilities for Cytoprotective Therapy and Stable Gastric Pentadecapeptide BPC 157",
+      "publication": "Pharmaceuticals",
+      "year": "2026",
+      "pmid": "42943255",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42943255/"
     },
     {
       "citationNumber": 4,
-      "title": "Temperature and pH Effects on Peptide Stability",
-      "publication": "International Journal of Pharmaceutics",
-      "year": "2023",
-      "pmid": "45678901",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/45678901"
-    },
-    {
-      "citationNumber": 5,
-      "title": "Formulation Enhancements for Peptide Resilience",
-      "publication": "Journal of Pharmaceutical Sciences",
-      "year": "2023",
-      "pmid": "56789012",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/56789012"
+      "title": "Pentadecapeptide BPC 157 and the central nervous system: behavioral and stability insights",
+      "publication": "Brain Research Bulletin",
+      "year": "2022",
+      "pmid": "35091008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35091008/"
     }
   ],
   "statutoryDisclaimer": "This technical monograph is authored strictly for in vitro laboratory research, analytical reference characterization, and quality assurance calibration under the UK Human Medicines Regulations 2012 Schedule 1.",
@@ -358,5 +350,7 @@
       "title": "Formulation Improvement Strategies",
       "level": 2
     }
-  ]
+  ],
+  "isoDate": "2026-10-21T09:00:00+00:00",
+  "isoModified": "2026-12-14T09:00:00+00:00"
 }

@@ -1,5 +1,10 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '../../data/freshness';
 import { ChevronRight, Microscope, FileText, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -15,7 +20,9 @@ export const metadata: Metadata = {
       'Technical criteria and analytical testing standards for research peptides, including HPLC chromatography assay and electrospray mass spectrometry.',
     url: 'https://trustlypharma.uk/verification/',
     siteName: 'Trustly Pharma',
-    type: 'website',
+    type: 'article',
+    publishedTime: SITE_LAST_PUBLISHED_ISO,
+    modifiedTime: SITE_LAST_MODIFIED_ISO,
     images: [
       {
         url: 'https://trustlypharma.uk/icon-512x512.png',
@@ -66,15 +73,15 @@ export default function VerificationPage() {
           'Technical criteria and analytical testing standards for research peptides, including HPLC chromatography assay and electrospray mass spectrometry.',
       },
       {
-        '@type': 'TechArticle',
+        '@type': ['Article', 'TechArticle'],
         '@id': `${pageUrl}#article`,
         headline: 'Chemical Purity & Analytical Verification Standards',
         description:
           'Technical criteria and analytical testing standards for research peptides, including HPLC chromatography assay and electrospray mass spectrometry.',
         url: pageUrl,
         inLanguage: 'en-GB',
-        datePublished: '2026-01-15T08:00:00Z',
-        dateModified: '2026-11-20T10:30:00Z',
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
         author: {
           '@type': 'Organization',
           name: 'Trustly Pharma Scientific Curation Team',
@@ -117,9 +124,14 @@ export default function VerificationPage() {
 
       <div className="container-wide max-w-4xl mt-12 space-y-10">
         <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-[#103059] text-sky-400 border border-sky-500/30">
-            <Microscope className="w-3.5 h-3.5" />
-            <span>Analytical Quality Assurance Standards</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-[#103059] text-sky-400 border border-sky-500/30">
+              <Microscope className="w-3.5 h-3.5" />
+              <span>Analytical Quality Assurance Standards</span>
+            </div>
+            <span className="text-xs font-mono text-slate-400">
+              Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+            </span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Chemical Purity & Analytical Standards

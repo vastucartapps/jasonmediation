@@ -98,7 +98,9 @@ export default function RootLayout({
         '@type': 'Organization',
         '@id': `${SITE_METADATA.url}/#organization`,
         name: SITE_METADATA.name,
+        legalName: `${SITE_METADATA.name} Research Registry`,
         url: SITE_METADATA.url,
+        foundingDate: '2024-01-15',
         logo: {
           '@type': 'ImageObject',
           url: `${SITE_METADATA.url}/icon-512x512.png`,
@@ -106,6 +108,17 @@ export default function RootLayout({
           height: 512,
         },
         description: SITE_METADATA.description,
+        publishingPrinciples: `${SITE_METADATA.url}/verification/`,
+        sameAs: [
+          'https://pubchem.ncbi.nlm.nih.gov/',
+          'https://www.uniprot.org/',
+          'https://pubmed.ncbi.nlm.nih.gov/',
+        ],
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'London',
+          addressCountry: 'GB',
+        },
         areaServed: {
           '@type': 'AdministrativeArea',
           name: 'United Kingdom',
@@ -114,6 +127,7 @@ export default function RootLayout({
           '@type': 'ContactPoint',
           contactType: 'laboratory inquiries',
           email: SITE_METADATA.contactEmail,
+          url: `${SITE_METADATA.url}/contact/`,
           availableLanguage: 'English',
         },
       },

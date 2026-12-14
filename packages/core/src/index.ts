@@ -1,5 +1,6 @@
 export * from './types';
 export * from './config/global-contact';
+export * from './config/freshness';
 export * from './data/services';
 export * from './data/site1-locations';
 export * from './data/site2-locations';

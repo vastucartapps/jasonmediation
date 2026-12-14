@@ -3,6 +3,11 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SITE_METADATA } from '@/data/site';
 import {
+  SITE_LAST_PUBLISHED_ISO,
+  SITE_LAST_MODIFIED_ISO,
+  SITE_LAST_MODIFIED_DISPLAY,
+} from '@/data/freshness';
+import {
   FlaskConical,
   CheckCircle2,
   ChevronRight,
@@ -25,6 +30,9 @@ export const metadata: Metadata = constructMetadata({
   description:
     'Laboratory analytical verification: RP-HPLC chromatographic purity, ESI Mass Spectrometry identity, Endotoxin LAL assays, and digital COA audits.',
   path: '/verification/',
+  type: 'article',
+  publishedTime: SITE_LAST_PUBLISHED_ISO,
+  modifiedTime: SITE_LAST_MODIFIED_ISO,
 });
 
 export default function VerificationPage() {
@@ -38,12 +46,34 @@ export default function VerificationPage() {
         name: SITE_METADATA.name,
       },
       {
-        '@type': 'MedicalWebPage',
+        '@type': ['Article', 'MedicalWebPage'],
         '@id': `${SITE_METADATA.url}/verification/#webpage`,
         url: `${SITE_METADATA.url}/verification/`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `${SITE_METADATA.url}/verification/`,
+        },
+        headline: 'HPLC & Mass Spectrometry Peptide Verification Protocols',
         name: 'HPLC & Mass Spectrometry Peptide Verification Protocols',
         description:
           'Standard operating procedures for chemical identity, chromatographic purity, and microbiological stability validation of synthetic peptides.',
+        image: [`${SITE_METADATA.url}/icon-512x512.png`],
+        datePublished: SITE_LAST_PUBLISHED_ISO,
+        dateModified: SITE_LAST_MODIFIED_ISO,
+        author: {
+          '@type': 'Organization',
+          name: 'AminoAcidSupplements.co Academic Editorial Desk',
+          url: `${SITE_METADATA.url}/about/`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_METADATA.name,
+          url: `${SITE_METADATA.url}/`,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_METADATA.url}/icon-512x512.png`,
+          },
+        },
         isPartOf: { '@id': `${SITE_METADATA.url}/#website` },
       },
       {
@@ -83,9 +113,14 @@ export default function VerificationPage() {
 
       {/* Hero Header */}
       <div className="bg-white rounded-3xl border border-zinc-200/90 p-6 sm:p-10 shadow-sm space-y-4 relative overflow-hidden bg-amino-backbone bg-washout-formula">
-        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200/80">
-          <FlaskConical className="w-3.5 h-3.5" />
-          <span>Analytical Chromatography &amp; Mass Spectrometry</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200/80">
+            <FlaskConical className="w-3.5 h-3.5" />
+            <span>Analytical Chromatography &amp; Mass Spectrometry</span>
+          </div>
+          <span className="text-xs font-mono text-zinc-600">
+            Updated <time dateTime={SITE_LAST_MODIFIED_ISO}>{SITE_LAST_MODIFIED_DISPLAY}</time>
+          </span>
         </div>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-zinc-950 tracking-tight">
           Analytical Quality Standards &amp; Verification Protocol
